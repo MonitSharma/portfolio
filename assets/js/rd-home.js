@@ -39,7 +39,8 @@
     filterButtons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
     projectCards.forEach(project => {project.hidden = button.dataset.filter !== 'all' && project.dataset.type !== button.dataset.filter;});
     const count = projectCards.filter(project => !project.hidden).length;
-    document.querySelector('#filter-status').textContent = `Showing ${count} ${count === 1 ? 'project' : 'projects'}`;
+    const status = document.querySelector('#filter-status'); const noun = status.dataset.noun || 'project';
+    status.textContent = `Showing ${count} ${count === 1 ? noun : noun + 's'}`;
   }));
   if (navigator.connection?.saveData !== true) {
     const prefetched = new Set();

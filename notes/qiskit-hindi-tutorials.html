@@ -1,0 +1,70 @@
+---
+layout: notes
+title: Qiskit in Hindi
+slug: qiskit-hindi-tutorials
+group: Quantum computing
+nav: writing
+permalink: /writing/qiskit-hindi-tutorials/
+repo: https://github.com/MonitSharma/Qiskit-Hindi-Tutorials
+description: Qiskit notebooks written in Hindi with English alongside, covering qubits, single-qubit gates and two-qubit states.
+cover:
+  meta: Started July 2022 · हिंदी / English
+  headline: "किस्किट हिंदी:"
+  muted: quantum computing in Hindi, with English alongside.
+  intro: Most quantum computing material is in English, which shuts out many students in India who learn science in Hindi. These notebooks teach Qiskit in Hindi, with the English text kept next to each paragraph so either reader can follow.
+  note: Writing them meant choosing Hindi words for ideas that rarely appear in Hindi at all, such as qubit, circuit and superposition.
+  links: []
+  figure:
+    type: gatecards
+    label: Cards cycling through a qubit, the X operator, the H gate and a two-qubit state, each with its Hindi name
+    caption: The building blocks from the first notebook, with the Hindi terms it uses.
+    config:
+      cards:
+        - {sym: "|0⟩", mat: "[1, 0]ᵀ", hi: "प्रमात्रा द्वयंक", en: "qubit · exercise 1"}
+        - {sym: "X", mat: "[[0, 1], [1, 0]]", hi: "एक्स संकारक", en: "X operator · exercise 2"}
+        - {sym: "H", mat: "(1/√2) [[1, 1], [1, −1]]", hi: "H गेट", en: "Hadamard gate · exercises 3 and 4"}
+        - {sym: "|00⟩", mat: "|0⟩ ⊗ |0⟩", hi: "दो प्रमात्रा द्वयंक", en: "two qubits · exercises 5 and 6"}
+  strip:
+    - {label: Notebooks, big: "2", note: "Basic gates, parts one and two."}
+    - {label: Exercises, big: "6", small: "in part one", note: "From making a qubit to two qubits in superposition."}
+    - {label: Languages, big: "2", note: "Hindi first, English alongside."}
+  contents:
+    - {href: "#words", text: Vocabulary}
+    - {href: "#exercises", text: The exercises}
+---
+<section class="nt-section" id="words" aria-labelledby="hi-w-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="hi-w-title">A vocabulary for quantum computing in Hindi</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>Hindi has formal scientific vocabulary, but much of it is rarely used in classrooms, where English terms are often borrowed instead. The notebooks use the formal words and give the English beside them, so the Hindi reads as Hindi and the terms still match what students will see in papers.</p>
+      <p><strong>प्रमात्रा</strong> (pramātrā) is the Hindi for <em>quantum</em>, so a qubit becomes a <em>प्रमात्रा द्वयंक</em>, a "quantum binary digit", and quantum computing becomes <em>प्रमात्रा अभिकलन</em>.</p>
+      <p>Where the formal word would get in the way, such as the names of gates, the notebooks keep the familiar symbol: the H gate stays <em>H गेट</em>.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Terms used in the notebooks</span>
+      <span class="nt-fig-sub">Hindi as written, with the English meaning</span>
+      <div class="nt-gloss">
+        <div><b>प्रमात्रा अभिकलन</b><span>quantum computing</span></div>
+        <div><b>प्रमात्रा द्वयंक</b><span>qubit</span></div>
+        <div><b>प्रमात्रा परिपथ</b><span>quantum circuit</span></div>
+        <div><b>अवस्था</b><span>state</span></div>
+        <div><b>अध्यारोपण</b><span>superposition</span></div>
+        <div><b>आव्यूह</b><span>matrix</span></div>
+        <div><b>संकारक</b><span>operator</span></div>
+        <div><b>यंत्र अधिगम</b><span>machine learning</span></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="exercises" aria-labelledby="hi-e-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="hi-e-title">The exercises (अभ्यास)</h2></div>
+  <ol class="nt-list">
+    <li><span class="n">१</span><span>Make a qubit, put it in |0⟩ and measure it<small>एक प्रमात्रा द्वयंक बनाना</small></span><span class="k">measure</span></li>
+    <li><span class="n">२</span><span>Take |0⟩ to |1⟩, and check that X applied twice gives back |0⟩<small>एक्स संकारक</small></span><span class="k">X</span></li>
+    <li><span class="n">३</span><span>Prepare (|0⟩ + |1⟩)/√2 and check the result with matrices in NumPy</span><span class="k">H</span></li>
+    <li><span class="n">४</span><span>Start in (|0⟩ − |1⟩)/√2, apply H, and get |1⟩</span><span class="k">H</span></li>
+    <li><span class="n">५</span><span>Two qubits in |0⟩: measure, and check with matrix products<small>दो प्रमात्रा द्वयंक</small></span><span class="k">⊗</span></li>
+    <li><span class="n">६</span><span>Two qubits in |+⟩: each of the four outcomes a quarter of the time</span><span class="k">H ⊗ H</span></li>
+  </ol>
+</section>

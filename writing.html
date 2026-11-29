@@ -3,34 +3,55 @@ layout: editorial
 title: Writing
 nav: writing
 permalink: /writing/
-description: Essays by Monit Sharma on quantum computing, optimization, and scientific software.
+description: Essays by Monit Sharma on quantum computing, optimization, and scientific software, plus notes, solutions and code published on GitHub.
+interactive: true
 ---
-{% assign essays = site.data.essays | concat: site.data.blogs %}
+{% assign site_essays = site.data.essays %}
 {% assign topics = site.data.writing_topics %}
-{% assign archive_url = 'https://monitsharma.github.io/writing/' %}
-<div class="writing-shelf">
-  <header class="shelf-hero">
-    <div>
-      <p>Writing · {{ essays.size }} essays</p>
-      <h1>The <em>shelf</em></h1>
-    </div>
-    <p>Essays on quantum computing, optimization, and the systems around them.</p>
-  </header>
-
-  <nav class="shelf-toolbar" aria-label="Shelves">
-    <div class="shelf-filters">
-      {% for topic in topics %}{% assign count = essays | where: 'topic', topic.id | size %}{% if count > 0 %}
-      <a href="#shelf-{{ topic.id }}" style="--cover: {{ topic.color }}">{{ topic.title | escape }} <small>{{ count }}</small></a>
-      {% endif %}{% endfor %}
-    </div>
-    <a class="shelf-search" href="{{ archive_url }}search/">Search the archive <span aria-hidden="true">↗</span></a>
-  </nav>
-
-  {% include writing/covers.html essays=essays topics=topics %}
-
-  <div class="shelf-links">
-    <a href="{{ archive_url }}">Writing archive</a>
-    <a href="{{ archive_url }}feed.xml">RSS feed</a>
-    <a href="{{ site.social_links | where: 'platform', 'medium' | map: 'user_url' | first }}">Medium <span aria-hidden="true">↗</span></a>
+{% assign repo_total = 0 %}{% for g in site.data.repositories %}{% assign repo_total = repo_total | plus: g.items.size %}{% endfor %}
+{% assign all_total = site_essays.size | plus: repo_total %}
+{% assign card_index = 0 %}
+<section class="page-section" id="writing">
+  <div class="section-head page-heading"><div><h1>Things I write</h1></div><a class="head-link" href="https://github.com/MonitSharma" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <p class="section-lede reveal">Essays on quantum computing, optimization and the systems around them, and the notes, solutions and code I've published on GitHub.</p>
+  <div class="toolbar reveal">
+    <div class="segmented" role="group" aria-label="Filter writing"><button type="button" data-filter="all" aria-pressed="true">All<i>{{ all_total }}</i></button><button type="button" data-filter="essay" aria-pressed="false">Essays<i>{{ site_essays.size }}</i></button><button type="button" data-filter="code" aria-pressed="false">Notes &amp; code<i>{{ repo_total }}</i></button></div>
+    <span class="toolbar-status" id="filter-status" data-noun="piece" role="status" aria-live="polite">Showing all {{ all_total }} pieces</span>
   </div>
-</div>
+  <div class="project-grid">
+    {% for essay in site_essays %}{% assign card_index = card_index | plus: 1 %}
+    {% assign topic = topics | where: 'id', essay.topic | first %}{% assign essay_page = site.pages | where: 'url', essay.url | first %}
+    <a class="project reveal" style="--d:{{ forloop.index0 | modulo: 3 }}" data-type="essay" href="{{ essay.url | relative_url }}">
+      <div class="project-top"><span>{% if card_index < 10 %}0{% endif %}{{ card_index }}</span><span class="type-chip">essay</span></div>
+      <p class="project-cat">{{ topic.title | escape }} · {{ essay_page.date | date: '%b %Y' }}{% if essay.minutes %} · {{ essay.minutes }} min{% endif %}</p>
+      <h3>{{ essay.cover_title | default: essay.title | escape }}</h3>
+      <p class="project-summary">{{ essay.summary | escape }}</p>
+      <div class="project-foot">
+        <span class="project-cta">Read the essay <span class="arrow-dot" aria-hidden="true">→</span></span>
+      </div>
+    </a>{% endfor %}
+    {% for group in site.data.repositories %}{% for repo in group.items %}{% assign card_index = card_index | plus: 1 %}
+    <a class="project reveal" style="--d:{{ forloop.index0 | modulo: 3 }}" data-type="code" {% if repo.page %}href="{{ repo.page | relative_url }}"{% else %}href="{{ repo.url | escape }}" target="_blank" rel="noopener"{% endif %}>
+      <div class="project-top"><span>{% if card_index < 10 %}0{% endif %}{{ card_index }}</span><span class="type-chip">code</span></div>
+      <p class="project-cat">{{ group.group | escape }} · {{ repo.kind | escape }}</p>
+      <h3>{{ repo.title | escape }}</h3>
+      <p class="project-summary">{{ repo.note | escape }}</p>
+      <div class="project-foot">
+        <span class="project-cta">{% if repo.page %}Read more <span class="arrow-dot" aria-hidden="true">→</span>{% else %}Open the repository <span class="arrow-dot" aria-hidden="true">↗</span>{% endif %}</span>
+      </div>
+    </a>{% endfor %}{% endfor %}
+  </div>
+</section>
+<script>
+/* Keep the chosen filter in the URL (#essay, #code), so Back from a page returns to the same view. */
+document.addEventListener('DOMContentLoaded', function () {
+  var buttons = document.querySelectorAll('.segmented [data-filter]');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      history.replaceState(null, '', b.dataset.filter === 'all' ? location.pathname : '#' + b.dataset.filter);
+    });
+  });
+  var want = location.hash.slice(1);
+  if (want) buttons.forEach(function (b) { if (b.dataset.filter === want) b.click(); });
+});
+</script>

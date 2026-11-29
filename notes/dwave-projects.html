@@ -1,0 +1,53 @@
+---
+layout: notes
+title: D-Wave Projects
+slug: dwave-projects
+group: Quantum applications
+nav: writing
+permalink: /writing/dwave-projects/
+repo: https://github.com/MonitSharma/dwave_projects
+description: Quantum annealing projects with D-Wave Ocean, including hybrid workflows, a knapsack problem, a workflow scheduler and a sudoku solver.
+cover:
+  meta: Started February 2022 · Python
+  headline: Quantum annealing with D-Wave,
+  muted: from hybrid workflows to sudoku.
+  intro: A quantum annealer does not run circuits. It starts in an easy ground state and slowly changes the energy landscape into one that encodes your problem, so that the system ends up near the lowest-energy answer. These projects write real problems in that form and solve them with D-Wave's Ocean tools.
+  links: []
+  figure:
+    type: anneal
+    label: An energy landscape changing from a single wide valley into a rugged one, with the probability settling into the lowest valley
+    caption: Annealing in one picture. The landscape morphs from one wide valley into the problem's rugged one, and the state (blue) is meant to follow the lowest valley down. Schematic.
+    config: {}
+  strip:
+    - {label: Projects, big: "4", note: "Hybrid workflows, knapsack, scheduling and sudoku."}
+    - {label: Hybrid notebooks, big: "3", note: "Getting started, workflows and components."}
+    - {label: Language, big: "Python", note: "D-Wave Ocean SDK."}
+  contents:
+    - {href: "#schedule", text: "Try it: the anneal"}
+    - {href: "#projects", text: The projects}
+---
+<section class="nt-section" id="schedule" aria-labelledby="dw-s-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="dw-s-title">Try it: the anneal</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>At the start of an anneal (<span class="nt-math">s = 0</span>) the landscape is one smooth valley and the system sits spread across it. As <span class="nt-math">s</span> rises towards 1, the problem's own landscape fades in, with every valley a candidate solution and the deepest one the best.</p>
+      <p>If the change is slow enough the system stays in the lowest state throughout and finishes in the deepest valley. Go too fast, or let the gap between the lowest two states close, and it gets stuck in a worse one.</p>
+      <p>Drag the schedule to see the landscape change and where the system ends up.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Energy landscape during the anneal</span>
+      <span class="nt-fig-sub">Schematic, one variable. Blue: where the system is likely to be.</span>
+      <div class="nt-fig-mount" data-fig="anneal" data-config="{&quot;interactive&quot;:true,&quot;wide&quot;:true}"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="projects" aria-labelledby="dw-p-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="dw-p-title">The projects</h2></div>
+  <ol class="nt-list">
+    <li><span class="n">01</span><span>Hybrid workflows<small>Three notebooks on combining classical and quantum solvers: getting started, workflows and components.</small></span><span class="k">3 notebooks</span></li>
+    <li><span class="n">02</span><span>Knapsack with a discrete quadratic model<small>Choosing items under a weight limit, with categorical variables instead of one-hot bits.</small></span><span class="k">DQM</span></li>
+    <li><span class="n">03</span><span>Workflow optimisation<small>A scheduler that assigns jobs to time slots as a constrained optimisation problem.</small></span><span class="k">scheduling</span></li>
+    <li><span class="n">04</span><span>Sudoku<small>The puzzle's rules written as a binary quadratic model; the lowest-energy state is a filled grid.</small></span><span class="k">BQM</span></li>
+  </ol>
+</section>

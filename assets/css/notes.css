@@ -1,0 +1,162 @@
+/* Notes & code pages (/writing/<repo>/). Same anatomy as the project pages
+   (quantum chemistry, pricing): a cover with a live figure, a three-up result strip,
+   numbered sections with copy on the left and an interactive figure on the right. */
+.experience--notes {
+  --paper:#fff; --surface:#fff; --ink:#20242b; --muted:#5f6672;
+  --accent:#2f5d8a; --line:#e2e6ec; --line-strong:#b6bfcc; --soft:#eef3f8;
+  --nt-grid:#e8ecf2; --nt-panel:#f6f8fa; --nt-warm:#a8562a; --nt-good:#1f7a5c;
+  --sans:'DM Sans',system-ui,sans-serif; --project-radius:0;
+  font-family:var(--serif);
+}
+[data-theme="dark"] .experience--notes {
+  --paper:#171b21; --surface:#171b21; --ink:#e7ebf2; --muted:#a3adbc;
+  --accent:#86b3e3; --line:#323a46; --line-strong:#556172; --soft:#1f2833;
+  --nt-grid:#2a313c; --nt-panel:#1c2129; --nt-warm:#e39a6c; --nt-good:#5cc39a;
+}
+.experience--notes .site-header,.experience--notes .editorial-footer {font-family:var(--serif)}
+.experience--notes .topline {margin-bottom:24px}
+.nt-link {color:var(--accent); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--line-strong)}
+.nt-link:hover {text-decoration-color:currentColor}
+
+/* Cover */
+.nt-cover {border-top:2px solid var(--ink)}
+.nt-masthead {display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; padding:14px 0; font:13px/1.5 var(--sans); color:var(--muted)}
+.nt-masthead b {color:var(--ink); font-weight:500}
+.nt-cover-grid {display:grid; grid-template-columns:minmax(0,1.55fr) minmax(240px,1fr); align-items:center; gap:clamp(24px,4vw,60px); padding:clamp(28px,4vw,52px) 0 30px}
+.experience .nt-cover h1 {font:600 clamp(36px,5vw,66px)/1.04 var(--sans); letter-spacing:-.05em; max-width:13em}
+.nt-cover h1 span {display:block; color:var(--muted)}
+.nt-intro {max-width:58ch; margin-top:24px; font:400 clamp(18px,1.8vw,21px)/1.6 var(--serif)}
+.nt-cover-note {max-width:60ch; margin-top:16px; font:15px/1.65 var(--sans); color:var(--muted)}
+.nt-actions {display:flex; flex-wrap:wrap; gap:12px 22px; margin-top:26px; font:500 14px/1.4 var(--sans)}
+.nt-button {display:inline-flex; align-items:center; gap:8px; padding:10px 16px; background:var(--ink); color:var(--paper)}
+.nt-button:hover {background:var(--accent)}
+.nt-actions .nt-link {align-self:center}
+
+.nt-cover-figure {margin:0}
+.nt-cover-figure svg {display:block; width:100%; max-width:330px; margin:auto; touch-action:none; cursor:grab}
+.nt-cover-figure svg:active {cursor:grabbing}
+.nt-cover-figure figcaption {margin-top:8px; text-align:center; font:italic 13.5px/1.5 var(--serif); color:var(--muted)}
+.nt-cover-figure figcaption b {font-style:normal; font-weight:600; color:var(--ink)}
+
+/* Result strip */
+.nt-strip {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.nt-strip>div {padding:18px 18px 20px 0}
+.nt-strip>div+div {padding-left:18px; border-left:1px solid var(--line)}
+.nt-strip dt {font:600 15px/1.4 var(--sans); color:var(--ink)}
+.nt-strip dd {margin:0}
+.nt-big {margin-top:8px !important; font:600 clamp(28px,3.2vw,40px)/1.05 var(--sans); letter-spacing:-.04em; color:var(--accent); font-variant-numeric:tabular-nums}
+.nt-big small {font-size:.5em; letter-spacing:-.01em; color:var(--muted); font-weight:500}
+.nt-note {margin-top:8px !important; font:13.5px/1.55 var(--sans); color:var(--muted)}
+.nt-contents {display:flex; flex-wrap:wrap; gap:8px 28px; margin-top:20px; padding:14px 0; border-block:1px solid var(--line); font:13px/1.5 var(--sans); color:var(--muted)}
+.nt-contents a:hover {color:var(--accent)}
+
+/* Sections */
+.experience section.nt-section {padding-top:0; margin-top:clamp(48px,6.5vw,88px); scroll-margin-top:30px}
+.nt-section-heading {display:flex; align-items:baseline; gap:18px; margin-bottom:22px}
+.nt-section-index {font:12px/1.5 var(--mono); color:var(--accent); flex-shrink:0}
+.experience .nt-section h2 {font:500 clamp(26px,3vw,37px)/1.2 var(--sans); letter-spacing:-.035em}
+.nt-two {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:clamp(28px,4vw,56px); align-items:start}
+.nt-copy {color:var(--muted); font:17px/1.8 var(--serif)}
+.nt-copy p+p {margin-top:16px}
+.nt-copy strong {color:var(--ink); font-weight:600}
+.nt-copy code,.nt-math {font:15px/1.5 var(--mono); color:var(--ink); white-space:nowrap}
+.nt-math-block {margin:18px 0; padding:14px 18px; background:var(--nt-panel); border-left:2px solid var(--accent); font:16px/1.7 var(--mono); color:var(--ink); overflow-x:auto}
+.nt-small {font:13px/1.6 var(--sans) !important; color:var(--muted)}
+
+/* Figures */
+.nt-fig {margin:0; padding-left:22px; border-left:1px solid var(--line); min-width:0}
+.nt-fig-title {display:block; font:500 14px/1.4 var(--sans); color:var(--ink)}
+.nt-fig-sub {display:block; margin-top:2px; font:12.5px/1.5 var(--sans); color:var(--muted)}
+.nt-fig :is(button,input,[tabindex]):focus-visible {outline:2px solid var(--accent); outline-offset:2px}
+
+/* Bar chart (chapter coverage) */
+.nt-bars {list-style:none; margin:14px 0 0; padding:0; display:grid; gap:3px}
+.nt-bars button {display:grid; grid-template-columns:22px minmax(0,1.25fr) minmax(0,1fr) 30px; gap:10px; align-items:center; width:100%; padding:6px 6px 6px 0; border:0; background:none; color:var(--ink); text-align:left; font:13.5px/1.3 var(--sans); cursor:pointer}
+.nt-bars button:hover,.nt-bars button[aria-pressed=true] {background:var(--nt-panel)}
+.nt-bars .n {font:12px var(--mono); color:var(--muted); text-align:right}
+.nt-bars .t {overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.nt-bars .bar {height:12px; background:var(--nt-grid)}
+.nt-bars .bar i {display:block; height:100%; width:var(--w); background:var(--accent); transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.nt-bars .v {font:600 13px var(--mono); text-align:right; font-variant-numeric:tabular-nums}
+.nt-bars button.is-empty {color:var(--muted)}
+.nt-bars button[aria-pressed=true] .bar i {background:var(--nt-warm)}
+.nt-detail {margin-top:16px; padding:14px 16px; background:var(--nt-panel); font:13.5px/1.6 var(--sans); color:var(--muted); min-height:118px}
+.nt-detail h3 {font:500 15px/1.4 var(--sans); color:var(--ink); margin-bottom:8px}
+.nt-chips {display:flex; flex-wrap:wrap; gap:4px}
+.nt-chips span {padding:1px 6px; border:1px solid var(--line); background:var(--paper); font:11.5px/1.6 var(--mono); color:var(--ink)}
+
+/* Rotation demo */
+.nt-demo {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; margin-top:14px; align-items:center}
+.nt-demo svg {display:block; width:100%; height:auto; overflow:visible}
+.nt-controls {display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:14px; font:13px/1.4 var(--sans); color:var(--muted)}
+.nt-controls input[type=range] {flex:1 1 180px; accent-color:var(--accent)}
+.nt-controls output {min-width:5.5em; font:600 13px var(--mono); color:var(--ink)}
+.nt-play {padding:6px 12px; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); font:500 13px/1.3 var(--sans); cursor:pointer}
+.nt-play:hover {border-color:var(--accent); color:var(--accent)}
+.nt-readout {display:grid; gap:10px; font:13px/1.4 var(--sans); color:var(--muted)}
+.nt-readout b {display:block; font:600 18px/1.2 var(--mono); color:var(--ink)}
+.nt-prob {display:grid; grid-template-columns:44px minmax(0,1fr) 46px; gap:8px; align-items:center; font:12.5px var(--mono)}
+.nt-prob .bar {height:10px; background:var(--nt-grid)}
+.nt-prob .bar i {display:block; height:100%; background:var(--accent)}
+.nt-prob:last-child .bar i {background:var(--nt-warm)}
+
+/* SVG vocabulary */
+.nt-svg-line {fill:none; stroke:var(--line-strong); stroke-width:1}
+.nt-svg-back {fill:none; stroke:var(--line-strong); stroke-width:1; stroke-dasharray:3 4}
+.nt-svg-sphere {fill:var(--soft); stroke:var(--ink); stroke-width:1.3}
+.nt-svg-axis {stroke:var(--muted); stroke-width:1}
+.nt-svg-label {font:12px var(--mono); fill:var(--muted)}
+.nt-svg-label.is-on {fill:var(--accent); font-weight:600}
+.nt-svg-state {stroke:var(--accent); stroke-width:2.4; stroke-linecap:round}
+.nt-svg-dot {fill:var(--accent)}
+.nt-svg-trail {fill:none; stroke:var(--accent); stroke-width:1.4; opacity:.35}
+.nt-svg-warm {fill:none; stroke:var(--nt-warm); stroke-width:2}
+.nt-svg-grid {stroke:var(--nt-grid); stroke-width:1}
+.nt-svg-tick {font:11px var(--mono); fill:var(--muted)}
+
+/* Repository anatomy */
+.nt-steps {list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line)}
+.nt-steps li {padding:16px 18px 4px 0}
+.nt-steps li+li {padding-left:18px; border-left:1px solid var(--line)}
+.nt-steps b {font:600 15px/1.4 var(--sans); color:var(--ink)}
+.nt-steps p {margin-top:6px; font:14.5px/1.6 var(--serif); color:var(--muted)}
+.nt-resources {display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:28px; font:14px/1.5 var(--sans)}
+.nt-end {margin:clamp(48px,6vw,80px) 0 20px; padding-top:18px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; font:14px/1.5 var(--sans); color:var(--muted)}
+.nt-end a {color:var(--accent)}
+
+@media (max-width:860px){
+  .nt-cover-grid,.nt-two {grid-template-columns:1fr}
+  .nt-fig {padding-left:0; border-left:0; padding-top:18px; border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .nt-strip,.nt-steps {grid-template-columns:1fr}
+  .nt-strip>div+div,.nt-steps li+li {padding-left:0; border-left:0; border-top:1px solid var(--line)}
+  .nt-demo {grid-template-columns:1fr}
+  .nt-bars button {grid-template-columns:20px minmax(0,1fr) 70px 28px}
+}
+
+/* Mounts for figures drawn by notes-figures.js */
+.nt-fig-mount svg {display:block; width:100%; height:auto; overflow:visible}
+.nt-cover-figure .nt-fig-mount {max-width:360px; margin:auto}
+.nt-cover-figure .nt-fig-mount canvas {display:block; width:100%; height:auto; image-rendering:pixelated}
+.nt-fig .nt-fig-mount {margin-top:14px}
+.nt-fig-img {margin-top:14px; border:1px solid var(--line); background:#fff}
+.nt-fig-img img {display:block; width:100%; height:auto}
+.nt-code {margin:14px 0 0; padding:14px 16px; background:var(--nt-panel); border-left:2px solid var(--accent); font:12.5px/1.6 var(--mono); color:var(--ink); overflow-x:auto; white-space:pre}
+.nt-code .c {color:var(--muted)}
+.nt-list {list-style:none; margin:14px 0 0; padding:0; border-top:1px solid var(--line)}
+.nt-list li {display:grid; grid-template-columns:30px minmax(0,1fr) auto; gap:12px; align-items:baseline; padding:11px 0; border-bottom:1px solid var(--line); font:14.5px/1.45 var(--sans); color:var(--ink)}
+.nt-list li .n {font:12px var(--mono); color:var(--accent)}
+.nt-list li small {display:block; margin-top:2px; font-size:13px; color:var(--muted)}
+.nt-list li .k {font:12px var(--mono); color:var(--muted); text-align:right}
+.nt-toggles {display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.nt-toggles button {min-width:40px; padding:7px 10px; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); font:600 14px var(--mono); cursor:pointer}
+.nt-toggles button[aria-pressed=true] {background:var(--accent); border-color:var(--accent); color:var(--paper)}
+.nt-legend {display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:10px; font:12.5px/1.4 var(--sans); color:var(--muted)}
+.nt-legend i {display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px}
+.nt-gloss {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; margin-top:14px; border-top:1px solid var(--line)}
+.nt-gloss div {padding:12px 12px 12px 0; border-bottom:1px solid var(--line)}
+.nt-gloss div:nth-child(even) {padding-left:12px; border-left:1px solid var(--line)}
+.nt-gloss b {display:block; font:500 19px/1.3 var(--serif); color:var(--ink)}
+.nt-gloss span {font:13px/1.4 var(--sans); color:var(--muted)}
+.nt-fig .nt-fig-mount canvas {display:block; width:100%; max-width:340px; height:auto; image-rendering:pixelated; margin:0 auto}

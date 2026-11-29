@@ -1,0 +1,52 @@
+---
+layout: notes
+title: Qiskit Projects
+slug: qiskit-projects
+group: Quantum applications
+nav: writing
+permalink: /writing/qiskit-projects/
+repo: https://github.com/MonitSharma/qiskit-projects
+description: Smaller Qiskit projects, including a qubit-saving way to encode inequality constraints, a time crystal on a quantum processor, TSP on real hardware and quantum games.
+cover:
+  meta: Started June 2022 · Jupyter
+  headline: Smaller experiments in Qiskit,
+  muted: from optimisation to time crystals.
+  intro: A collection of self-contained projects built with Qiskit. The main one tackles a practical problem in quantum optimisation, encoding inequality constraints without the extra qubits they usually need. The others look at a time-crystal experiment, run the travelling salesman problem on real hardware, and build small quantum games.
+  links: []
+  figure:
+    type: spins
+    label: A chain of ten spins flipping between up and down on every drive period
+    caption: A discrete time crystal. Driven spins flip every period, so the pattern repeats every two periods, and disorder keeps it stable. Schematic.
+    config: {}
+  strip:
+    - {label: Projects, big: "4", note: "Optimisation, time crystals, TSP on hardware and quantum games."}
+    - {label: Qubits saved, big: "≈ 36", small: "at 9 items", note: "Bin packing with the new penalty versus slack variables."}
+    - {label: Notebooks, big: "7", note: "Plus Python modules for the games and the optimisation code."}
+  contents:
+    - {href: "#slack", text: Removing slack variables}
+    - {href: "#others", text: The other projects}
+---
+<section class="nt-section" id="slack" aria-labelledby="qp-s-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="qp-s-title">Inequality constraints without slack qubits</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>Quantum optimisers such as QAOA take problems as a QUBO, which has no direct way to say “the items in this bin weigh at most B”. The standard fix turns each inequality into an equality with extra <strong>slack variables</strong>, and every slack bit costs a qubit.</p>
+      <p>This project, done as a team, replaces the slack variables with a penalty built from a quadratic approximation of an exponential. It is large when a bin is overfull and small otherwise, so the constraint is enforced without adding any qubits.</p>
+      <p>On bin packing the saving grows with problem size, as the plot shows. For three items QAOA with the new penalty found the optimal packing in every repetition, while the standard encoding did not find it.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Qubits needed for bin packing</span>
+      <span class="nt-fig-sub">Standard slack-variable encoding (green) against the new penalty (red). Plot from the repository.</span>
+      <div class="nt-fig-img"><img src="{{ '/assets/imgs/notes/slack-variables-num-qubits.png' | relative_url }}" width="432" height="288" alt="Number of qubits against number of items, 2 to 9. The standard approach rises from about 9 to 112 qubits; the new approach from about 2 to 76." loading="lazy"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="others" aria-labelledby="qp-o-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="qp-o-title">The other projects</h2></div>
+  <ol class="nt-steps">
+    <li><b>Time-crystalline order</b><p>A notebook on Google Quantum AI's time-crystal experiment: driven spins that flip every period and keep their pattern despite imperfect pulses.</p></li>
+    <li><b>TSP on real hardware</b><p>The travelling salesman problem written as a QUBO and run on real quantum hardware.</p></li>
+    <li><b>Quantum games</b><p>Small games built on quantum effects, including “find the impostor”, a game comparing quantum and classical strategies, and quantum Pong.</p></li>
+  </ol>
+</section>

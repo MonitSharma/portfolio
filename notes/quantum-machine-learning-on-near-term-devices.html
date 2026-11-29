@@ -1,0 +1,63 @@
+---
+layout: notes
+title: QML on Near-Term Devices
+slug: quantum-machine-learning-on-near-term-devices
+group: Quantum applications
+nav: writing
+permalink: /writing/quantum-machine-learning-on-near-term-devices/
+repo: https://github.com/MonitSharma/Quantum-Machine-Learning-on-Near-Term-Quantum-Devices
+description: Quantum machine learning projects on real datasets, from galaxy images and chest X-rays to Higgs boson events, built for today's noisy devices.
+cover:
+  meta: Started January 2021 · Jupyter
+  headline: Quantum machine learning on real data,
+  muted: sized for today's noisy devices.
+  intro: These are quantum machine learning projects I did while learning, teaching and working on my master's degree. Each takes a real dataset, such as telescope images of galaxies, chest X-rays or particle-collision events, and asks what a small quantum model can do with it.
+  note: The models are kept small enough to simulate and to run on the few-qubit devices available at the time.
+  links: []
+  figure:
+    type: quanv
+    label: A two-by-two window slides over a galaxy-like image and fills in a smaller feature map
+    caption: A quantum convolution. Each 2×2 patch of the image is encoded into four qubits, and a small circuit turns it into one pixel of the feature map. Schematic.
+    config: {}
+  strip:
+    - {label: Projects, big: "6", note: "Astronomy, medical imaging, particle physics and tutorials."}
+    - {label: Notebooks, big: "15", note: "In Qiskit, Cirq with TensorFlow Quantum, and PyTorch."}
+    - {label: On GitHub, big: "114", small: "stars · 17 forks", note: "Started January 2021."}
+  contents:
+    - {href: "#projects", text: The projects}
+    - {href: "#how", text: What they share}
+projects:
+  open: 0
+  rows:
+    - {label: Galaxy detection, value: 1, text: "Finding galaxies in telescope images with a quantum neural network. The repository includes 268 training images.", items: ["Qiskit", "quantum neural network", "268 images"]}
+    - {label: Quantum CNN tutorials, value: 7, text: "Quantum convolutional neural networks built three ways, compared with a classical CNN on MNIST.", items: ["Cirq + TensorFlow Quantum", "PyTorch + Qiskit", "classical CNN baseline", "MNIST"]}
+    - {label: QCNN for pneumonia detection, value: 3, text: "A quantum convolutional network classifying chest X-rays.", items: ["chest X-rays", "QCNN"]}
+    - {label: Higgs classification, value: 3, text: "Separating Higgs-boson signal events from background with a variational classifier.", items: ["particle physics", "variational classifier"]}
+    - {label: Quantum SVM on QCD data, value: 1, text: "A quantum-kernel support vector machine on high-energy physics data.", items: ["quantum kernel", "SVM"]}
+    - {label: Data re-uploading, value: 0, text: "A quantum convolutional model that encodes the data more than once."}
+---
+<section class="nt-section" id="projects" aria-labelledby="qn-p-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="qn-p-title">Six projects, four kinds of data</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>The largest project is <strong>galaxy detection</strong>: telescope images, preprocessed and fed to a quantum neural network. The 268 images in the repository make it the heaviest folder by far.</p>
+      <p>Two projects use quantum convolutional networks, one on chest X-rays for pneumonia and one as a set of tutorials that builds the same model in Cirq with TensorFlow Quantum and in PyTorch with Qiskit, next to a classical CNN.</p>
+      <p>The two particle-physics projects classify Higgs-boson events and run a quantum-kernel SVM on QCD data.</p>
+      <p class="nt-small">Counts are notebooks per project folder. Click a project for details.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Notebooks by project</span>
+      <span class="nt-fig-sub">15 notebooks in the repository</span>
+      <div class="nt-fig-mount" data-fig="bars" data-config="{{ page.projects | jsonify | escape }}"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="how" aria-labelledby="qn-h-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="qn-h-title">What they share</h2></div>
+  <ol class="nt-steps">
+    <li><b>Shrink the data</b><p>Real images have thousands of pixels and devices have a handful of qubits, so each project starts by downsampling or reducing features to fit.</p></li>
+    <li><b>Encode and train</b><p>Features become rotation angles; trainable gates and entanglers follow; a classical optimiser updates the parameters from measured outputs.</p></li>
+    <li><b>Measure</b><p>Accuracy on held-out data, and in the CNN tutorials a classical network on the same data for comparison.</p></li>
+  </ol>
+</section>

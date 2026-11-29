@@ -1,0 +1,111 @@
+# Notes, solutions and code published on GitHub, shown under "Notes & code" on /writing/.
+# Groups appear in this order; `kind` is the small label above each title.
+# `page` (optional) is a page on this site; cards link there instead of the repository site.
+- group: Quantum computing
+  items:
+    - title: Learn Quantum Computing for Free
+      page: /writing/learn-quantum-computing-for-free/
+      kind: Guide
+      url: https://monitsharma.github.io/Learn-Quantum-Computing-For-Free/
+      note: A curated guide to free quantum computing material, from a single qubit to algorithms.
+    - title: Learn Quantum Computing with Qiskit
+      page: /writing/learn-quantum-computing-with-qiskit/
+      kind: Course notes
+      url: https://monitsharma.github.io/Learn-Quantum-Computing-with-Qiskit/
+      note: Quantum computing concepts worked through as Qiskit programs.
+    - title: Nielsen & Chuang Solutions
+      page: /writing/nielsen-chuang-solutions/
+      kind: Solutions
+      url: https://monitsharma.github.io/Nielsen-Chuang-Solutions/
+      note: Worked solutions to exercises from Quantum Computation and Quantum Information.
+    - title: Quantum Papers Explained with Code
+      page: /writing/quantum-papers-explained-with-code/
+      kind: Paper code
+      url: https://monitsharma.github.io/Quantum-Papers-Explained-with-Code/
+      note: Landmark quantum papers reproduced in annotated, runnable code.
+    - title: Quantum Codebooks
+      page: /writing/quantum-codebooks/
+      kind: Solutions
+      url: https://monitsharma.github.io/Quantum-Codebooks/
+      note: Solutions to the Qiskit and Xanadu codebooks.
+    - title: Qiskit Summer School & Quantum Challenges
+      page: /writing/qiskit-summer-school-and-quantum-challenges/
+      kind: Solutions
+      url: https://monitsharma.github.io/Qiskit-Summer-School-and-Quantum-Challenges/
+      note: My solutions to IBM summer-school labs and quantum challenges.
+    - title: Qiskit in Hindi
+      page: /writing/qiskit-hindi-tutorials/
+      kind: Translation
+      url: https://monitsharma.github.io/Qiskit-Hindi-Tutorials/
+      note: Qiskit tutorials translated into Hindi.
+
+- group: Quantum applications
+  items:
+    - title: QSVT Linear Solvers
+      page: /work/qsvt-linear-solvers/
+      kind: Research code
+      url: https://monitsharma.github.io/qsvt-linear-solvers/
+      note: A quantum linear-system solver built from scratch, tested on IBM and Quantinuum hardware.
+    - title: Learn Quantum Machine Learning
+      page: /writing/learn-quantum-machine-learning/
+      kind: Course notes
+      url: https://monitsharma.github.io/Learn-Quantum-Machine-Learning/
+      note: Notes and code on quantum machine learning.
+    - title: QML on Near-Term Devices
+      page: /writing/quantum-machine-learning-on-near-term-devices/
+      kind: Experiments
+      url: https://monitsharma.github.io/Quantum-Machine-Learning-on-Near-Term-Quantum-Devices/
+      note: Quantum machine learning experiments on noisy hardware.
+    - title: Quantum Finance & Numerical Methods
+      page: /writing/quantum-finance-and-numerical-methods/
+      kind: Labs
+      url: https://monitsharma.github.io/Quantum-Finance-and-Numerical-Methods/
+      note: Numerical labs on quantum computing in finance.
+    - title: Qiskit Projects
+      page: /writing/qiskit-projects/
+      kind: Experiments
+      url: https://monitsharma.github.io/qiskit-projects/
+      note: Smaller Qiskit experiments, from optimization to hardware runs.
+    - title: D-Wave Projects
+      page: /writing/dwave-projects/
+      kind: Experiments
+      url: https://monitsharma.github.io/dwave_projects/
+      note: Quantum annealing and combinatorial optimization with D-Wave Ocean.
+
+- group: Scientific computing & programming
+  items:
+    - title: Numerical Linear Algebra
+      page: /writing/numerical-linear-algebra/
+      kind: Course notes
+      url: https://monitsharma.github.io/Numerical-Linear-Algebra/
+      note: Computational linear algebra, from theory to code.
+    - title: Computational Methods in Physics
+      page: /writing/computational-methods-in-physics/
+      kind: Course notes
+      url: https://monitsharma.github.io/Computational-Methods-in-Physics/
+      note: Classical numerical methods applied to physics problems.
+    - title: Computational High-Energy Physics
+      page: /writing/computational-high-energy-physics/
+      kind: Experiments
+      url: https://monitsharma.github.io/Computational-High-Energy-Physics/
+      note: Numerical experiments in particle physics.
+    - title: LeetGPU Solutions
+      page: /writing/leetgpu-solutions/
+      kind: Solutions
+      url: https://monitsharma.github.io/LeetGPU-Solutions/
+      note: CUDA kernels for GPU programming problems.
+    - title: LeetCode Solutions
+      page: /writing/leetcode-solutions/
+      kind: Solutions
+      url: https://monitsharma.github.io/LeetCode-Solutions/
+      note: 435 problems solved in Java, Python and C++.
+    - title: The Atelier Lab
+      page: /work/atelier-lab/
+      kind: Tools
+      url: https://monitsharma.github.io/The-Atelier-Lab/
+      note: Tools and experiments with language models and agents.
+    - title: Medium Articles Code
+      page: /writing/medium-articles-code/
+      kind: Article code
+      url: https://monitsharma.github.io/medium_articles/
+      note: The code behind my Medium articles.

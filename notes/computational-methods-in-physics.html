@@ -1,0 +1,70 @@
+---
+layout: notes
+title: Computational Methods in Physics
+slug: computational-methods-in-physics
+group: Scientific computing & programming
+nav: writing
+permalink: /writing/computational-methods-in-physics/
+repo: https://github.com/MonitSharma/Computational-Methods-in-Physics
+description: Sixteen lecture notebooks on scientific Python for physics, with problem sets and simulation projects on ODEs, the Ising model and the Schrödinger equation.
+cover:
+  meta: Started September 2021 · Python, C++
+  headline: Physics, one simulation at a time,
+  muted: from Python basics to the Ising model.
+  intro: This repository is a course in computational physics. Sixteen lecture notebooks build the toolkit, from Python and NumPy through integration and differential equations to Monte Carlo methods, and the problem sets and projects apply it to real physical systems.
+  note: The projects include a two-dimensional Ising model and a particle in a Penning trap, run in C++ and analysed in Python.
+  links: []
+  figure:
+    type: ising
+    label: A 64 by 64 grid of spins evolving under the Metropolis algorithm as the temperature rises and falls around the critical point
+    caption: The 2D Ising model with the Metropolis algorithm, one of the projects. The temperature drifts around the critical point, where domains form and break up.
+    config: {n: 64}
+  strip:
+    - {label: Lecture notebooks, big: "16", note: "Python, NumPy, SciPy, integration, ODEs, Monte Carlo and more."}
+    - {label: Simulation projects, big: "9", note: "Including the Ising model, a Penning trap and the Schrödinger equation."}
+    - {label: Problem sets, big: "3", note: "With lab sheets and solutions."}
+  contents:
+    - {href: "#ode", text: "Try it: Euler versus RK4"}
+    - {href: "#ising", text: "Try it: the Ising model"}
+    - {href: "#contents", text: What is inside}
+---
+<section class="nt-section" id="ode" aria-labelledby="cp-o-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="cp-o-title">Try it: why the integrator matters</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>Lecture 14 solves ordinary differential equations, and the first lesson is that the obvious method can be badly wrong. <strong>Euler's method</strong> steps forward along the current slope. For an oscillating system that small error always pushes outward, so the energy grows step after step.</p>
+      <p>The <strong>fourth-order Runge–Kutta</strong> method samples the slope four times per step and combines them. Its error per step is far smaller, so a swinging pendulum stays on its closed orbit in phase space.</p>
+      <p>Make the time step larger and watch Euler spiral away while RK4 holds.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">A pendulum in phase space</span>
+      <span class="nt-fig-sub">Started at θ = 1.2 rad, at rest, integrated for 30 time units</span>
+      <div class="nt-fig-mount" data-fig="ode" data-config="{}"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="ising" aria-labelledby="cp-i-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="cp-i-title">Try it: a phase transition on a grid</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>In the Ising model every site on a grid holds a spin, up or down, and neighbouring spins prefer to agree. Heat makes them flip at random. The Metropolis algorithm simulates this by proposing single flips and accepting them with the right probability.</p>
+      <p>Below a critical temperature, about <strong>2.269</strong> in these units, agreement wins and large domains form until one direction takes over: a magnet. Above it, thermal noise wins and the magnetisation averages to zero.</p>
+      <p>The project estimates that critical temperature from simulations on growing grids. Here you can set the temperature yourself.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Metropolis simulation, 64 × 64 spins</span>
+      <span class="nt-fig-sub">Blue: spin up. Pale: spin down. Periodic boundaries.</span>
+      <div class="nt-fig-mount" data-fig="ising" data-config="{&quot;interactive&quot;:true,&quot;n&quot;:64}"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="contents" aria-labelledby="cp-c-title">
+  <div class="nt-section-heading"><span class="nt-section-index">03</span><h2 id="cp-c-title">What is inside</h2></div>
+  <ol class="nt-steps">
+    <li><b>Lecture notebooks</b><p>Sixteen lectures: Python, data types, NumPy, random numbers, plotting, SciPy, integration, data analysis, Bayes' theorem, machine learning, classes, ODEs, SymPy and Monte Carlo methods.</p></li>
+    <li><b>Problem sets</b><p>Three sets with lab sheets, ending with finite-difference methods for the wave equation.</p></li>
+    <li><b>Projects</b><p>Write-ups from a computational physics course (FYS3150/4150): the Poisson equation, a buckling beam as an eigenvalue problem, a Penning trap, the 2D Ising model and the 2D Schrödinger equation.</p></li>
+  </ol>
+</section>

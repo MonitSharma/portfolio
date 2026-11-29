@@ -1,0 +1,70 @@
+---
+layout: notes
+title: Quantum Papers Explained with Code
+slug: quantum-papers-explained-with-code
+group: Quantum computing
+nav: writing
+permalink: /writing/quantum-papers-explained-with-code/
+repo: https://github.com/MonitSharma/Quantum-Papers-Explained-with-Code
+description: Reproductions of landmark quantum computing papers in runnable notebooks, from quantum volume to the 127-qubit utility experiment.
+cover:
+  meta: Started June 2023 · Jupyter
+  headline: Reading quantum papers by rerunning them,
+  muted: one figure at a time.
+  intro: A paper's claims are easiest to understand when you rebuild its figures yourself. This repository does that for papers I wanted to understand properly, with notebooks that reproduce their main results and notes written while reading.
+  note: The largest reproduction is IBM's 2023 utility experiment, rebuilt figure by figure. The others cover error mitigation, circuit cutting, encodings and benchmarks.
+  links: []
+  figure:
+    type: zne
+    label: Zero-noise extrapolation, measurements at noise ×1, ×2 and ×3 extrapolated back to zero noise
+    caption: Zero-noise extrapolation, one of the reproduced techniques. Measure at amplified noise, then extrapolate back to zero. Toy model.
+    config: {small: true}
+  strip:
+    - {label: Papers reproduced, big: "7", note: "Error mitigation, circuit cutting, encodings, benchmarks and QML."}
+    - {label: Notebooks, big: "26", note: "Plus 22 files of reading notes on further papers."}
+    - {label: Largest, big: "12", small: "notebooks", note: "The utility experiment, rebuilt figure by figure."}
+  contents:
+    - {href: "#papers", text: The papers}
+    - {href: "#zne", text: "Try it: zero-noise extrapolation"}
+papers:
+  open: 0
+  rows:
+    - {label: Evidence for the utility of quantum computing, sub: "Kim et al., Nature 2023", value: 12, text: "The 127-qubit kicked Ising experiment with error mitigation. The notebooks rebuild Figures 2, 3 and 4 and include a small-scale test.", items: ["Fig. 2", "Fig. 3a", "Fig. 3b", "Fig. 3c", "Fig. 4a", "Fig. 4b", "small-scale test"]}
+    - {label: Quantum random access optimization, sub: "QRAO", value: 5, text: "Encoding several classical bits into one qubit to solve larger MaxCut problems, compared with QAOA.", items: ["(3,2,p) QRAC", "5 bits in 2 qubits", "9 bits in 2 qubits", "QRAO", "QAOA baseline"]}
+    - {label: CutQC, sub: "Tang et al., 2021", value: 3, text: "Cutting a large circuit into smaller pieces that fit on today's devices, then recombining the results.", items: ["automatic cut finding", "manual cutting", "cutting with Quantum Serverless"]}
+    - {label: Quanvolutional neural networks, sub: "Henderson et al., 2019", value: 2, text: "Random quantum circuits as convolution filters for image data."}
+    - {label: Quantum volume, sub: "Cross et al., 2019", value: 2, text: "The quantum volume benchmark, measured on IBM's Belem and Jakarta devices.", items: ["ibmq_belem", "ibmq_jakarta"]}
+    - {label: Virtual two-qubit gates, sub: "Mitarai & Fujii, 2021", value: 1, text: "Replacing a two-qubit gate by sampling single-qubit operations."}
+    - {label: Zero-noise extrapolation, sub: "Temme et al., 2017", value: 1, text: "Amplifying noise on purpose and extrapolating back to the noiseless value."}
+---
+<section class="nt-section" id="papers" aria-labelledby="qp-papers-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="qp-papers-title">The papers</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>Most of the work went into one paper: IBM's 2023 demonstration that a noisy 127-qubit processor, with careful error mitigation, could produce results that were hard to check by brute-force simulation. <strong>Twelve notebooks rebuild its figures</strong>, with shared analysis code.</p>
+      <p>The rest are smaller studies of ideas that come up again and again in near-term quantum computing: making noise work for you (zero-noise extrapolation), splitting circuits that are too large (CutQC, virtual two-qubit gates), packing more problem into fewer qubits (QRAO), and measuring what a device can actually do (quantum volume).</p>
+      <p class="nt-small">Several have a written explanation in the Quantum Papers Explained series on Medium. Click a paper to see its notebooks.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Notebooks per paper</span>
+      <span class="nt-fig-sub">26 notebooks in the repository</span>
+      <div class="nt-fig-mount" data-fig="bars" data-config="{{ page.papers | jsonify | escape }}"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="zne" aria-labelledby="qp-zne-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="qp-zne-title">Try it: zero-noise extrapolation</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>Noise pulls a measured expectation value away from its true value. You cannot turn the noise off, but you can turn it up, for example by stretching gate pulses or repeating gates in pairs that cancel.</p>
+      <p>Measure at noise scales ×1, ×2 and ×3, fit a curve through the three points, and read off where it meets zero noise. A straight line is robust but biased; a quadratic through the points (Richardson extrapolation) is closer when the noise is mild and less stable when it is strong.</p>
+      <p>The same idea, in a more careful form, is what made the utility experiment's results usable.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Extrapolating to zero noise</span>
+      <span class="nt-fig-sub">Toy model: the signal decays as exp(−γ · noise scale). Horizontal axis: noise scale.</span>
+      <div class="nt-fig-mount" data-fig="zne" data-config="{&quot;interactive&quot;:true}"></div>
+    </figure>
+  </div>
+</section>

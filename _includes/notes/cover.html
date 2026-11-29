@@ -1,0 +1,29 @@
+{% comment %}Cover for a notes & code page, built from page.cover in front matter:
+  meta, headline, muted, intro, note, links [{text,url}], figure {type, caption, config},
+  strip [{label, big, small, note}], contents [{href, text}].{% endcomment %}
+{% assign c = page.cover %}
+<header class="nt-cover" id="overview">
+  <div class="nt-masthead">
+    <span>Notes &amp; code <span aria-hidden="true">/</span> <b>{{ page.title | escape }}</b></span>
+    <span>{{ c.meta }}</span>
+  </div>
+  <div class="nt-cover-grid">
+    <div>
+      <h1>{{ c.headline }} <span>{{ c.muted }}</span></h1>
+      <p class="nt-intro">{{ c.intro }}</p>
+      {% if c.note %}<p class="nt-cover-note">{{ c.note }}</p>{% endif %}
+      <div class="nt-actions">
+        <a class="nt-button" href="{{ page.repo }}" target="_blank" rel="noopener">Open the repository <span aria-hidden="true">↗</span></a>
+        {% for l in c.links %}<a class="nt-link" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.text }} ↗</a>{% endfor %}
+      </div>
+    </div>
+    <figure class="nt-cover-figure">
+      <div class="nt-fig-mount" data-fig="{{ c.figure.type }}" data-config="{% if c.figure.data %}{{ site.data.notes[c.figure.data] | jsonify | escape }}{% else %}{{ c.figure.config | jsonify | escape }}{% endif %}" role="img" aria-label="{{ c.figure.label | escape }}"></div>
+      <figcaption>{{ c.figure.caption }}</figcaption>
+    </figure>
+  </div>
+  <dl class="nt-strip">{% for s in c.strip %}
+    <div><dt>{{ s.label }}</dt><dd class="nt-big">{{ s.big }}{% if s.small %} <small>{{ s.small }}</small>{% endif %}</dd><dd class="nt-note">{{ s.note }}</dd></div>{% endfor %}
+  </dl>
+  {% if c.contents %}<nav class="nt-contents" aria-label="On this page">{% for l in c.contents %}<a href="{{ l.href }}">{{ l.text }}</a>{% endfor %}</nav>{% endif %}
+</header>

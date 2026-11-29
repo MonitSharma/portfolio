@@ -1,0 +1,66 @@
+---
+layout: notes
+title: Quantum Codebooks
+slug: quantum-codebooks
+group: Quantum computing
+nav: writing
+permalink: /writing/quantum-codebooks/
+repo: https://github.com/MonitSharma/Quantum-Codebooks
+description: Worked solutions to the Xanadu Quantum Codebook, QuTiP and Microsoft Q# exercises, across four quantum programming frameworks.
+cover:
+  meta: Started January 2023 · Jupyter
+  headline: Four quantum frameworks,
+  muted: worked through exercise by exercise.
+  intro: Codebooks are sets of short programming exercises that teach quantum computing by making you write the circuits. This repository holds my solutions to Xanadu's Quantum Codebook in PennyLane, along with notebooks in QuTiP and Microsoft's Q#.
+  note: Seeing the same algorithm in PennyLane, QuTiP and Q# is a good way to separate the idea from the syntax.
+  links: []
+  figure:
+    type: grover
+    label: Grover's algorithm on eight states. The marked state's amplitude grows with each oracle and reflection step.
+    caption: Grover search on three qubits, from the codebook's Grover module. Each round flips the marked state and reflects every amplitude about the mean.
+    config: {n: 8, marked: 5}
+  strip:
+    - {label: Notebooks, big: "132", note: "Exercises and worked solutions."}
+    - {label: Frameworks, big: "4", note: "PennyLane, QuTiP, Q# and Qiskit."}
+    - {label: Codebook modules, big: "8", note: "From the basics to Shor, Grover, Hamiltonian simulation and error correction."}
+  contents:
+    - {href: "#frameworks", text: Frameworks}
+    - {href: "#grover", text: "Try it: Grover search"}
+frameworks:
+  open: 0
+  rows:
+    - {label: Xanadu Quantum Codebook, sub: "PennyLane", value: 97, text: "The full codebook (48 notebooks) and a separate set of worked solutions (49).", items: ["Introduction", "Algorithms", "Fourier", "Quantum phase estimation", "Shor's algorithm", "Grover's algorithm", "Hamiltonian simulation", "Error correction"]}
+    - {label: QuTiP codebooks, sub: "QuTiP", value: 23, text: "Pulse-level simulation, relaxation times, randomized benchmarking, and ways to picture a state: Bloch-sphere animations, Wigner functions and process tomography.", items: ["Pulse-level simulation", "Relaxation time", "Randomized benchmarking", "10-qubit QFT", "Wigner functions", "Process tomography", "Qubism visualisations"]}
+    - {label: Microsoft Q#, sub: "Q#", value: 12, text: "Core ideas and algorithms written in Q#.", items: ["States", "Gates", "Entanglement", "Teleportation", "No-cloning", "CHSH game", "Oracles", "Deutsch", "Deutsch–Jozsa", "Simon", "Grover", "Shor"]}
+    - {label: Qiskit textbook, sub: "Qiskit", value: 1, text: "An index into the Qiskit textbook chapters, which have their own repository."}
+---
+<section class="nt-section" id="frameworks" aria-labelledby="cb-fw-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="cb-fw-title">The same ideas in four frameworks</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>Most of the repository is the <strong>Xanadu Quantum Codebook</strong>: eight modules that start with single-qubit gates and end with Shor's algorithm, Hamiltonian simulation and error correction, all written in PennyLane.</p>
+      <p>The QuTiP notebooks cover what the others mostly skip: simulating qubits at the level of control pulses, measuring relaxation and gate errors, and ways to picture a state beyond the Bloch sphere. The Q# notebooks come at the standard algorithms from Microsoft's side, with a different language and type system.</p>
+      <p class="nt-small">Counts are notebooks per folder. Click a framework for details.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Notebooks by framework</span>
+      <span class="nt-fig-sub">132 notebooks in the repository</span>
+      <div class="nt-fig-mount" data-fig="bars" data-config="{{ page.frameworks | jsonify | escape }}"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="grover" aria-labelledby="cb-gr-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="cb-gr-title">Try it: how many Grover iterations?</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>Grover's algorithm finds a marked item among <span class="nt-math">N</span> in about <span class="nt-math">(π/4)√N</span> steps. Each step rotates the state a fixed angle towards the answer, so the success probability rises and then falls again: stop too early or too late and you miss.</p>
+      <p>The plot shows the exact success probability <span class="nt-math">sin²((2k+1)θ)</span>, with <span class="nt-math">sin θ = 1/√N</span>, after <span class="nt-math">k</span> iterations. Add qubits and watch the best stopping point move out as the square root of the search space.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Success probability after k iterations</span>
+      <span class="nt-fig-sub">One marked item among 2ⁿ</span>
+      <div class="nt-fig-mount" data-fig="grover-sim" data-config="{}"></div>
+    </figure>
+  </div>
+</section>

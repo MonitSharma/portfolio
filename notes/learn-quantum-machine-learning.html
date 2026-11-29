@@ -1,0 +1,66 @@
+---
+layout: notes
+title: Learn Quantum Machine Learning
+slug: learn-quantum-machine-learning
+group: Quantum applications
+nav: writing
+permalink: /writing/learn-quantum-machine-learning/
+repo: https://github.com/MonitSharma/Learn-Quantum-Machine-Learning
+description: Nineteen notebooks on quantum machine learning, from the maths of quantum states to variational classifiers, quantum gradients and QAOA.
+cover:
+  meta: Started March 2022 · Jupyter
+  headline: Quantum machine learning,
+  muted: built up from the maths to trained models.
+  intro: These notebooks start with probability, measurement and mixed states, then build the pieces a quantum model needs, such as data encoding, trainable circuits and gradients, and train small classifiers with them in PennyLane and Qiskit.
+  note: They were written while I was learning the field, so each notebook explains one idea and then uses it.
+  links: []
+  figure:
+    type: circuit
+    label: A two-qubit variational circuit that alternates data-encoding rotations with trainable rotations and an entangling gate
+    caption: A data re-uploading model. Data is encoded (orange) and trainable rotations (blue) act in between. Repeating the encoding is what makes the model expressive.
+    config:
+      qubits: [q0, q1]
+      colW: 46
+      gates:
+        - {k: "RX(x)", q: 0, col: 0, warm: true}
+        - {k: "RX(x)", q: 1, col: 0, warm: true}
+        - {k: "RY(θ)", q: 0, col: 1}
+        - {k: "RY(θ)", q: 1, col: 1}
+        - {k: CZ, c: 0, t: 1, col: 2}
+        - {k: "RX(x)", q: 0, col: 3, warm: true}
+        - {k: "RX(x)", q: 1, col: 3, warm: true}
+        - {k: "RY(θ)", q: 0, col: 4}
+        - {k: "RY(θ)", q: 1, col: 4}
+        - {k: M, q: 0, col: 5}
+  strip:
+    - {label: Notebooks, big: "19", note: "From the maths of quantum states to QAOA."}
+    - {label: Frameworks, big: "2", note: "PennyLane and Qiskit, one notebook on AWS Braket."}
+    - {label: On GitHub, big: "90", small: "stars · 27 forks", note: "Started March 2022."}
+  contents:
+    - {href: "#fourier", text: "Try it: models as Fourier series"}
+    - {href: "#notebooks", text: The notebooks}
+---
+<section class="nt-section" id="fourier" aria-labelledby="lm-f-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="lm-f-title">Try it: a quantum model is a Fourier series</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>One notebook works through a result by Schuld, Sweke and Meyer (2021): if data enters a circuit through rotations like <span class="nt-math">RX(x)</span>, then whatever the trainable gates do, the model's output is a <strong>Fourier series in x</strong>.</p>
+      <p>Which frequencies it can contain depends only on how the data is encoded. With one encoding rotation the model can only draw a single sine wave. Each extra repetition, as in the circuit above, adds one more frequency.</p>
+      <p>Move the slider to give the model more encoding layers and watch the best possible fit to a square-ish target improve. This is the limit of what any training could reach with that encoding.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Best fit with L encoding layers</span>
+      <span class="nt-fig-sub">Least-squares fit of a degree-L Fourier series to the target points</span>
+      <div class="nt-fig-mount" data-fig="fourier" data-config="{}"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="notebooks" aria-labelledby="lm-n-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="lm-n-title">The notebooks</h2></div>
+  <ol class="nt-steps">
+    <li><b>Foundations</b><p>What quantum machine learning is, the maths of states, classical and quantum probabilities, measurement and mixed states, and how closed and open systems evolve.</p></li>
+    <li><b>Training</b><p>Qubit rotations as a first optimisation problem, hybrid computation, adjoint differentiation and quantum gradients with backpropagation, and circuits under noise.</p></li>
+    <li><b>Models</b><p>A variational classifier on the Iris data, a data re-uploading classifier, quantum models as Fourier series, galaxy detection with a quantum neural network, and QAOA.</p></li>
+  </ol>
+</section>

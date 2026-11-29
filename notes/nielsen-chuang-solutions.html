@@ -1,0 +1,108 @@
+---
+layout: notes
+title: Nielsen & Chuang Solutions
+slug: nielsen-chuang-solutions
+group: Quantum computing
+nav: writing
+permalink: /writing/nielsen-chuang-solutions/
+repo: https://github.com/MonitSharma/Nielsen-Chuang-Solutions
+description: Worked LaTeX solutions to the exercises in Nielsen and Chuang's Quantum Computation and Quantum Information, chapter by chapter.
+script: /assets/js/notes-nielsen-chuang.js
+---
+<header class="nt-cover" id="overview">
+  <div class="nt-masthead">
+    <span>Notes &amp; code <span aria-hidden="true">/</span> <b>Nielsen &amp; Chuang Solutions</b></span>
+    <span>Started July 2022 · LaTeX</span>
+  </div>
+  <div class="nt-cover-grid">
+    <div>
+      <h1>Worked solutions to Nielsen &amp; Chuang, <span>one exercise at a time.</span></h1>
+      <p class="nt-intro"><em>Quantum Computation and Quantum Information</em> is the standard textbook of the field, and most of what it teaches lives in its exercises. This repository writes out solutions to them in LaTeX, chapter by chapter, and compiles them into one manual.</p>
+      <p class="nt-cover-note">It began as my own notes while working through the book and grew into a shared effort, with other students adding solutions through pull requests.</p>
+      <div class="nt-actions">
+        <a class="nt-button" href="{{ page.repo }}" target="_blank" rel="noopener">Open the repository <span aria-hidden="true">↗</span></a>
+        <a class="nt-link" href="https://github.com/MonitSharma/Nielsen-Chuang-Solutions/blob/master/Nielson_and_Chuang_Solutions%20updated%20%40%2022042023.pdf" target="_blank" rel="noopener">Compiled solutions (PDF) ↗</a>
+      </div>
+    </div>
+    <figure class="nt-cover-figure" aria-labelledby="nc-bloch-cap">
+      <svg id="nc-bloch" viewBox="0 0 320 320" role="img" aria-labelledby="nc-bloch-t">
+        <title id="nc-bloch-t">A Bloch sphere. The state vector moves between the six eigenvectors of the Pauli matrices X, Y and Z.</title>
+      </svg>
+      <figcaption id="nc-bloch-cap">Exercise 4.1: the eigenvectors of X, Y and Z sit at the six poles of the Bloch sphere. Now at <b id="nc-bloch-state">|0⟩</b>. Drag to turn it.</figcaption>
+    </figure>
+  </div>
+  <dl class="nt-strip">
+    <div><dt>Exercises solved</dt><dd class="nt-big">195</dd><dd class="nt-note">Numbered solutions across the chapter LaTeX files.</dd></div>
+    <div><dt>Chapters covered</dt><dd class="nt-big">9 <small>of 12</small></dd><dd class="nt-note">Densest in quantum mechanics, computer science, circuits and distance measures.</dd></div>
+    <div><dt>On GitHub</dt><dd class="nt-big">39 <small>stars · 11 forks</small></dd><dd class="nt-note">Open to contributions since January 2023.</dd></div>
+  </dl>
+  <nav class="nt-contents" aria-label="On this page"><a href="#coverage">Coverage</a><a href="#example">A worked example</a><a href="#inside">Inside the repository</a></nav>
+</header>
+
+<script type="application/json" id="nc-data">[{"n":1,"title":"Introduction and overview","ex":[1,2]},{"n":2,"title":"Introduction to quantum mechanics","ex":[1,2,3,4,5,8,9,10,11,12,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82]},{"n":3,"title":"Introduction to computer science","ex":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,27,29,32]},{"n":4,"title":"Quantum circuits","ex":[1,2,3,4,5,6,7,8,9,12,13,14,16,17,18,19,20,21,25,26,27,32,33,34,35,36,37,39,40,41,42,43,44,45,46,47,48,49,50]},{"n":5,"title":"The quantum Fourier transform and its applications","ex":[1,2,4,5,6,7,8,9,10,11,12,13,15,20,21,22,23]},{"n":6,"title":"Quantum search algorithms","ex":[1,2,3,4]},{"n":7,"title":"Quantum computers: physical realization","ex":[]},{"n":8,"title":"Quantum noise and quantum operations","ex":[1,2,4]},{"n":9,"title":"Distance measures for quantum information","ex":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]},{"n":10,"title":"Quantum error-correction","ex":[]},{"n":11,"title":"Entropy and information","ex":[1,2,3,4,5]},{"n":12,"title":"Quantum information theory","ex":[]}]</script>
+
+<section class="nt-section" id="coverage" aria-labelledby="nc-coverage-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="nc-coverage-title">Where the solutions are</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>The book has twelve chapters. The first half builds the tools: linear algebra and the postulates of quantum mechanics in Chapter 2, models of computation in Chapter 3, and circuits in Chapter 4. Those chapters have the most exercises, and the most solutions here.</p>
+      <p><strong>Chapter 2 alone accounts for 74.</strong> They are split by topic into separate files: tensor products, commutators, the Schmidt decomposition, POVMs, superdense coding, and so on, so each can be checked on its own.</p>
+      <p>The later chapters on noise, distance measures and entropy are thinner. Chapters 7, 10 and 12 have no solutions yet, which is where contributions would help most.</p>
+      <p class="nt-small">Counts are numbered exercises found in the LaTeX sources on the master branch. Click a chapter to see which ones.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Solved exercises by chapter</span>
+      <span class="nt-fig-sub">Quantum Computation and Quantum Information, 10th anniversary edition</span>
+      <ul class="nt-bars" id="nc-bars"></ul>
+      <div class="nt-detail" id="nc-detail" aria-live="polite"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="example" aria-labelledby="nc-example-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="nc-example-title">A worked example: Exercise 4.2</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>Let <span class="nt-math">A</span> be any matrix with <span class="nt-math">A² = I</span>, such as a Pauli matrix. The exercise asks you to show</p>
+      <div class="nt-math-block">exp(iAx) = cos(x) I + i sin(x) A</div>
+      <p>The solution expands the exponential as a Taylor series. Because <span class="nt-math">A² = I</span>, every even power of <span class="nt-math">A</span> is <span class="nt-math">I</span> and every odd power is <span class="nt-math">A</span>. The even terms sum to the series for cos x and the odd terms to i sin x.</p>
+      <p>The identity is why single-qubit rotations look the way they do. With <span class="nt-math">A = X</span>, applying <span class="nt-math">exp(iXx)</span> to <span class="nt-math">|0⟩</span> gives <span class="nt-math">cos x |0⟩ + i sin x |1⟩</span>: the state turns around the x-axis of the Bloch sphere by an angle of 2x.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">exp(iXx) acting on |0⟩</span>
+      <span class="nt-fig-sub">The Bloch vector turns in the y–z plane; the probabilities follow cos²x and sin²x.</span>
+      <div class="nt-demo">
+        <svg id="nc-rot" viewBox="0 0 220 220" role="img" aria-label="The state vector on a circle in the y–z plane of the Bloch sphere"></svg>
+        <div class="nt-readout">
+          <div>Amplitude of |0⟩<b id="nc-a0">1.000</b></div>
+          <div>Amplitude of |1⟩<b id="nc-a1">0.000 i</b></div>
+          <div class="nt-prob"><span>P(0)</span><span class="bar"><i id="nc-p0" style="width:100%"></i></span><span id="nc-p0v">1.000</span></div>
+          <div class="nt-prob"><span>P(1)</span><span class="bar"><i id="nc-p1" style="width:0%"></i></span><span id="nc-p1v">0.000</span></div>
+        </div>
+      </div>
+      <svg id="nc-curve" viewBox="0 -4 440 140" role="img" aria-label="P(0) = cos² x and P(1) = sin² x for x from 0 to π, with a marker at the current x"></svg>
+      <div class="nt-controls">
+        <label for="nc-x">x</label>
+        <input id="nc-x" type="range" min="0" max="3.1416" step="0.001" value="0">
+        <output id="nc-xv" for="nc-x">0.00</output>
+        <button class="nt-play" id="nc-play" type="button" aria-pressed="false">Play</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="inside" aria-labelledby="nc-inside-title">
+  <div class="nt-section-heading"><span class="nt-section-index">03</span><h2 id="nc-inside-title">Inside the repository</h2></div>
+  <ol class="nt-steps">
+    <li><b>One folder per chapter</b><p>Each chapter has its own LaTeX files, one per topic or per contributor, with figures for the circuit exercises alongside. About two dozen solution files in all.</p></li>
+    <li><b>Compiled into one manual</b><p>A single <code>main.tex</code> pulls every chapter into one PDF, so the whole set can be read or searched in one place.</p></li>
+    <li><b>Open to contributions</b><p>Anyone can claim an exercise, add a file named after themselves, and open a pull request. Solutions are reviewed before they are compiled in.</p></li>
+  </ol>
+  <div class="nt-resources">
+    <a class="nt-link" href="{{ page.repo }}" target="_blank" rel="noopener">Repository ↗</a>
+    <a class="nt-link" href="https://github.com/MonitSharma/Nielsen-Chuang-Solutions/blob/master/Nielson_and_Chuang_Solutions%20updated%20%40%2022042023.pdf" target="_blank" rel="noopener">Compiled solutions, April 2023 ↗</a>
+    <a class="nt-link" href="https://github.com/MonitSharma/Nielsen-Chuang-Solutions#contributing-guidelines" target="_blank" rel="noopener">How to contribute ↗</a>
+  </div>
+</section>
+
+<div class="nt-end"><a href="{{ '/writing/' | relative_url }}" data-back>← Back</a><span>Solutions are not guaranteed correct; check them against your own work.</span></div>

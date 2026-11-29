@@ -1,0 +1,46 @@
+---
+layout: notes
+title: Medium Articles Code
+slug: medium-articles-code
+group: Scientific computing & programming
+nav: writing
+permalink: /writing/medium-articles-code/
+repo: https://github.com/MonitSharma/medium_articles
+description: The code behind my articles, including quantum optimisation benchmarks for an arXiv paper and the simulations for the Shor's algorithm series.
+cover:
+  meta: Started April 2025 · Python
+  headline: The code behind the articles,
+  muted: so every figure can be rerun.
+  intro: When an article makes a claim with a plot, the code that made the plot should be public. This repository holds it, from the quantum optimisation benchmarks behind an arXiv paper to the simulations and resource estimates for my series on Shor's algorithm.
+  links:
+    - {text: "arXiv:2503.12121", url: "https://arxiv.org/abs/2503.12121"}
+  figure:
+    type: mis
+    label: A graph of twelve nodes with an independent set being built greedily, no two chosen nodes adjacent
+    caption: Maximum independent set, one of the benchmark problems. Pick as many nodes as possible with no two joined by an edge. Shown here with a greedy heuristic.
+    config: {}
+  strip:
+    - {label: Benchmark problems, big: "4", note: "Knapsack, independent set, quadratic assignment and market share."}
+    - {label: Algorithms compared, big: "5", note: "VQE, CVaR-VQE, QAOA, MA-QAOA and Pauli correlation encoding."}
+    - {label: Shor series files, big: "59", note: "Simulations, sweeps and resource estimates."}
+  contents:
+    - {href: "#folders", text: The folders}
+---
+<section class="nt-section" id="folders" aria-labelledby="ma-f-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="ma-f-title">The folders</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p><strong>Quantum optimisation benchmarking</strong> accompanies the paper <em>A Comparative Study of Quantum Optimization Techniques for Solving Combinatorial Optimization Benchmark Problems</em>. It formulates four classically hard problems as QUBOs and compares five variational approaches on them.</p>
+      <p><strong>Sometimes it's too slow for Shor</strong> is the largest folder: a small implementation of Shor's algorithm (modular exponentiation, phase estimation and post-processing), parameter sweeps, resource estimates and the scorecard used in the essay series.</p>
+      <p>A smaller folder holds the figures for an article on quantum key distribution.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">What each folder holds</span>
+      <ol class="nt-list">
+        <li><span class="n">01</span><span>sometimes-too-slow-for-shor<small>Shor's algorithm pieces, sweeps, resource estimation and the scorecard. <a class="nt-link" href="{{ '/writing/sometimes-its-too-slow-for-shor/' | relative_url }}">Read the essay</a></small></span><span class="k">59 files</span></li>
+        <li><span class="n">02</span><span>quantum_benchmarking<small>MDKP and MIS implementations and the paper's plots.</small></span><span class="k">3 notebooks</span></li>
+        <li><span class="n">03</span><span>quantum_garden<small>Figures for an article on quantum key distribution.</small></span><span class="k">QKD</span></li>
+      </ol>
+    </figure>
+  </div>
+</section>

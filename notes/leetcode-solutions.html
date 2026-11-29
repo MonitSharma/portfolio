@@ -1,0 +1,76 @@
+---
+layout: notes
+title: LeetCode Solutions
+slug: leetcode-solutions
+group: Scientific computing & programming
+nav: writing
+permalink: /writing/leetcode-solutions/
+repo: https://github.com/MonitSharma/LeetCode-Solutions
+description: 434 LeetCode problems solved, most of them in Java, C++ and Python, with problem statements and notes alongside the code.
+cover:
+  meta: Started August 2021 · Java, C++, Python
+  headline: 434 problems,
+  muted: most of them solved three times over.
+  intro: A daily habit that became a library. Each folder holds one LeetCode problem with its statement and my solutions, usually in Java, C++ and Python. Writing the same algorithm in three languages is a good way to see which parts are the idea and which are just syntax.
+  note: Many problems also have a written walkthrough in my Daily LeetCode series on Medium.
+  links: []
+  figure:
+    type: mosaic
+    label: One small square per solved problem in order of problem number, coloured by difficulty
+    caption: Every solved problem, in order of problem number, coloured by difficulty where it is recorded. Green easy, blue medium, orange hard, grey not tagged.
+    data: leetcode
+  strip:
+    - {label: Problems, big: "434", note: "Problem numbers 3 to 2616."}
+    - {label: Three languages or more, big: "273", note: "Problems solved in at least Java, C++ and Python."}
+    - {label: On GitHub, big: "42", small: "stars · 18 forks", note: "Started August 2021."}
+  contents:
+    - {href: "#languages", text: Languages}
+    - {href: "#difficulty", text: Difficulty}
+languages:
+  open: 0
+  rows:
+    - {label: Java, value: 367}
+    - {label: C++, value: 358}
+    - {label: Python, value: 326}
+    - {label: JavaScript, value: 52}
+    - {label: C, value: 10}
+    - {label: SQL, value: 2}
+    - {label: Rust, value: 1}
+difficulty:
+  open: 1
+  rows:
+    - {label: Easy, value: 51, text: "Arrays, strings and the warm-up problems."}
+    - {label: Medium, value: 142, text: "The bulk of interview-style problems: two pointers, binary search, trees, graphs, dynamic programming."}
+    - {label: Hard, value: 69, text: "Harder dynamic programming, graph and data-structure problems."}
+    - {label: Not tagged, value: 172, text: "Folders whose README does not record the difficulty."}
+---
+<section class="nt-section" id="languages" aria-labelledby="lc-l-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="lc-l-title">One problem, three languages</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>Java, C++ and Python each appear in more than three quarters of the problems. <strong>273 problems have all three or more</strong>, so the same algorithm sits side by side in a verbose typed language, a fast systems language and a concise scripting one.</p>
+      <p>That comparison is the point. Recursion, hash maps and priority queues read very differently in each, and writing all three makes it clear what the algorithm needs and what the language adds.</p>
+      <p class="nt-small">Counts are problems with at least one solution in each language.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Problems solved, by language</span>
+      <span class="nt-fig-sub">434 problem folders in the repository</span>
+      <div class="nt-fig-mount" data-fig="bars" data-config="{{ page.languages | jsonify | escape }}"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="difficulty" aria-labelledby="lc-d-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="lc-d-title">How hard</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>Where a problem's README records its difficulty, <strong>medium</strong> problems are the majority, and there are more hard problems than easy ones. That is roughly the reverse of how most people start, and it reflects using LeetCode as daily practice rather than as a checklist.</p>
+      <p>Folders whose README does not record a difficulty are shown separately rather than guessed.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Problems by difficulty</span>
+      <span class="nt-fig-sub">From the README in each problem folder</span>
+      <div class="nt-fig-mount" data-fig="bars" data-config="{{ page.difficulty | jsonify | escape }}"></div>
+    </figure>
+  </div>
+</section>

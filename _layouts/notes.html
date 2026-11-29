@@ -1,0 +1,41 @@
+{% comment %}Pages for the notes & code repositories listed on /writing/ (data: _data/repositories.yml).
+Same frame as the project pages; each page supplies its own content and, optionally, page.script.{% endcomment %}
+{% capture page_title %}{{ page.title }} — Monit Sharma{% endcapture %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include rd-head.html title=page_title description=page.description type="article" %}
+<link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/project-personalities.css' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/SourceSerif4-Variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/human.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% if page.cover %}<script defer src="{{ '/assets/js/notes-figures.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+{% if page.script %}<script defer src="{{ page.script | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"url":"{{ page.url | absolute_url }}","codeRepository":{{ page.repo | jsonify }},"author":{"@type":"Person","name":"Monit Sharma","url":"{{ '/' | absolute_url }}"}}
+</script>
+</head>
+<body class="editorial project-page experience experience--notes notes--{{ page.slug }}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="editorial-wrap">
+{% include editorial-header.html %}
+<main id="main"><div class="main-inner">
+<div class="topline"><a class="crumb" href="{{ '/writing/' | relative_url }}" data-back>← Back</a><span>Notes &amp; code · {{ page.group }}</span></div>
+{% if page.cover %}{% include notes/cover.html %}{% endif %}
+{{ content }}
+{% if page.cover %}<div class="nt-end"><a href="{{ '/writing/' | relative_url }}" data-back>← Back</a><a href="{{ page.repo }}" target="_blank" rel="noopener">{{ page.repo | remove: 'https://github.com/' }} ↗</a></div>{% endif %}
+</div></main>
+{% include editorial-footer.html %}
+</div>
+<script>
+/* Back links return to the page the reader came from; with no same-site history they go to Writing. */
+document.querySelectorAll('[data-back]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var ref = document.referrer;
+    if (ref && new URL(ref).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+---
+layout: notes
+title: LeetGPU Solutions
+slug: leetgpu-solutions
+group: Scientific computing & programming
+nav: writing
+permalink: /writing/leetgpu-solutions/
+repo: https://github.com/MonitSharma/LeetGPU-Solutions
+description: CUDA kernels for LeetGPU's GPU programming challenges, from vector addition to tiled matrix multiplication with shared memory.
+cover:
+  meta: Started March 2026 · CUDA
+  headline: Learning to think in thread blocks,
+  muted: one CUDA kernel at a time.
+  intro: LeetGPU is a set of programming challenges for GPUs. Each asks for a CUDA kernel that is both correct and fast. These are my solutions, starting with the one-thread-per-element kernels and moving on to the memory tricks that make matrix multiplication fast.
+  note: The repository is new and growing as I work through the challenge set.
+  links: []
+  figure:
+    type: tiles
+    label: Tiled matrix multiplication. Tiles of A and B are loaded in turn and accumulated into one output tile of C.
+    caption: Tiled matrix multiplication. One thread block owns a tile of C (orange) and walks along A's rows and B's columns a tile at a time, through fast shared memory.
+    config: {}
+  strip:
+    - {label: Kernels, big: "5", note: "Vector addition to matrix inverse."}
+    - {label: Tile size, big: "32 × 32", note: "Threads per block in the tiled kernel."}
+    - {label: Shared memory, big: "8", small: "KB per block", note: "Two 32 × 32 float tiles."}
+  contents:
+    - {href: "#tiled", text: The tiled kernel}
+    - {href: "#kernels", text: All kernels}
+---
+<section class="nt-section" id="tiled" aria-labelledby="lg-t-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="lg-t-title">Why tiling makes matrix multiplication fast</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>The naive kernel gives each thread one output element and has it read a full row of <span class="nt-math">A</span> and a full column of <span class="nt-math">B</span> from global memory. Neighbouring threads read the same values over and over, and global memory is slow.</p>
+      <p>The tiled kernel groups 32 × 32 threads into a block. The block loads one tile of <span class="nt-math">A</span> and one of <span class="nt-math">B</span> into <strong>shared memory</strong> together, waits at a barrier, and lets every thread multiply out of the fast copy. Then it slides to the next pair of tiles. Each value is fetched from global memory once per block instead of once per thread.</p>
+      <p>The two <code>__syncthreads()</code> calls matter: one so no thread reads a tile before it is fully loaded, one so no thread overwrites it while others still need it.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">The inner loop of the tiled kernel</span>
+      <span class="nt-fig-sub">From tiled_matrix_multiplication.cu</span>
+<pre class="nt-code">for (int t = 0; t &lt; numTiles; ++t) {
+    <span class="c">// each thread loads one element of each tile</span>
+    As[threadIdx.y][threadIdx.x] =
+        (aRow &lt; M &amp;&amp; aCol &lt; N) ? A[aRow * N + aCol] : 0.0f;
+    Bs[threadIdx.y][threadIdx.x] =
+        (bRow &lt; N &amp;&amp; bCol &lt; K) ? B[bRow * K + bCol] : 0.0f;
+
+    __syncthreads();
+
+    <span class="c">// multiply-accumulate out of shared memory</span>
+    #pragma unroll
+    for (int k = 0; k &lt; TILE; ++k)
+        acc += As[threadIdx.y][k] * Bs[k][threadIdx.x];
+
+    __syncthreads();
+}</pre>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="kernels" aria-labelledby="lg-k-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="lg-k-title">All kernels</h2></div>
+  <ol class="nt-list">
+    <li><span class="n">01</span><span>Vector addition<small>One thread per element: the “hello world” of CUDA.</small></span><span class="k">23 lines</span></li>
+    <li><span class="n">02</span><span>Colour inversion<small>One thread per pixel, inverting RGB and leaving alpha alone.</small></span><span class="k">24 lines</span></li>
+    <li><span class="n">03</span><span>Matrix multiplication<small>One thread per output element, reading straight from global memory.</small></span><span class="k">26 lines</span></li>
+    <li><span class="n">04</span><span>Tiled matrix multiplication<small>Shared-memory tiles, 32 × 32 threads per block.</small></span><span class="k">TILE = 32</span></li>
+    <li><span class="n">05</span><span>Matrix inverse<small>Inverting a matrix on the GPU.</small></span><span class="k">39 lines</span></li>
+  </ol>
+</section>

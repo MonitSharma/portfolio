@@ -1,0 +1,82 @@
+---
+layout: notes
+title: Learn Quantum Computing for Free
+slug: learn-quantum-computing-for-free
+group: Quantum computing
+nav: writing
+permalink: /writing/learn-quantum-computing-for-free/
+repo: https://github.com/MonitSharma/Learn-Quantum-Computing-For-Free
+description: A curated guide to free quantum computing courses, textbooks, lectures and tutorials, organised by where they come from.
+cover:
+  meta: Started July 2023 · Markdown
+  headline: Eighty free ways into quantum computing,
+  muted: sorted by where they come from.
+  intro: The best material for learning quantum computing is free, but it is scattered across company docs, university courses, YouTube channels and personal blogs. This repository collects it in one list, grouped by source, so you can pick a format that suits you.
+  note: It is the most-starred repository on this page, and it is kept as a single README so it stays easy to fork and extend.
+  links: []
+  figure:
+    type: constellation
+    label: Twelve sources of free material arranged around a centre, each sized by the number of links from it
+    caption: Every source in the guide, sized by how many links it contributes. Qiskit, YouTube and individual authors account for most of them.
+    config:
+      nodes:
+        - {label: Qiskit, n: 23}
+        - {label: YouTube, n: 21}
+        - {label: Individuals, n: 9}
+        - {label: PennyLane, n: 7}
+        - {label: TU Delft, n: 6}
+        - {label: IQM, n: 4}
+        - {label: openHPI, n: 3}
+        - {label: Forums, n: 2}
+        - {label: Blogs, n: 2}
+        - {label: MIT, n: 1}
+        - {label: NPTEL, n: 1}
+        - {label: GitHub, n: 1}
+  strip:
+    - {label: Links, big: "80", note: "Courses, textbooks, lecture series, tutorials and community forums."}
+    - {label: Sources, big: "12", note: "From IBM, Xanadu and IQM to MIT, TU Delft and NPTEL."}
+    - {label: On GitHub, big: "152", small: "stars · 26 forks", note: "The most-starred of these repositories."}
+  contents:
+    - {href: "#sources", text: Sources}
+    - {href: "#formats", text: Formats}
+sources:
+  open: 0
+  rows:
+    - {label: Qiskit, value: 23, text: "IBM's courses, textbook chapters, tutorials and summer-school material."}
+    - {label: YouTube, value: 21, text: "Lecture series and channels, from introductory talks to full university courses."}
+    - {label: Individuals, value: 9, text: "Notes, blogs and course pages written by individual researchers and teachers."}
+    - {label: PennyLane, value: 7, text: "Xanadu's guided programming course and its demonstrations and tutorials."}
+    - {label: TU Delft, value: 6, text: "Open courses from TU Delft."}
+    - {label: IQM, value: 4, text: "Learning material from IQM."}
+    - {label: openHPI, value: 3, text: "Free online courses from the Hasso Plattner Institute."}
+    - {label: Community forums, value: 2, text: "Places to ask questions while learning."}
+    - {label: Blogs and newsletters, value: 2, text: "For keeping up once the basics are in place."}
+    - {label: MIT, value: 1, text: "MIT OpenCourseWare."}
+    - {label: NPTEL, value: 1, text: "India's National Programme on Technology Enhanced Learning."}
+    - {label: GitHub, value: 1, text: "Other curated repositories."}
+---
+<section class="nt-section" id="sources" aria-labelledby="lf-sources-title">
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="lf-sources-title">Where the material comes from</h2></div>
+  <div class="nt-two">
+    <div class="nt-copy">
+      <p>The list is grouped by source rather than by topic. Most learners already know which format works for them: a structured course with exercises, a textbook, or someone talking through ideas on video. Grouping by source makes that choice quick.</p>
+      <p><strong>The two biggest groups are Qiskit and YouTube.</strong> IBM's documentation and courses are the most complete free path that includes running code on real hardware. The YouTube channels cover the same ideas at every level, from first principles to research talks.</p>
+      <p>The smaller groups are where the variety is: PennyLane's programming course, open university courses from TU Delft, MIT and NPTEL, and notes written by individual researchers.</p>
+      <p class="nt-small">Counts are links in the repository README. Click a source to see what it offers.</p>
+    </div>
+    <figure class="nt-fig">
+      <span class="nt-fig-title">Links by source</span>
+      <span class="nt-fig-sub">From the repository README</span>
+      <div class="nt-fig-mount" data-fig="bars" data-config="{{ page.sources | jsonify | escape }}"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="nt-section" id="formats" aria-labelledby="lf-formats-title">
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="lf-formats-title">What each kind of resource is for</h2></div>
+  <ol class="nt-steps">
+    <li><b>Courses</b><p>Qiskit, PennyLane, openHPI, IQM and TU Delft: a fixed order, exercises, and code you can run.</p></li>
+    <li><b>Lectures</b><p>YouTube, MIT and NPTEL: the theory explained aloud, useful alongside a textbook.</p></li>
+    <li><b>Community</b><p>Forums, blogs and newsletters: for questions while learning and for following the field afterwards.</p></li>
+  </ol>
+</section>
