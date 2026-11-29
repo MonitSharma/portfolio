@@ -9,10 +9,10 @@ repo: https://github.com/MonitSharma/Learn-Quantum-Computing-with-Qiskit
 description: Eighteen Jupyter notebooks that work through quantum computing in Qiskit, from qubits and gates to Simon's algorithm and phase estimation.
 cover:
   meta: Started September 2022 · Jupyter
-  headline: Quantum computing in eighteen notebooks,
-  muted: each one a circuit you can run.
-  intro: These notebooks follow the structure of the Qiskit textbook and work every idea out in code. They start with complex numbers and linear algebra, build up single and multi-qubit gates, and end with the algorithms that first showed what quantum computers might do.
-  note: Each notebook pairs the maths with a circuit, a simulation and a plot of the measured result.
+  headline: Quantum computing notebooks in Qiskit
+  muted: 18 notebooks, from linear algebra to phase estimation.
+  intro: "These notebooks follow the structure of the Qiskit textbook. They start with complex numbers and linear algebra, cover single- and multi-qubit gates, and end with the standard algorithms: Deutsch–Jozsa, Bernstein–Vazirani, Simon, the quantum Fourier transform and phase estimation."
+  note: Each notebook has the maths, a circuit, a simulation and the measured results.
   links: []
   figure:
     type: circuit
@@ -36,8 +36,8 @@ cover:
     - {label: Algorithms, big: "5", note: "Deutsch–Jozsa, Bernstein–Vazirani, Simon, QFT and phase estimation."}
     - {label: On GitHub, big: "64", small: "stars · 19 forks", note: "Started September 2022."}
   contents:
-    - {href: "#path", text: The notebooks}
-    - {href: "#bv", text: "Try it: Bernstein–Vazirani"}
+    - {href: "#path", text: Contents}
+    - {href: "#bv", text: Bernstein–Vazirani}
 parts:
   open: 3
   rows:
@@ -47,12 +47,12 @@ parts:
     - {label: Algorithms, value: 5, items: ["Deutsch–Jozsa", "Bernstein–Vazirani", "Simon's algorithm", "Quantum Fourier transform", "Quantum phase estimation"]}
 ---
 <section class="nt-section" id="path" aria-labelledby="lq-path-title">
-  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="lq-path-title">From complex numbers to phase estimation</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="lq-path-title">Contents</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
-      <p>The notebooks fall into four parts. The first covers the maths you need and why quantum computers are worth building. The second introduces the qubit and the single-qubit gates, with the Bloch sphere as the main picture.</p>
-      <p>The third part is where it gets interesting: <strong>entanglement, phase kickback and circuit identities</strong>, the tricks every algorithm is built from, and a proof that a small gate set is enough to build any circuit.</p>
-      <p>The last part puts them together in the classic algorithms, ending with the quantum Fourier transform and phase estimation, the core of Shor's algorithm.</p>
+      <p>The notebooks fall into four parts. The first covers the maths and the motivation for quantum computers. The second introduces qubits, single-qubit gates and the Bloch sphere.</p>
+      <p>The third covers <strong>entanglement, phase kickback and circuit identities</strong>, and the proof that a small set of gates is universal.</p>
+      <p>The fourth covers the algorithms, ending with the quantum Fourier transform and phase estimation, the main parts of Shor’s algorithm.</p>
       <p class="nt-small">Click a part to see its notebooks.</p>
     </div>
     <figure class="nt-fig">
@@ -64,12 +64,12 @@ parts:
 </section>
 
 <section class="nt-section" id="bv" aria-labelledby="lq-bv-title">
-  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="lq-bv-title">Try it: Bernstein–Vazirani</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="lq-bv-title">Bernstein–Vazirani</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
       <p>A black box hides a secret bit string <span class="nt-math">s</span> and returns <span class="nt-math">s · x mod 2</span> for any input <span class="nt-math">x</span>. Classically, each query reveals one bit of <span class="nt-math">s</span>, so you need as many queries as there are bits.</p>
-      <p>The quantum version asks once. Hadamards put the input in a superposition of every <span class="nt-math">x</span>; the oracle, a CNOT from each qubit where <span class="nt-math">s</span> has a 1, kicks a phase back onto exactly those qubits; a final layer of Hadamards turns those phases into the bits of <span class="nt-math">s</span>.</p>
-      <p>Flip the bits of the secret on the right to see how the oracle changes.</p>
+      <p>The quantum algorithm needs one query. Hadamard gates put the input register in a superposition of every <span class="nt-math">x</span>. The oracle, a CNOT from each qubit where <span class="nt-math">s</span> has a 1, adds a phase to exactly those qubits, and a final layer of Hadamards turns the phases into the bits of <span class="nt-math">s</span>.</p>
+      <p>The buttons set the bits of <span class="nt-math">s</span>.</p>
     </div>
     <figure class="nt-fig">
       <span class="nt-fig-title">Choose the secret s</span>

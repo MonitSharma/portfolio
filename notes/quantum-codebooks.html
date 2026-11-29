@@ -9,10 +9,9 @@ repo: https://github.com/MonitSharma/Quantum-Codebooks
 description: Worked solutions to the Xanadu Quantum Codebook, QuTiP and Microsoft Q# exercises, across four quantum programming frameworks.
 cover:
   meta: Started January 2023 · Jupyter
-  headline: Four quantum frameworks,
-  muted: worked through exercise by exercise.
-  intro: Codebooks are sets of short programming exercises that teach quantum computing by making you write the circuits. This repository holds my solutions to Xanadu's Quantum Codebook in PennyLane, along with notebooks in QuTiP and Microsoft's Q#.
-  note: Seeing the same algorithm in PennyLane, QuTiP and Q# is a good way to separate the idea from the syntax.
+  headline: Solutions to quantum codebooks
+  muted: Xanadu’s Quantum Codebook, QuTiP and Q#.
+  intro: Codebooks are sets of short programming exercises on quantum computing. This repository has my solutions to Xanadu’s Quantum Codebook in PennyLane, along with notebooks in QuTiP and Microsoft’s Q#.
   links: []
   figure:
     type: grover
@@ -25,7 +24,7 @@ cover:
     - {label: Codebook modules, big: "8", note: "From the basics to Shor, Grover, Hamiltonian simulation and error correction."}
   contents:
     - {href: "#frameworks", text: Frameworks}
-    - {href: "#grover", text: "Try it: Grover search"}
+    - {href: "#grover", text: Grover iterations}
 frameworks:
   open: 0
   rows:
@@ -35,11 +34,11 @@ frameworks:
     - {label: Qiskit textbook, sub: "Qiskit", value: 1, text: "An index into the Qiskit textbook chapters, which have their own repository."}
 ---
 <section class="nt-section" id="frameworks" aria-labelledby="cb-fw-title">
-  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="cb-fw-title">The same ideas in four frameworks</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="cb-fw-title">Frameworks</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
       <p>Most of the repository is the <strong>Xanadu Quantum Codebook</strong>: eight modules that start with single-qubit gates and end with Shor's algorithm, Hamiltonian simulation and error correction, all written in PennyLane.</p>
-      <p>The QuTiP notebooks cover what the others mostly skip: simulating qubits at the level of control pulses, measuring relaxation and gate errors, and ways to picture a state beyond the Bloch sphere. The Q# notebooks come at the standard algorithms from Microsoft's side, with a different language and type system.</p>
+      <p>The QuTiP notebooks cover pulse-level simulation, relaxation times, randomized benchmarking, and ways of plotting states such as Wigner functions. The Q# notebooks cover the standard algorithms in Microsoft’s language.</p>
       <p class="nt-small">Counts are notebooks per folder. Click a framework for details.</p>
     </div>
     <figure class="nt-fig">
@@ -51,11 +50,11 @@ frameworks:
 </section>
 
 <section class="nt-section" id="grover" aria-labelledby="cb-gr-title">
-  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="cb-gr-title">Try it: how many Grover iterations?</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="cb-gr-title">Grover iterations</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
-      <p>Grover's algorithm finds a marked item among <span class="nt-math">N</span> in about <span class="nt-math">(π/4)√N</span> steps. Each step rotates the state a fixed angle towards the answer, so the success probability rises and then falls again: stop too early or too late and you miss.</p>
-      <p>The plot shows the exact success probability <span class="nt-math">sin²((2k+1)θ)</span>, with <span class="nt-math">sin θ = 1/√N</span>, after <span class="nt-math">k</span> iterations. Add qubits and watch the best stopping point move out as the square root of the search space.</p>
+      <p>Grover’s algorithm finds a marked item among <span class="nt-math">N</span> in about <span class="nt-math">(π/4)√N</span> steps. Each step rotates the state by a fixed angle towards the answer, so the success probability rises to a maximum and then falls.</p>
+      <p>The plot shows the exact success probability <span class="nt-math">sin²((2k+1)θ)</span>, with <span class="nt-math">sin θ = 1/√N</span>, after <span class="nt-math">k</span> iterations. The best number of iterations grows as the square root of <span class="nt-math">N</span>.</p>
     </div>
     <figure class="nt-fig">
       <span class="nt-fig-title">Success probability after k iterations</span>

@@ -9,10 +9,10 @@ repo: https://github.com/MonitSharma/Computational-High-Energy-Physics
 description: Code for the QCD equation of state, machine learning on LHC data, deep learning on jet images, and differentiable quantum computing from a CERN demo.
 cover:
   meta: Started February 2022 · C, Python
-  headline: Particle physics in code,
-  muted: from the QCD phase diagram to LHC data.
-  intro: This repository collects the computational side of high-energy physics as I worked through it. It runs lattice-based equations of state for hot, dense quark matter, uses machine learning on Large Hadron Collider data, and finishes with a quantum computing demo given at CERN.
-  note: The equation-of-state codes run published models from the literature, with their papers credited in the repository.
+  headline: Computational high-energy physics
+  muted: Lattice QCD, LHC data and quantum computing.
+  intro: Projects and course solutions in computational high-energy physics. The repository has code for two published QCD equation-of-state models, solutions to a Coursera course on machine learning for LHC data, deep learning on jet images, and the notebooks from a quantum computing demo at CERN.
+  note: The equation-of-state code implements published models, and the papers are credited in the repository.
   links: []
   figure:
     type: tracks
@@ -28,10 +28,10 @@ cover:
     - {href: "#contents", text: What is inside}
 ---
 <section class="nt-section" id="eos" aria-labelledby="hp-e-title">
-  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="hp-e-title">Mapping the QCD phase diagram</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="hp-e-title">The QCD equation of state</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
-      <p>Heat ordinary matter enough and protons and neutrons melt into a <strong>quark–gluon plasma</strong>, the state of the universe a few microseconds after the Big Bang. The equation of state tells you how pressure and energy depend on temperature and on the excess of matter over antimatter, the baryon chemical potential μB.</p>
+      <p>At high enough temperature, protons and neutrons dissolve into a <strong>quark–gluon plasma</strong>, the state of the universe a few microseconds after the Big Bang. The equation of state gives the pressure and energy density as functions of temperature and of the baryon chemical potential μB, which measures the excess of matter over antimatter.</p>
       <p>At μB near zero, lattice QCD calculations show a smooth crossover. At higher μB a first-order transition is expected, and where the two meet there should be a <strong>critical point</strong>. Finding it is one of the main goals of heavy-ion collision experiments.</p>
       <p>Two projects compute these equations of state: one extends lattice results to finite baryon number, electric charge and strangeness (Noronha-Hostler, Parotto, Ratti and Stafford), and one is the BEST Collaboration's model with a critical point in the 3D Ising universality class.</p>
     </div>
@@ -44,7 +44,7 @@ cover:
 </section>
 
 <section class="nt-section" id="contents" aria-labelledby="hp-c-title">
-  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="hp-c-title">What is inside</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="hp-c-title">Contents</h2></div>
   <ol class="nt-list">
     <li><span class="n">01</span><span>Lattice-based equation of state<small>The QCD equation of state at finite baryon, charge and strangeness chemical potentials, with plots of the lattice coefficients.</small></span><span class="k">C · Python</span></li>
     <li><span class="n">02</span><span>Equation of state with a QCD critical point<small>An equation of state that matches lattice QCD at μB = 0 and has a critical point in the 3D Ising universality class.</small></span><span class="k">C</span></li>

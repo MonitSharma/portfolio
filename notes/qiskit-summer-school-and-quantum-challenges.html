@@ -9,15 +9,14 @@ repo: https://github.com/MonitSharma/Qiskit-Summer-School-and-Quantum-Challenges
 description: My solutions to IBM Quantum summer schools and quantum challenges from 2020 to 2024, in 71 notebooks.
 cover:
   meta: 2020–2024 · Jupyter
-  headline: Five years of IBM Quantum challenges,
-  muted: solved as they came out.
-  intro: Each year IBM runs a Qiskit summer school and a few short quantum challenges, timed competitions with graded labs. This repository keeps my solutions to fourteen of them, from the first Qiskit Global Summer School in 2020 to the 2024 challenge.
-  note: Together they trace how the field moved, from textbook algorithms on simulators to error mitigation, dynamic circuits and utility-scale runs on real hardware.
+  headline: IBM Quantum summer schools and challenges
+  muted: My solutions, 2020 to 2024.
+  intro: Each year IBM runs a Qiskit summer school and a few short quantum challenges, which are timed competitions with graded labs. This repository has my solutions to fourteen of them, from the first Qiskit Global Summer School in 2020 to the 2024 challenge.
   links: []
   figure:
     type: circuit
     label: A Bell-state circuit with mid-circuit measurement and a classically controlled correction
-    caption: A dynamic circuit, the kind the later challenges were built around. Measure mid-circuit, then act on the result.
+    caption: "A dynamic circuit: a mid-circuit measurement and a correction that depends on its result."
     config:
       qubits: [q0, q1, q2]
       colW: 42
@@ -36,7 +35,7 @@ cover:
     - {label: Years, big: "5", note: "2020 to 2024."}
   contents:
     - {href: "#timeline", text: Timeline}
-    - {href: "#themes", text: What changed}
+    - {href: "#themes", text: Topics by year}
 timeline:
   years: [2020, 2021, 2022, 2023, 2024]
   lanes: [Summer school, Challenges]
@@ -57,11 +56,11 @@ timeline:
     - {year: 2024, offset: 0.0, lane: 1, n: 9, label: "IBM Quantum Challenge 2024", text: "Qiskit 1.0 tools: the AI transpiler, circuit knitting, Qiskit Serverless and the code assistant"}
 ---
 <section class="nt-section" id="timeline" aria-labelledby="ss-tl-title">
-  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="ss-tl-title">Every event, by year</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="ss-tl-title">Events by year</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
       <p>The summer schools are two-week courses with lectures and graded labs. The challenges are shorter and more competitive: a set of exercises released together, with a leaderboard and a few days to finish.</p>
-      <p><strong>2020 and 2021 were the busiest years,</strong> with a summer school and three challenges each. The 2020 summer school has the most notebooks: ten labs that go from algorithms all the way down to the physics of superconducting qubits.</p>
+      <p>2021 has the most events: the summer school and three challenges. The 2020 summer school has the most notebooks, ten labs ending with the physics of superconducting qubits.</p>
       <p>The 2024 challenge is the second largest. Its labs were built around the Qiskit 1.0 tools: the AI transpiler, circuit knitting and Qiskit Serverless.</p>
       <p class="nt-small">Circles are sized by the number of notebooks. Click one for details.</p>
     </div>
@@ -74,10 +73,10 @@ timeline:
 </section>
 
 <section class="nt-section" id="themes" aria-labelledby="ss-th-title">
-  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="ss-th-title">What changed over five years</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="ss-th-title">Topics by year</h2></div>
   <ol class="nt-steps">
-    <li><b>2020–2021: foundations</b><p>Algorithms and the physics underneath them: in 2020, Rabi and Ramsey experiments and qubit readout; in 2021, quantum machine learning.</p></li>
-    <li><b>2022–2023: simulation and hardware</b><p>Simulating physical systems, and the labs that move from textbook circuits to what runs well on noisy devices.</p></li>
-    <li><b>2024: tooling</b><p>Qiskit 1.0 and the tools around it: AI-assisted transpilation, circuit knitting to split large circuits, and Serverless to run them.</p></li>
+    <li><b>2020–2021</b><p>Algorithms and the physics of the hardware: Rabi and Ramsey experiments and qubit readout in 2020, quantum machine learning in 2021.</p></li>
+    <li><b>2022–2023</b><p>Simulating physical systems, and running circuits well on noisy devices.</p></li>
+    <li><b>2024</b><p>Qiskit 1.0 tools: AI-assisted transpilation, circuit knitting and Qiskit Serverless.</p></li>
   </ol>
 </section>

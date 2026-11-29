@@ -16,9 +16,9 @@ script: /assets/js/notes-nielsen-chuang.js
   </div>
   <div class="nt-cover-grid">
     <div>
-      <h1>Worked solutions to Nielsen &amp; Chuang, <span>one exercise at a time.</span></h1>
-      <p class="nt-intro"><em>Quantum Computation and Quantum Information</em> is the standard textbook of the field, and most of what it teaches lives in its exercises. This repository writes out solutions to them in LaTeX, chapter by chapter, and compiles them into one manual.</p>
-      <p class="nt-cover-note">It began as my own notes while working through the book and grew into a shared effort, with other students adding solutions through pull requests.</p>
+      <h1>Solutions to Nielsen &amp; Chuang <span>in LaTeX, organised by chapter.</span></h1>
+      <p class="nt-intro"><em>Quantum Computation and Quantum Information</em> is the standard textbook in the field. This repository has written solutions to its exercises in LaTeX, one folder per chapter, compiled into a single PDF.</p>
+      <p class="nt-cover-note">It started as my notes while working through the book. Other students have since added solutions through pull requests.</p>
       <div class="nt-actions">
         <a class="nt-button" href="{{ page.repo }}" target="_blank" rel="noopener">Open the repository <span aria-hidden="true">↗</span></a>
         <a class="nt-link" href="https://github.com/MonitSharma/Nielsen-Chuang-Solutions/blob/master/Nielson_and_Chuang_Solutions%20updated%20%40%2022042023.pdf" target="_blank" rel="noopener">Compiled solutions (PDF) ↗</a>
@@ -45,9 +45,9 @@ script: /assets/js/notes-nielsen-chuang.js
   <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="nc-coverage-title">Where the solutions are</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
-      <p>The book has twelve chapters. The first half builds the tools: linear algebra and the postulates of quantum mechanics in Chapter 2, models of computation in Chapter 3, and circuits in Chapter 4. Those chapters have the most exercises, and the most solutions here.</p>
-      <p><strong>Chapter 2 alone accounts for 74.</strong> They are split by topic into separate files: tensor products, commutators, the Schmidt decomposition, POVMs, superdense coding, and so on, so each can be checked on its own.</p>
-      <p>The later chapters on noise, distance measures and entropy are thinner. Chapters 7, 10 and 12 have no solutions yet, which is where contributions would help most.</p>
+      <p>The book has twelve chapters. Chapters 2, 3 and 4 cover the postulates of quantum mechanics, models of computation and quantum circuits. They have the most exercises and the most solutions here.</p>
+      <p><strong>Chapter 2 has 74</strong>, split by topic into separate files on tensor products, commutators, the Schmidt decomposition, POVMs, superdense coding and others.</p>
+      <p>The later chapters on noise, distance measures and entropy have fewer solutions, and chapters 7, 10 and 12 have none yet.</p>
       <p class="nt-small">Counts are numbered exercises found in the LaTeX sources on the master branch. Click a chapter to see which ones.</p>
     </div>
     <figure class="nt-fig">
@@ -66,7 +66,7 @@ script: /assets/js/notes-nielsen-chuang.js
       <p>Let <span class="nt-math">A</span> be any matrix with <span class="nt-math">A² = I</span>, such as a Pauli matrix. The exercise asks you to show</p>
       <div class="nt-math-block">exp(iAx) = cos(x) I + i sin(x) A</div>
       <p>The solution expands the exponential as a Taylor series. Because <span class="nt-math">A² = I</span>, every even power of <span class="nt-math">A</span> is <span class="nt-math">I</span> and every odd power is <span class="nt-math">A</span>. The even terms sum to the series for cos x and the odd terms to i sin x.</p>
-      <p>The identity is why single-qubit rotations look the way they do. With <span class="nt-math">A = X</span>, applying <span class="nt-math">exp(iXx)</span> to <span class="nt-math">|0⟩</span> gives <span class="nt-math">cos x |0⟩ + i sin x |1⟩</span>: the state turns around the x-axis of the Bloch sphere by an angle of 2x.</p>
+      <p>This identity gives the form of single-qubit rotations. With <span class="nt-math">A = X</span>, applying <span class="nt-math">exp(iXx)</span> to <span class="nt-math">|0⟩</span> gives <span class="nt-math">cos x |0⟩ + i sin x |1⟩</span>, a rotation about the x-axis of the Bloch sphere by an angle of 2x.</p>
     </div>
     <figure class="nt-fig">
       <span class="nt-fig-title">exp(iXx) acting on |0⟩</span>

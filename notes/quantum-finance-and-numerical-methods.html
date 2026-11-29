@@ -9,23 +9,22 @@ repo: https://github.com/MonitSharma/Quantum-Finance-and-Numerical-Methods
 description: Notebooks on computational finance, from simulating stock prices and machine-learning trading models to option pricing and risk with quantum amplitude estimation.
 cover:
   meta: Started September 2022 · Jupyter
-  headline: Pricing and risk,
-  muted: from Monte Carlo to quantum amplitude estimation.
-  intro: Most of finance's hard numbers, like option prices and risk measures, come from Monte Carlo simulation. These notebooks build that classical toolkit first, then replace the sampling with quantum amplitude estimation, the algorithm behind most proposals for quantum advantage in finance.
-  note: The classical half covers simulating prices, machine-learning trading models and optimisation problems. The quantum half prices options and fixed-income assets and estimates risk.
+  headline: Classical and quantum computational finance
+  muted: Monte Carlo, machine learning and amplitude estimation.
+  intro: Notebooks on computational finance. The classical part covers simulating prices, machine-learning trading models and optimisation problems. The quantum part uses amplitude estimation to price options and fixed-income assets and to estimate risk.
   links: []
   figure:
     type: gbm
     label: Simulated stock price paths fanning out from 100, with a strike price line at 110
-    caption: Monte Carlo pricing in one picture. Simulate many price paths, then average the payoff of the ones that finish above the strike.
+    caption: "Monte Carlo option pricing: simulate price paths and average the payoff. Paths that end above the strike (blue) pay out."
     config: {strike: 110}
   strip:
     - {label: Notebooks, big: "32", note: "Plus 27 Python scripts for the trading models."}
     - {label: Quantum notebooks, big: "11", note: "Grover, phase kickback, canonical and iterative amplitude estimation."}
     - {label: On GitHub, big: "55", small: "stars · 9 forks", note: "Started September 2022."}
   contents:
-    - {href: "#qae", text: "Try it: why amplitude estimation"}
-    - {href: "#contents", text: What is inside}
+    - {href: "#qae", text: Amplitude estimation}
+    - {href: "#contents", text: Contents}
 folders:
   open: 0
   rows:
@@ -36,12 +35,12 @@ folders:
     - {label: Classical use cases, value: 1, items: ["Newsvendor problem", "Multimodal transport optimisation"]}
 ---
 <section class="nt-section" id="qae" aria-labelledby="qf-q-title">
-  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="qf-q-title">Try it: why amplitude estimation matters</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="qf-q-title">Monte Carlo and amplitude estimation</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
-      <p>A Monte Carlo estimate's error shrinks like <span class="nt-math">1/√N</span>: to get ten times more accurate, you need a hundred times more samples. That is why pricing a complex derivative to a tenth of a basis point takes so long.</p>
+      <p>The error of a Monte Carlo estimate shrinks like <span class="nt-math">1/√N</span>, so ten times more accuracy needs a hundred times more samples.</p>
       <p><strong>Quantum amplitude estimation</strong> encodes the same average as the amplitude of a quantum state and estimates it with phase estimation, or with the iterative variants that avoid the quantum Fourier transform. Its error shrinks like <span class="nt-math">1/N</span>, a quadratic speed-up.</p>
-      <p>The catch, studied in the notebooks, is that loading the price distribution and computing the payoff on a quantum computer is expensive. The speed-up only pays off once those costs are small.</p>
+      <p>Loading the price distribution and computing the payoff on a quantum computer are expensive, and the speed-up only helps if those costs are small enough.</p>
     </div>
     <figure class="nt-fig">
       <span class="nt-fig-title">Error against number of samples</span>
@@ -52,11 +51,11 @@ folders:
 </section>
 
 <section class="nt-section" id="contents" aria-labelledby="qf-c-title">
-  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="qf-c-title">What is inside</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="qf-c-title">Contents</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
-      <p>The quantum folder builds amplitude estimation from its parts. Grover's algorithm and phase kickback come first, then the canonical algorithm, then the iterative version used in practice. It finishes with three applications: a European call option, a fixed-income asset and a value-at-risk estimate.</p>
-      <p>The classical folders give the context: simulating prices, machine-learning models for algorithmic trading, J.P. Morgan's introductory Python training, and two operations-research problems, the newsvendor and multimodal transport.</p>
+      <p>The quantum folder covers Grover’s algorithm and phase kickback, canonical and iterative amplitude estimation, and three applications: a European call option, a fixed-income asset and value at risk.</p>
+      <p>The classical folders cover price simulation, machine-learning models for algorithmic trading, J.P. Morgan’s introductory Python training, and two operations-research problems: the newsvendor problem and multimodal transport.</p>
       <p class="nt-small">Counts are notebooks per folder. Click a folder for details.</p>
     </div>
     <figure class="nt-fig">

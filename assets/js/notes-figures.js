@@ -241,7 +241,7 @@
       var qs = []; for (var q = 0; q < n; q++) qs.push('q' + q); qs.push('anc');
       var W = 60 + 28 + (col + 2) * 40 + 30, H = 30 + n * 38 + 30, s = svg(host, W, H, 'Bernstein–Vazirani circuit for the chosen secret');
       drawCircuit(s, { qubits: qs, gates: gates }, 56, 30, 40, 38);
-      out.textContent = 'One run of this circuit measures q0…q3 = ' + secret.join('') + ': the secret, in a single query. A classical algorithm needs ' + n + ' queries, one per bit.';
+      out.textContent = 'Measuring q0…q3 gives ' + secret.join('') + ', which is s, after one query. A classical algorithm needs ' + n + ' queries, one per bit.';
     }
     var tg = h('div', 'nt-toggles', box);
     secret.forEach(function (b, i) {
@@ -309,7 +309,7 @@
       opt.setAttribute('x1', f(sx(kopt))); opt.setAttribute('x2', f(sx(kopt)));
       lab.setAttribute('x', f(sx(kopt) + 5)); lab.textContent = 'best: ' + kopt + ' iterations';
       xl.textContent = 'iterations (0–' + kmax + ')';
-      note.textContent = 'Searching ' + N.toLocaleString() + ' items: ' + kopt + ' Grover iterations reach P = ' + f(Math.pow(Math.sin((2 * kopt + 1) * th), 2), 3) + '. A classical search needs about ' + Math.round(N / 2).toLocaleString() + ' guesses on average. Iterating past the best point makes it worse.';
+      note.textContent = 'Searching ' + N.toLocaleString() + ' items: ' + kopt + ' Grover iterations reach P = ' + f(Math.pow(Math.sin((2 * kopt + 1) * th), 2), 3) + '. A classical search needs about ' + Math.round(N / 2).toLocaleString() + ' guesses on average. More iterations than the best number lower the success probability.';
     });
   };
 
@@ -517,7 +517,7 @@
     animate(mount, function (t) {
       var Tn = c.interactive ? T : 2.27 + 0.9 * Math.sin(t / 5000);
       sim.sweep(Tn); paint();
-      if (out) out.textContent = '|magnetization| = ' + f(Math.abs(sim.m()), 2) + (T < 2.27 ? ' · below the critical temperature 2.269: domains grow and one sign wins' : ' · above 2.269: thermal noise breaks up the order');
+      if (out) out.textContent = '|magnetization| = ' + f(Math.abs(sim.m()), 2) + (T < 2.27 ? ' · below the critical temperature (2.269)' : ' · above the critical temperature (2.269)');
     });
   };
 
@@ -548,7 +548,7 @@
       var E0 = energy(1.2, 0);
       var rk = f((energy(th2, w2) - E0) / E0 * 100, 4) + '%';
       note.textContent = over >= 0
-        ? 'Euler gains so much energy that its pendulum swings over the top after ' + f(over, 1) + ' time units. Runge–Kutta 4’s energy has drifted by ' + rk + ' after 30.'
+        ? 'Euler’s pendulum gains enough energy to swing over the top after ' + f(over, 1) + ' time units. Runge–Kutta 4’s energy has drifted by ' + rk + ' after 30.'
         : 'After 30 time units Euler’s energy has grown by ' + f((energy(th, w) - E0) / E0 * 100, 0) + '%, Runge–Kutta 4’s has drifted by ' + rk + '.';
     }
     slider(mount, 'step size', 0.01, 0.3, 0.01, 0.05, function (v) { return 'Δt = ' + f(v, 2); }, run);

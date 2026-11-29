@@ -9,22 +9,22 @@ repo: https://github.com/MonitSharma/Numerical-Linear-Algebra
 description: Linear algebra learned by programming it, from vectors and norms to SVD, robust PCA, compressed sensing and PageRank.
 cover:
   meta: Started July 2022 · Jupyter
-  headline: Linear algebra by programming it,
-  muted: from norms to PageRank.
-  intro: Linear algebra is the language of quantum computing and most of machine learning, and it is easiest to understand when you compute with it. These notebooks pair each idea with NumPy code, starting with vectors and matrices and ending with real applications such as topic modelling, background removal and ranking web pages.
+  headline: Numerical linear algebra in Python
+  muted: 19 notebooks with NumPy.
+  intro: "Notebooks that go through linear algebra with NumPy code: first the definitions, from vectors and norms to the singular value decomposition, then applications such as topic modelling, background removal and PageRank."
   links: []
   figure:
     type: matrix
     label: A 2 by 2 matrix stretching the unit circle into an ellipse, with its eigenvectors shown as dashed lines
-    caption: What a matrix does. It maps the unit circle (dashed) to an ellipse, and eigenvectors (orange) are the directions it only stretches. The matrix changes every few seconds.
+    caption: A 2 × 2 matrix maps the unit circle (dashed) to an ellipse. Its eigenvectors (orange) are the directions it only stretches. The matrix changes every few seconds.
     config: {}
   strip:
     - {label: Notebooks, big: "19", note: "Eleven on the basics, eight on applications."}
     - {label: Applications, big: "8", note: "SVD, NMF, robust PCA, compressed sensing, regression and PageRank."}
     - {label: On GitHub, big: "51", small: "stars · 16 forks", note: "Started July 2022."}
   contents:
-    - {href: "#tracks", text: Two tracks}
-    - {href: "#pagerank", text: "Try it: PageRank"}
+    - {href: "#tracks", text: Contents}
+    - {href: "#pagerank", text: PageRank}
 tracks:
   open: 0
   rows:
@@ -35,11 +35,11 @@ pagerank:
   links: [[0,1],[0,2],[1,2],[2,0],[3,2],[4,2],[4,5],[5,4],[5,0],[1,3],[3,4]]
 ---
 <section class="nt-section" id="tracks" aria-labelledby="la-t-title">
-  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="la-t-title">Two tracks: the basics, then the applications</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="la-t-title">Contents</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
       <p>The first track follows the outline of the linear algebra chapter in <em>Deep Learning</em> by Goodfellow, Bengio and Courville: eleven short notebooks from scalars to the determinant, each with the definitions written out and checked in NumPy.</p>
-      <p>The second track works through fast.ai's <em>Computational Linear Algebra</em> course and is about <strong>using</strong> it. The singular value decomposition shows up again and again: compressing images, finding topics in documents, separating a moving foreground from a still background. It ends with compressed sensing for CT scans and Google's PageRank.</p>
+      <p>The second track works through fast.ai’s <em>Computational Linear Algebra</em> course. It uses the SVD and related factorisations for topic modelling and background removal, and ends with compressed sensing for CT scans and PageRank.</p>
       <p class="nt-small">Click a track to see its notebooks.</p>
     </div>
     <figure class="nt-fig">
@@ -51,12 +51,12 @@ pagerank:
 </section>
 
 <section class="nt-section" id="pagerank" aria-labelledby="la-p-title">
-  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="la-p-title">Try it: PageRank is an eigenvector</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="la-p-title">PageRank by power iteration</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
-      <p>Imagine someone clicking links at random, and now and then jumping to a random page. Over time, the fraction of time they spend on each page settles down. That limit is the page's <strong>PageRank</strong>.</p>
+      <p>PageRank models someone who follows links at random and now and then jumps to a random page. A page’s rank is the long-run fraction of time spent on it.</p>
       <p>In matrix form, the limit is the eigenvector with eigenvalue 1 of the “random surfer” matrix. The simplest way to find it is <strong>power iteration</strong>: start with equal ranks and keep multiplying by the matrix until nothing changes.</p>
-      <p>Step through it on a six-page web. C collects the most links, but watch how its rank flows on to A, the page C links to.</p>
+      <p>In this six-page example C has the most incoming links, but A ends with the highest rank, because C links only to A.</p>
     </div>
     <figure class="nt-fig">
       <span class="nt-fig-title">Power iteration on a small web</span>

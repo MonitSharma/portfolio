@@ -9,10 +9,10 @@ repo: https://github.com/MonitSharma/Quantum-Papers-Explained-with-Code
 description: Reproductions of landmark quantum computing papers in runnable notebooks, from quantum volume to the 127-qubit utility experiment.
 cover:
   meta: Started June 2023 · Jupyter
-  headline: Reading quantum papers by rerunning them,
-  muted: one figure at a time.
-  intro: A paper's claims are easiest to understand when you rebuild its figures yourself. This repository does that for papers I wanted to understand properly, with notebooks that reproduce their main results and notes written while reading.
-  note: The largest reproduction is IBM's 2023 utility experiment, rebuilt figure by figure. The others cover error mitigation, circuit cutting, encodings and benchmarks.
+  headline: Quantum computing papers reproduced in code
+  muted: Seven papers, 26 notebooks.
+  intro: Notebooks that reproduce the main results of quantum computing papers, with reading notes on others.
+  note: The largest is IBM’s 2023 utility experiment. The others cover error mitigation, circuit cutting, qubit encodings and benchmarks.
   links: []
   figure:
     type: zne
@@ -25,7 +25,7 @@ cover:
     - {label: Largest, big: "12", small: "notebooks", note: "The utility experiment, rebuilt figure by figure."}
   contents:
     - {href: "#papers", text: The papers}
-    - {href: "#zne", text: "Try it: zero-noise extrapolation"}
+    - {href: "#zne", text: Zero-noise extrapolation}
 papers:
   open: 0
   rows:
@@ -41,8 +41,8 @@ papers:
   <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="qp-papers-title">The papers</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
-      <p>Most of the work went into one paper: IBM's 2023 demonstration that a noisy 127-qubit processor, with careful error mitigation, could produce results that were hard to check by brute-force simulation. <strong>Twelve notebooks rebuild its figures</strong>, with shared analysis code.</p>
-      <p>The rest are smaller studies of ideas that come up again and again in near-term quantum computing: making noise work for you (zero-noise extrapolation), splitting circuits that are too large (CutQC, virtual two-qubit gates), packing more problem into fewer qubits (QRAO), and measuring what a device can actually do (quantum volume).</p>
+      <p><strong>Twelve notebooks</strong> reproduce the figures of IBM’s 2023 paper showing that a noisy 127-qubit processor, with error mitigation, could produce results that are hard to compute by brute-force simulation.</p>
+      <p>The other papers are on zero-noise extrapolation, splitting large circuits (CutQC and virtual two-qubit gates), encoding several variables per qubit (QRAO), quanvolutional networks and the quantum volume benchmark.</p>
       <p class="nt-small">Several have a written explanation in the Quantum Papers Explained series on Medium. Click a paper to see its notebooks.</p>
     </div>
     <figure class="nt-fig">
@@ -54,12 +54,12 @@ papers:
 </section>
 
 <section class="nt-section" id="zne" aria-labelledby="qp-zne-title">
-  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="qp-zne-title">Try it: zero-noise extrapolation</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="qp-zne-title">Zero-noise extrapolation</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
-      <p>Noise pulls a measured expectation value away from its true value. You cannot turn the noise off, but you can turn it up, for example by stretching gate pulses or repeating gates in pairs that cancel.</p>
+      <p>Noise biases measured expectation values. Zero-noise extrapolation deliberately increases the noise, for example by stretching gate pulses or inserting pairs of gates that cancel.</p>
       <p>Measure at noise scales ×1, ×2 and ×3, fit a curve through the three points, and read off where it meets zero noise. A straight line is robust but biased; a quadratic through the points (Richardson extrapolation) is closer when the noise is mild and less stable when it is strong.</p>
-      <p>The same idea, in a more careful form, is what made the utility experiment's results usable.</p>
+      <p>The utility experiment used a more careful version of the same method.</p>
     </div>
     <figure class="nt-fig">
       <span class="nt-fig-title">Extrapolating to zero noise</span>

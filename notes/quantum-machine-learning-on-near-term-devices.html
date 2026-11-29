@@ -9,10 +9,10 @@ repo: https://github.com/MonitSharma/Quantum-Machine-Learning-on-Near-Term-Quant
 description: Quantum machine learning projects on real datasets, from galaxy images and chest X-rays to Higgs boson events, built for today's noisy devices.
 cover:
   meta: Started January 2021 · Jupyter
-  headline: Quantum machine learning on real data,
-  muted: sized for today's noisy devices.
-  intro: These are quantum machine learning projects I did while learning, teaching and working on my master's degree. Each takes a real dataset, such as telescope images of galaxies, chest X-rays or particle-collision events, and asks what a small quantum model can do with it.
-  note: The models are kept small enough to simulate and to run on the few-qubit devices available at the time.
+  headline: Quantum machine learning projects
+  muted: On astronomy, medical and particle-physics data.
+  intro: Quantum machine learning projects I did while learning, teaching and working on my master’s degree. They use telescope images of galaxies, chest X-rays and particle-collision data.
+  note: The models are small enough to simulate and to run on the few-qubit devices that were available.
   links: []
   figure:
     type: quanv
@@ -25,7 +25,7 @@ cover:
     - {label: On GitHub, big: "114", small: "stars · 17 forks", note: "Started January 2021."}
   contents:
     - {href: "#projects", text: The projects}
-    - {href: "#how", text: What they share}
+    - {href: "#how", text: Approach}
 projects:
   open: 0
   rows:
@@ -37,10 +37,10 @@ projects:
     - {label: Data re-uploading, value: 0, text: "A quantum convolutional model that encodes the data more than once."}
 ---
 <section class="nt-section" id="projects" aria-labelledby="qn-p-title">
-  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="qn-p-title">Six projects, four kinds of data</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="qn-p-title">Projects</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
-      <p>The largest project is <strong>galaxy detection</strong>: telescope images, preprocessed and fed to a quantum neural network. The 268 images in the repository make it the heaviest folder by far.</p>
+      <p>The largest project classifies telescope images of <strong>galaxies</strong> with a quantum neural network. The repository includes the 268 images.</p>
       <p>Two projects use quantum convolutional networks, one on chest X-rays for pneumonia and one as a set of tutorials that builds the same model in Cirq with TensorFlow Quantum and in PyTorch with Qiskit, next to a classical CNN.</p>
       <p>The two particle-physics projects classify Higgs-boson events and run a quantum-kernel SVM on QCD data.</p>
       <p class="nt-small">Counts are notebooks per project folder. Click a project for details.</p>
@@ -54,10 +54,10 @@ projects:
 </section>
 
 <section class="nt-section" id="how" aria-labelledby="qn-h-title">
-  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="qn-h-title">What they share</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">02</span><h2 id="qn-h-title">Approach</h2></div>
   <ol class="nt-steps">
-    <li><b>Shrink the data</b><p>Real images have thousands of pixels and devices have a handful of qubits, so each project starts by downsampling or reducing features to fit.</p></li>
-    <li><b>Encode and train</b><p>Features become rotation angles; trainable gates and entanglers follow; a classical optimiser updates the parameters from measured outputs.</p></li>
+    <li><b>Reduce the data</b><p>Images are downsampled, or reduced to a few features, so they fit on a few qubits.</p></li>
+    <li><b>Encode and train</b><p>Features are encoded as rotation angles, followed by trainable and entangling gates. A classical optimiser updates the parameters from the measured outputs.</p></li>
     <li><b>Measure</b><p>Accuracy on held-out data, and in the CNN tutorials a classical network on the same data for comparison.</p></li>
   </ol>
 </section>

@@ -9,30 +9,30 @@ repo: https://github.com/MonitSharma/dwave_projects
 description: Quantum annealing projects with D-Wave Ocean, including hybrid workflows, a knapsack problem, a workflow scheduler and a sudoku solver.
 cover:
   meta: Started February 2022 · Python
-  headline: Quantum annealing with D-Wave,
-  muted: from hybrid workflows to sudoku.
-  intro: A quantum annealer does not run circuits. It starts in an easy ground state and slowly changes the energy landscape into one that encodes your problem, so that the system ends up near the lowest-energy answer. These projects write real problems in that form and solve them with D-Wave's Ocean tools.
+  headline: Quantum annealing projects
+  muted: Written with D-Wave’s Ocean SDK in Python.
+  intro: "Four projects that formulate optimisation problems for D-Wave’s quantum annealers: hybrid classical–quantum workflows, a knapsack problem, a job scheduler and a sudoku solver. An annealer looks for low-energy states of an energy function, so each project starts by writing its problem as one."
   links: []
   figure:
     type: anneal
     label: An energy landscape changing from a single wide valley into a rugged one, with the probability settling into the lowest valley
-    caption: Annealing in one picture. The landscape morphs from one wide valley into the problem's rugged one, and the state (blue) is meant to follow the lowest valley down. Schematic.
+    caption: During an anneal the energy landscape changes from a single valley into the problem’s landscape. The blue curve shows where the system is likely to be. Schematic.
     config: {}
   strip:
     - {label: Projects, big: "4", note: "Hybrid workflows, knapsack, scheduling and sudoku."}
     - {label: Hybrid notebooks, big: "3", note: "Getting started, workflows and components."}
     - {label: Language, big: "Python", note: "D-Wave Ocean SDK."}
   contents:
-    - {href: "#schedule", text: "Try it: the anneal"}
+    - {href: "#schedule", text: The annealing schedule}
     - {href: "#projects", text: The projects}
 ---
 <section class="nt-section" id="schedule" aria-labelledby="dw-s-title">
-  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="dw-s-title">Try it: the anneal</h2></div>
+  <div class="nt-section-heading"><span class="nt-section-index">01</span><h2 id="dw-s-title">The annealing schedule</h2></div>
   <div class="nt-two">
     <div class="nt-copy">
       <p>At the start of an anneal (<span class="nt-math">s = 0</span>) the landscape is one smooth valley and the system sits spread across it. As <span class="nt-math">s</span> rises towards 1, the problem's own landscape fades in, with every valley a candidate solution and the deepest one the best.</p>
-      <p>If the change is slow enough the system stays in the lowest state throughout and finishes in the deepest valley. Go too fast, or let the gap between the lowest two states close, and it gets stuck in a worse one.</p>
-      <p>Drag the schedule to see the landscape change and where the system ends up.</p>
+      <p>If the change is slow enough, the system stays in its lowest-energy state and ends in the deepest valley. If it is fast compared with the energy gap to the next state, it can end in a higher one.</p>
+      <p>The slider sets s.</p>
     </div>
     <figure class="nt-fig">
       <span class="nt-fig-title">Energy landscape during the anneal</span>
