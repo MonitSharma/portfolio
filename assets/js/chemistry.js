@@ -168,12 +168,12 @@
     var fig = document.querySelector('[data-qc-conv]');
     if (!fig) return;
     var svg = fig.querySelector('svg'), info = fig.querySelector('[data-qc-conv-detail]'), box = fig.querySelector('[data-qc-conv-extrap]');
-    var c = D.fe4s4conv, sel = { kind: 'ours', i: 3 };
+    var c = D.fe4s4conv, sel = { kind: 'ours', i: c.ours.length - 1 };
     function gap(e) { return (e - c.best) * 1e3; }
     function draw() {
       var s = size(svg), W = s.w, H = s.h, L = 56, R = W - 20, T = 16, B = H - 42, narrow = W < 520;
       clear(svg); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var x = logScale(300, 30000, L, R), y = linear(-4, 34, B, T);
+      var x = logScale(220, 30000, L, R), y = linear(-4, 34, B, T);
       [-0, 5, 10, 15, 20, 25, 30].forEach(function (t) {
         el('line', { x1: L, x2: R, y1: y(t), y2: y(t), class: t === 0 ? 'qc-zeroline' : 'qc-gridline' }, svg);
         el('text', { x: L - 8, y: y(t) + 4, 'text-anchor': 'end', class: 'qc-tick' }, svg, t === 0 ? '0' : '+' + t);
@@ -190,18 +190,21 @@
         el('line', { x1: x(8000), x2: R, y1: y(gap(l.e)), y2: y(gap(l.e)), class: 'qc-refline is-extrap' }, svg);
         el('text', { x: x(8000) - 6, y: y(gap(l.e)) + 4, 'text-anchor': 'end', class: 'qc-ref-label is-extrap' }, svg, narrow ? l.name.split(' ')[0] + ' est.' : l.name + ' (estimate)');
       });
-      el('polyline', { points: c.ours.map(function (p) { return x(p[0]) + ',' + y(gap(p[1])); }).join(' '), class: 'qc-line is-ours' }, svg);
-      c.ours.forEach(function (p, i) {
-        var g = el('g', { class: 'qc-pt', role: 'button', 'aria-label': 'This work, M = ' + p[0] }, svg);
-        el('circle', { cx: x(p[0]), cy: y(gap(p[1])), r: sel.kind === 'ours' && sel.i === i ? 7 : 5, class: 'qc-dot is-ours' }, g);
-        focusable(g, function () { sel = { kind: 'ours', i: i }; draw(); show(); });
+      ['earlier', 'ours'].forEach(function (k) {
+        el('polyline', { points: c[k].map(function (p) { return x(p[0]) + ',' + y(gap(p[1])); }).join(' '), class: 'qc-line is-' + k }, svg);
+        c[k].forEach(function (p, i) {
+          var g = el('g', { class: 'qc-pt', role: 'button', 'aria-label': (k === 'ours' ? 'This work, balanced blocks' : 'Our first run') + ', M = ' + p[0] }, svg);
+          el('circle', { cx: x(p[0]), cy: y(gap(p[1])), r: sel.kind === k && sel.i === i ? 7 : 5, class: 'qc-dot is-' + k }, g);
+          focusable(g, function () { sel = { kind: k, i: i }; draw(); show(); });
+        });
       });
       c.published.forEach(function (p, i) {
         var g = el('g', { class: 'qc-pt', role: 'button', 'aria-label': p.name + ', D = ' + p.D }, svg);
         el('rect', { x: x(p.D) - 5.5, y: y(gap(p.e)) - 5.5 + (i === 1 ? 0 : 0), width: 11, height: 11, transform: 'rotate(45 ' + x(p.D) + ' ' + y(gap(p.e)) + ')', class: 'qc-diamond' + (sel.kind === 'pub' && sel.i === i ? ' is-sel' : '') }, g);
         focusable(g, function () { sel = { kind: 'pub', i: i }; draw(); show(); });
       });
-      el('text', { x: x(3000) + 10, y: y(gap(-327.2395754)) + 22, class: 'qc-series-label is-ours' }, svg, 'This work');
+      el('text', { x: x(1000) - 10, y: y(gap(c.ours[2][1])) + 20, 'text-anchor': 'end', class: 'qc-series-label is-ours' }, svg, narrow ? 'Balanced blocks' : 'This work, balanced blocks');
+      el('text', { x: x(1000) - 8, y: y(gap(c.earlier[1][1])) - 10, 'text-anchor': 'end', class: 'qc-series-label is-earlier' }, svg, 'First run');
       // Name each published run where it sits; the two D = 4,000 runs share a label.
       var pubLabels = {}; if (!narrow) c.published.forEach(function (p) { (pubLabels[p.D] = pubLabels[p.D] || []).push(p); });
       Object.keys(pubLabels).forEach(function (D) {
@@ -218,10 +221,17 @@
     }
     function show() {
       if (sel.kind === 'ours') {
-        var p = c.ours[sel.i];
-        detail(info, 'This work · M = ' + p[0].toLocaleString('en'), 'SU(2) DMRG, localized orbitals', [
-          ['Energy', fmt(p[1], 7) + ' <small>Eh</small>', 'is-ours'], ['Above best published', '+' + gap(p[1]).toFixed(2) + ' <small>mEh</small>']
-        ], sel.i === 0 ? 'Laptop run. With the tracker’s own orbitals the same calculation is stuck 0.4–1.0 Eh higher, so localizing the orbitals was the key step.' : 'Server run on one 503 GB node, stored and replayed in a fresh process. M = 3,000 needed about 100 GiB of memory per sweep.');
+        var p = c.ours[sel.i], m = c.earlier.filter(function (q) { return q[0] === p[0]; })[0];
+        var pairs = [['Energy', fmt(p[1], 7) + ' <small>Eh</small>', 'is-ours'], ['Above best published', '+' + gap(p[1]).toFixed(2) + ' <small>mEh</small>']];
+        if (m) pairs.push(['vs our first run', sgn((p[1] - m[1]) * 1e3, 2) + ' <small>mEh</small>', 'is-good']);
+        detail(info, 'This work · M = ' + p[0].toLocaleString('en'), 'SU(2) DMRG, localized orbitals in two balanced blocks', pairs,
+          sel.i === c.ours.length - 1 ? 'Our best. Stored, replayed in a fresh process to 6×10⁻¹³ Eh, ⟨S²⟩ = 3×10⁻¹⁴, Fe1–Fe2 facing Fe3–Fe4. It is 0.41 mEh below Li–Chan at bond dimension 4,000, with 25% smaller bond dimension.'
+            : p[0] < 1000 ? 'Early sweep of the same run, on the way to larger bond dimension.' : 'Stored and replayed in a fresh process, with ⟨S²⟩ below 2×10⁻¹³. Started from a random state, not seeded with occupations.');
+      } else if (sel.kind === 'earlier') {
+        var e = c.earlier[sel.i];
+        detail(info, 'Our first run · M = ' + e[0].toLocaleString('en'), 'SU(2) DMRG, localized orbitals', [
+          ['Energy', fmt(e[1], 7) + ' <small>Eh</small>'], ['Above best published', '+' + gap(e[1]).toFixed(2) + ' <small>mEh</small>']
+        ], sel.i === 0 ? 'Laptop run. With the tracker’s own orbitals the same calculation is stuck 0.4–1.0 Eh higher, so localizing the orbitals was the key step.' : 'Server run on one 503 GB node, stored and replayed in a fresh process. Same localized-orbital idea, without the balanced block order.');
       } else {
         var q = c.published[sel.i];
         detail(info, q.name + ' · D = ' + q.D.toLocaleString('en'), 'Published classical result', [

@@ -271,3 +271,15 @@
 .qc-dossier-grid dd {margin:0; color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; text-align:right}
 @media(max-width:900px) {.qc-dossier-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px) {.qc-dossier-grid {grid-template-columns:1fr} .qc-dossier-panel h2 span {display:block; margin:2px 0 0}}
+
+/* 4Fe-4S seeding study */
+.qc-arms ul {gap:12px}
+.qc-arms .qc-size-bar i {background:var(--qc-warn); opacity:.75}
+.qc-arms li.is-best .qc-size-bar i {background:var(--qc-good); opacity:1}
+.qc-arms li.is-best .qc-size-name, .qc-arms li.is-best .qc-size-val {color:var(--qc-good)}
+.qc-arms .qc-size-val {font-size:14px}
+/* Our earlier 4Fe-4S run in the convergence chart */
+.qc-line.is-earlier {stroke:var(--qc-ours); stroke-dasharray:5 4; opacity:.55}
+.qc-dot.is-earlier {fill:var(--paper); stroke:var(--qc-ours); stroke-width:2}
+.qc-series-label.is-earlier {fill:var(--qc-ours); opacity:.75; font-weight:500}
+.qc-viz-legend i.lg-earlier {background:var(--paper); border:2px solid var(--qc-ours)}
