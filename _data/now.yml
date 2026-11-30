@@ -1,0 +1,4 @@
+# The "Now" line on the home page. Update the date whenever the text changes.
+date: November 2026
+text: Running the 4Fe–4S iron–sulfur cluster at DMRG bond dimension 20,000–30,000 on GPUs, aiming to pass the best published energy.
+url: /work/quantum-chemistry/#fe4s4

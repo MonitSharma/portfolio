@@ -160,3 +160,12 @@
 .nt-gloss b {display:block; font:500 19px/1.3 var(--serif); color:var(--ink)}
 .nt-gloss span {font:13px/1.4 var(--sans); color:var(--muted)}
 .nt-fig .nt-fig-mount canvas {display:block; width:100%; max-width:340px; height:auto; image-rendering:pixelated; margin:0 auto}
+
+/* Base rules shared with the project pages (from project-personalities.css, which notes pages no longer load). */
+.experience--notes h3{font-size:20px;line-height:1.35;font-weight:500;letter-spacing:-.02em}
+.experience--notes p{overflow-wrap:break-word}
+.experience--notes a:hover{text-decoration-color:currentColor}
+.experience--notes a:focus-visible,.experience--notes summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+@media(max-width:760px){.experience--notes .topline{font-size:9px;margin-bottom:24px}.experience--notes .topline>span{letter-spacing:0}}
+@media(max-width:500px){.experience--notes .topline>span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.experience--notes *{transition:none!important;scroll-behavior:auto!important}}

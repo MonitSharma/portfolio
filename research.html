@@ -22,7 +22,8 @@ interactive: true
         <div class="paper-meta"><span class="badge badge-{{ paper.category }}">{{ paper.category }}</span>{% if paper.new %}<span class="badge badge-new">New</span>{% endif %}<span class="paper-venue">{% if paper.venue %}{{ paper.venue | escape }}{% else %}arXiv preprint{% endif %}</span></div>
         <h3>{% if primary.url %}<a href="{{ primary.url | escape }}" target="_blank" rel="noopener">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
         <p>{{ paper.description.first | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-        <div class="paper-links">{% for link in paper.links %}{% if link.url %}<a class="pill" href="{{ link.url | escape }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ link.text | escape }} <span aria-hidden="true">↗</span></a>{% endif %}{% endfor %}</div>
+        {% assign cite = site.data.bibtex | where: 'title', paper.title | first %}<div class="paper-links">{% for link in paper.links %}{% if link.url %}<a class="pill" href="{{ link.url | escape }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ link.text | escape }} <span aria-hidden="true">↗</span></a>{% endif %}{% endfor %}{% if cite %}<button type="button" class="pill pill-cite" aria-expanded="false" aria-controls="cite-{{ forloop.index }}">Cite</button>{% endif %}</div>
+        {% if cite %}<div class="cite-box" id="cite-{{ forloop.index }}" hidden><pre>{{ cite.bibtex | strip | escape }}</pre><button type="button" class="cite-copy">Copy BibTeX</button></div>{% endif %}
       </div>
       {% if paper.preview %}{% assign preview_height = paper.preview.height | times: 132 | divided_by: paper.preview.width %}<a class="paper-preview" href="{{ paper.preview.url | escape }}" target="_blank" rel="noopener" aria-label="{{ paper.preview.label | escape }}: {{ paper.title | escape }}">
         <span class="paper-preview-sheet"><img src="{{ paper.preview.src | relative_url }}" width="132" height="{{ preview_height }}" alt="{% if paper.preview.alt %}{{ paper.preview.alt | escape }}{% elsif paper.preview.label contains 'cover' %}Proceedings cover for Quantum Computing and Artificial Intelligence, QC+AI 2026{% else %}First page of {{ paper.title | escape }}{% endif %}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"><span class="paper-preview-open" aria-hidden="true">Read paper ↗</span></span>
@@ -50,3 +51,20 @@ interactive: true
     </article>{% endfor %}
   </div>
 </section>
+<script>
+/* Cite buttons: show a paper's BibTeX and copy it. */
+document.querySelectorAll('.pill-cite').forEach(function (btn) {
+  var box = document.getElementById(btn.getAttribute('aria-controls'));
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    box.hidden = !open;
+  });
+  box.querySelector('.cite-copy').addEventListener('click', function () {
+    var copy = this, text = box.querySelector('pre').textContent;
+    var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy BibTeX'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.getSelection().selectAllChildren(box.querySelector('pre')); });
+    else { window.getSelection().selectAllChildren(box.querySelector('pre')); }
+  });
+});
+</script>

@@ -86,3 +86,12 @@
   #publication-list .paper-preview-open{display:none}
 }
 @media(prefers-reduced-motion:reduce){#publication-list .paper-preview-open{transition:none}}
+
+/* Cite button and BibTeX box */
+.pill-cite{cursor:pointer;font:inherit;font-size:12.5px;font-weight:500;color:var(--ink)}
+.pill-cite[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+.cite-box{position:relative;margin-top:12px;border:1px solid var(--line);background:var(--surface)}
+.cite-box[hidden]{display:none}
+.cite-box pre{margin:0;padding:14px 16px;overflow-x:auto;font:12px/1.6 var(--mono);color:var(--ink);white-space:pre}
+.cite-copy{position:absolute;top:8px;right:8px;padding:4px 10px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);font:500 12px/1.4 var(--sans);cursor:pointer}
+.cite-copy:hover{border-color:var(--accent);color:var(--accent)}

@@ -7,7 +7,7 @@
   venue: arXiv preprint · November 2026
   new: true
   preview:
-    src: assets/imgs/publications/2611.08907.jpg
+    src: assets/imgs/publications/thumbs/2611.08907.jpg
     width: 637
     height: 900
     label: arXiv · first page
@@ -37,7 +37,7 @@
   venue: arXiv preprint · November 2026
   new: true
   preview:
-    src: assets/imgs/publications/2611.04431.jpg
+    src: assets/imgs/publications/thumbs/2611.04431.jpg
     width: 637
     height: 900
     label: arXiv · first page
@@ -69,7 +69,7 @@
   venue: IEEE QCE26 Quantum–GenAI Co-Design & Discovery (QGDD) Technical Paper ·
     Presented September 2026, Toronto
   preview:
-    src: assets/imgs/publications/2604.24283.jpg
+    src: assets/imgs/publications/thumbs/2604.24283.jpg
     width: 696
     height: 900
     label: arXiv · first page
@@ -95,7 +95,7 @@
   selected: true
   venue: Springer QC+AI 2026 · AAAI Workshop on Quantum Computing
   preview:
-    src: assets/imgs/publications/springer-qcai-2026.jpg
+    src: assets/imgs/publications/thumbs/springer-qcai-2026.jpg
     width: 600
     height: 909
     label: Springer · proceedings cover
@@ -120,7 +120,7 @@
   selected: true
   venue: Springer QC+AI 2026 · AAAI Workshop on Quantum Computing
   preview:
-    src: assets/imgs/publications/springer-qcai-2026.jpg
+    src: assets/imgs/publications/thumbs/springer-qcai-2026.jpg
     width: 600
     height: 909
     label: Springer · proceedings cover
@@ -147,7 +147,7 @@
   venue: IEEE Xplore · IEEE QCE24 Quantum Applications Technical Paper (Poster at
     QIP 2024)
   preview:
-    src: assets/imgs/publications/newsvendor-ieee-page.png
+    src: assets/imgs/publications/thumbs/newsvendor-ieee-page.jpg
     width: 2742
     height: 1544
     label: IEEE Xplore · article page
@@ -173,7 +173,7 @@
   selected: true
   venue: IEEE Xplore · IEEE QCE24 Quantum Applications Technical Paper
   preview:
-    src: assets/imgs/publications/multiple-knapsack-ieee-page.png
+    src: assets/imgs/publications/thumbs/multiple-knapsack-ieee-page.jpg
     width: 2748
     height: 1528
     label: IEEE Xplore · article page
@@ -202,7 +202,7 @@
   venue: Quantum Science and Technology · Published September 2026
   new: true
   preview:
-    src: assets/imgs/publications/from-circuits-to-hardware-published.png
+    src: assets/imgs/publications/thumbs/from-circuits-to-hardware-published.jpg
     width: 1852
     height: 1986
     label: IOP · published paper
@@ -236,7 +236,7 @@
     Published online 12 October 2026"
   new: true
   preview:
-    src: assets/imgs/publications/securing-the-flow-published.png
+    src: assets/imgs/publications/thumbs/securing-the-flow-published.jpg
     width: 1146
     height: 1562
     label: Elsevier · published paper
@@ -268,7 +268,7 @@
   year: 2026
   category: preprint
   preview:
-    src: assets/imgs/publications/2510.14533.jpg
+    src: assets/imgs/publications/thumbs/2510.14533.jpg
     width: 696
     height: 900
     label: arXiv · first page
@@ -292,7 +292,7 @@
   year: 2026
   category: preprint
   preview:
-    src: assets/imgs/publications/2604.22194.jpg
+    src: assets/imgs/publications/thumbs/2604.22194.jpg
     width: 696
     height: 900
     label: arXiv · first page
@@ -314,7 +314,7 @@
   year: 2025
   category: preprint
   preview:
-    src: assets/imgs/publications/2507.12159.jpg
+    src: assets/imgs/publications/thumbs/2507.12159.jpg
     width: 696
     height: 900
     label: arXiv · first page
@@ -338,7 +338,7 @@
   year: 2025
   category: preprint
   preview:
-    src: assets/imgs/publications/2503.12121.jpg
+    src: assets/imgs/publications/thumbs/2503.12121.jpg
     width: 696
     height: 900
     label: arXiv · first page
@@ -364,7 +364,7 @@
   year: 2024
   category: preprint
   preview:
-    src: assets/imgs/publications/2409.07183.jpg
+    src: assets/imgs/publications/thumbs/2409.07183.jpg
     width: 696
     height: 900
     label: arXiv · first page

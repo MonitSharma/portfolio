@@ -9,32 +9,6 @@
   padding: clamp(24px, 4.5vw, 52px) 0 clamp(48px, 7vw, 88px);
 }
 
-/* The essay's cover, the same one it has on the shelf. */
-.essay-book {
-  max-width: var(--measure);
-  margin: 0 auto 22px;
-}
-
-.essay-book .book-cover {
-  width: 92px;
-  height: 136px;
-}
-
-@media (min-width: 1200px) {
-  .essay-book {
-    position: absolute;
-    top: 96px;
-    right: 8px;
-    margin: 0;
-  }
-
-  .essay-book .book-cover {
-    width: 150px;
-    height: 222px;
-    rotate: 3deg;
-  }
-}
-
 .essay-top {
   display: flex;
   flex-wrap: wrap;
@@ -51,6 +25,8 @@
 .essay-header {
   max-width: var(--measure);
   margin: 0 auto clamp(30px, 5vw, 48px);
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
 }
 
 .essay-kicker {

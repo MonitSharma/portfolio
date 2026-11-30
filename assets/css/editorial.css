@@ -110,3 +110,9 @@
   .education-note{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.editorial *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Home: dated "Now" line under the introduction */
+.hero-now{max-width:640px;margin-top:18px;padding:10px 0 10px 14px;border-left:2px solid var(--accent);font:15px/1.6 var(--serif);color:var(--muted)}
+.hero-now-label{display:block;margin-bottom:2px;font:12px/1.4 var(--mono);color:var(--accent);letter-spacing:.02em}
+.hero-now a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
+.hero-now a:hover{color:var(--accent);text-decoration-color:var(--accent)}

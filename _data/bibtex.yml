@@ -1,0 +1,177 @@
+# BibTeX for the Cite buttons on /research/, keyed by the paper title in publications.yml.
+# Fetched from doi.org (published papers) or arXiv (preprints).
+- title: "Shared Lookups and Lazy Residues: Fewer Toffoli Gates for Factoring RSA-2048"
+  source: arXiv 2611.08907
+  bibtex: |
+    @misc{sharma2026shared,
+      title         = {Shared Lookups and Lazy Residues: Fewer Toffoli Gates for Factoring RSA-2048},
+      author        = {Monit Sharma and Hoong Chuin Lau},
+      year          = {2026},
+      eprint        = {2611.08907},
+      archivePrefix = {arXiv},
+      primaryClass  = {quant-ph},
+      url           = {https://arxiv.org/abs/2611.08907}
+    }
+- title: "Reducing the arithmetic cost of quantum derivative pricing with language-model circuit design"
+  source: arXiv 2611.04431
+  bibtex: |
+    @misc{sharma2026reducing,
+      title         = {Reducing the arithmetic cost of quantum derivative pricing with language-model circuit design},
+      author        = {Monit Sharma and Hoong Chuin Lau},
+      year          = {2026},
+      eprint        = {2611.04431},
+      archivePrefix = {arXiv},
+      primaryClass  = {quant-ph},
+      url           = {https://arxiv.org/abs/2611.04431}
+    }
+- title: "AutoQResearch: LLM-Guided Closed-Loop Policy Search for Adaptive Variational Quantum Optimization"
+  source: arXiv 2604.24283
+  bibtex: |
+    @misc{sharma2026autoqresearch,
+      title         = {AutoQResearch: LLM-Guided Closed-Loop Policy Search for Adaptive Variational Quantum Optimization},
+      author        = {Monit Sharma and Hoong Chuin Lau},
+      year          = {2026},
+      eprint        = {2604.24283},
+      archivePrefix = {arXiv},
+      primaryClass  = {quant-ph},
+      url           = {https://arxiv.org/abs/2604.24283}
+    }
+- title: "Learning-Based Graph Shrinking for Quantum Optimization of Constrained Combinatorial Problems"
+  source: doi 10.1007/978-3-032-17625-7_3
+  bibtex: |
+    @inbook{sharma2026learning,
+      title     = {Learning-Based Graph Shrinking for Quantum Optimization of Constrained Combinatorial Problems},
+      author    = {Sharma, Monit and Lau, Hoong Chuin},
+      booktitle = {Quantum Computing and Artificial Intelligence},
+      pages     = {34--49},
+      year      = {2026},
+      publisher = {Springer Nature Switzerland},
+      doi       = {10.1007/978-3-032-17625-7_3}
+    }
+- title: "Hybrid Learning and Optimization Methods for Solving Capacitated Vehicle Routing Problem"
+  source: doi 10.1007/978-3-032-17625-7_2
+  bibtex: |
+    @inbook{sharma2026hybrid,
+      title     = {Hybrid Learning and Optimization Methods for Solving Capacitated Vehicle Routing Problem},
+      author    = {Sharma, Monit and Lau, Hoong Chuin},
+      booktitle = {Quantum Computing and Artificial Intelligence},
+      pages     = {18--33},
+      year      = {2026},
+      publisher = {Springer Nature Switzerland},
+      doi       = {10.1007/978-3-032-17625-7_2}
+    }
+- title: "Quantum Enhanced Simulation-Based Optimization for Newsvendor Problems"
+  source: doi 10.1109/qce60285.2024.00060
+  bibtex: |
+    @inproceedings{sharma2024quantum,
+      title     = {Quantum Enhanced Simulation Based Optimization for Newsvendor Problems},
+      author    = {Sharma, Monit and Lau, Hoong Chuin and Raymond, Rudy},
+      booktitle = {2024 IEEE International Conference on Quantum Computing and Engineering (QCE)},
+      pages     = {457--468},
+      year      = {2024},
+      month     = {Sept},
+      publisher = {IEEE},
+      doi       = {10.1109/qce60285.2024.00060}
+    }
+- title: "Quantum Relaxation for Solving Multiple Knapsack Problems"
+  source: doi 10.1109/qce60285.2024.00086
+  bibtex: |
+    @inproceedings{sharma2024quantumrelaxation,
+      title     = {Quantum Relaxation for Solving Multiple Knapsack Problems},
+      author    = {Sharma, Monit and Jin, Yan and Lau, Hoong Chuin and Raymond, Rudy},
+      booktitle = {2024 IEEE International Conference on Quantum Computing and Engineering (QCE)},
+      pages     = {692--698},
+      year      = {2024},
+      month     = {Sept},
+      publisher = {IEEE},
+      doi       = {10.1109/qce60285.2024.00086}
+    }
+- title: "From Circuits to Hardware: Benchmarking Standard and Qubit-Efficient Quantum Optimization on Real Hardware"
+  source: doi 10.1088/2058-9565/ae94a4
+  bibtex: |
+    @article{sharma2026circuits,
+      title     = {From circuits to hardware: benchmarking standard and qubit-efficient quantum optimization on real hardware},
+      author    = {Sharma, Monit and Lau, Hoong Chuin},
+      journal   = {Quantum Science and Technology},
+      volume    = {11},
+      number    = {4},
+      pages     = {045029},
+      year      = {2026},
+      month     = {Sept},
+      publisher = {IOP Publishing},
+      doi       = {10.1088/2058-9565/ae94a4}
+    }
+- title: "Securing the flow: Strategic storage and corridor design for maritime energy security under chokepoint disruptions"
+  source: doi 10.1016/j.tre.2026.105296
+  bibtex: |
+    @article{sharma2027securing,
+      title     = {Securing the flow: Strategic storage and corridor design for maritime energy security under chokepoint disruptions},
+      author    = {Sharma, Monit and Lau, Hoong Chuin},
+      journal   = {Transportation Research Part E: Logistics and Transportation Review},
+      volume    = {217},
+      pages     = {105296},
+      year      = {2027},
+      month     = {Jan},
+      publisher = {Elsevier BV},
+      doi       = {10.1016/j.tre.2026.105296}
+    }
+- title: "Diagnosing Simulation and Hardware Barriers to Cross-Size Transfer in Equivariant Quantum Reinforcement Learning"
+  source: arXiv 2510.14533
+  bibtex: |
+    @misc{sharma2026diagnosing,
+      title         = {Diagnosing Simulation and Hardware Barriers to Cross-Size Transfer in Equivariant Quantum Reinforcement Learning},
+      author        = {Monit Sharma and Hoong Chuin Lau},
+      year          = {2026},
+      eprint        = {2510.14533},
+      archivePrefix = {arXiv},
+      primaryClass  = {quant-ph},
+      url           = {https://arxiv.org/abs/2510.14533}
+    }
+- title: "Qubit-Scalable CVRP via Lagrangian Knapsack Decomposition and Noise-Aware Quantum Execution"
+  source: arXiv 2604.22194
+  bibtex: |
+    @misc{sharma2026qubit,
+      title         = {Qubit-Scalable CVRP via Lagrangian Knapsack Decomposition and Noise-Aware Quantum Execution},
+      author        = {Monit Sharma and Hoong Chuin Lau},
+      year          = {2026},
+      eprint        = {2604.22194},
+      archivePrefix = {arXiv},
+      primaryClass  = {quant-ph},
+      url           = {https://arxiv.org/abs/2604.22194}
+    }
+- title: "Cutting Slack: Quantum Optimization with Slack-Free Methods for Combinatorial Benchmarks"
+  source: arXiv 2507.12159
+  bibtex: |
+    @misc{sharma2025cutting,
+      title         = {Cutting Slack: Quantum Optimization with Slack-Free Methods for Combinatorial Benchmarks},
+      author        = {Monit Sharma and Hoong Chuin Lau},
+      year          = {2025},
+      eprint        = {2507.12159},
+      archivePrefix = {arXiv},
+      primaryClass  = {quant-ph},
+      url           = {https://arxiv.org/abs/2507.12159}
+    }
+- title: "A Comparative Study of Quantum Optimization Techniques for Solving Combinatorial Optimization Benchmark Problems"
+  source: arXiv 2503.12121
+  bibtex: |
+    @misc{sharma2025comparative,
+      title         = {A Comparative Study of Quantum Optimization Techniques for Solving Combinatorial Optimization Benchmark Problems},
+      author        = {Monit Sharma and Hoong Chuin Lau},
+      year          = {2025},
+      eprint        = {2503.12121},
+      archivePrefix = {arXiv},
+      primaryClass  = {quant-ph},
+      url           = {https://arxiv.org/abs/2503.12121}
+    }
+- title: "Quantum Monte Carlo Methods for Newsvendor Problem with Multiple Unreliable Suppliers"
+  source: arXiv 2409.07183
+  bibtex: |
+    @misc{sharma2024quantummonte,
+      title         = {Quantum Monte Carlo methods for Newsvendor problem with Multiple Unreliable Suppliers},
+      author        = {Monit Sharma and Hoong Chuin Lau},
+      year          = {2024},
+      eprint        = {2409.07183},
+      archivePrefix = {arXiv},
+      primaryClass  = {quant-ph},
+      url           = {https://arxiv.org/abs/2409.07183}
+    }

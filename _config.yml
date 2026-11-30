@@ -19,4 +19,12 @@ social_links:
     user_url: "https://scholar.google.com/citations?user=Q3vRb9oAAAAJ&hl=en"
   - platform: medium
     user_url: "https://medium.com/@_monitsharma"
+exclude:
+  - scripts
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - ci-site
 ---
