@@ -3,7 +3,7 @@ layout: editorial
 title: About
 nav: about
 permalink: /about/
-description: Monit Sharma's background, experience, education, and open learning resources.
+description: Monit Sharma's background, experience and education.
 ---
 <header class="page-intro about-intro"><div class="about-copy">
   <h1>About</h1>
@@ -23,21 +23,6 @@ description: Monit Sharma's background, experience, education, and open learning
       <div class="tl">{% for item in site.data.education %}
         <div class="tl-item"><div class="tl-date">{{ item.year }}</div><h3>{{ item.degree | escape }}</h3><p class="tl-org">{{ item.university | escape }}</p></div>{% endfor %}
       </div>
-    </div>
-  </div>
-</section>
-<section id="teaching">
-  <div class="section-head reveal"><div><p class="section-index">04</p><h2>Open education</h2></div><a class="head-link" href="{{ '/writing/' | relative_url }}">Notes &amp; code →</a></div>
-  <div class="teaching reveal">
-    <div class="teach-intro">
-      <h3>Learn it, implement it, make it your own.</h3>
-      <p>Resources, worked examples, and code for learning by doing.</p>
-      <div class="teach-stat">{% assign teach_total = 0 %}{% for g in site.data.repositories %}{% assign teach_total = teach_total | plus: g.items.size %}{% endfor %}<b>{{ teach_total }}</b><span>free learning paths across quantum computing, mathematics, and scientific programming</span></div>
-    </div>
-    <div class="course-list">
-      <a class="course" href="https://monitsharma.github.io/Learn-Quantum-Computing-For-Free/" target="_blank" rel="noopener"><span class="course-num">01</span>Learn Quantum Computing for Free<span class="arrow-dot" aria-hidden="true">↗</span></a>
-      <a class="course" href="https://monitsharma.github.io/Quantum-Machine-Learning-on-Near-Term-Quantum-Devices/" target="_blank" rel="noopener"><span class="course-num">02</span>Quantum Machine Learning<span class="arrow-dot" aria-hidden="true">↗</span></a>
-      <a class="course" href="https://monitsharma.github.io/Numerical-Linear-Algebra/" target="_blank" rel="noopener"><span class="course-num">03</span>Numerical Linear Algebra<span class="arrow-dot" aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
