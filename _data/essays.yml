@@ -1,12 +1,18 @@
+- title: From one point addition to a Shor estimate for secp256k1
+  summary: What 14 ECDSA.fail circuits reveal about the qubit and gate costs of Shor’s algorithm
+  url: /writing/from-one-point-addition-to-a-shor-estimate-for-secp256k1/
+  topic: circuit-design
+  art: 2  # cover motif 0–5, see _includes/writing/cover-motif.html
+  minutes: 7
 - title: "Simulating Quantum Chaos Without a Quantum Computer: 2560/3000 in the BlueQubit Midwest Quantum Hackathon"
   cover_title: Simulating Quantum Chaos Without a Quantum Computer
   summary: Estimating out-of-time-order correlators on 30–38 qubit circuits with classical simulators, $57.80 of cloud credit, and a lot of calibration.
   url: /writing/simulating-quantum-chaos-without-a-quantum-computer/
   topic: systems-performance
   art: 3  # cover motif 0–5, see _includes/writing/cover-motif.html
-  minutes: 12
+  minutes: 14
 - title: How we cut the cost of Shor’s arithmetic for RSA-2048
-  summary: One quantum table lookup can serve several primes. At 1,806 logical qubits, that idea helped us cut the estimated Toffoli count by 46%.
+  summary: At 2,050 logical qubits, a shared-lookup circuit uses an estimated 54.4% fewer Toffoli gates than the retuned serial reference.
   url: /writing/shor-arithmetic-rsa-2048/
   topic: quantum-factoring
   art: 3  # cover motif 0–5, see _includes/writing/cover-motif.html
@@ -22,7 +28,7 @@
   url: /writing/the-hidden-arithmetic-behind-quantum-finance/
   topic: circuit-design
   art: 0  # cover motif 0–5, see _includes/writing/cover-motif.html
-  minutes: 13
+  minutes: 12
 - title: "From 5,329 Layers to 111: How I Optimized a Quantum Phase Oracle"
   cover_title: From 5,329 Layers to 111
   summary: Class codes, quantum interference, and the scheduling problem hidden between compute and uncompute.
