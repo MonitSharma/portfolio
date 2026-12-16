@@ -313,7 +313,7 @@
   category: Strongly correlated electrons
   type: research
   summary: Lowest provable energies for the three molecules on the Quantum Advantage
-    Tracker. 2Fe–2S solved exactly, N₂ lowest known at nine bond lengths, 4Fe–4S
+    Tracker. 2Fe–2S solved exactly, N₂ below the tracker’s HCI reference at all nine bond lengths, 4Fe–4S
     ahead of every quantum result.
   metric: 1 solved · 1 lead
   metric_label: of three tracker molecules, all classical
@@ -357,7 +357,7 @@
     insight: The quantum-proposal comparison is read against matched classical controls.
       The tested proposals have not established an advantage under those comparisons.
   slug: quantum-chemistry
-  updated_at: "2026-11-30T12:00:00+08:00"
+  updated_at: "2026-12-16T12:00:00+08:00"
   page: "/work/quantum-chemistry/"
   source_url: https://github.com/MonitSharma/quantum_chemistry
   source_label: Code and results on GitHub

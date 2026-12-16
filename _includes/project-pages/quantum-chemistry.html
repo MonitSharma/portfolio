@@ -27,7 +27,7 @@
   </div>
   <dl class="qc-scoreboard">
     <div class="is-solved" data-qc-pick="fe2s2"><dt>2Fe–2S <small>40 qubits</small></dt><dd class="qc-verdict">Solved</dd><dd class="qc-note">Exact answer, computed from all 240 million configurations. Nothing can go lower.</dd></div>
-    <div class="is-lead" data-qc-pick="n2"><dt>N₂ <small>56 qubits · 9 bond lengths</small></dt><dd class="qc-verdict">Lowest known</dd><dd class="qc-note">Below the tracker’s best at every bond length, by 9.5–18.8 µEh. Still converging for the stretched bond.</dd></div>
+    <div class="is-lead" data-qc-pick="n2"><dt>N₂ <small>56 qubits · 9 bond lengths</small></dt><dd class="qc-verdict">Below HCI</dd><dd class="qc-note">Below the tracker’s HCI reference at all nine bond lengths, by 9.5–18.8 µEh. Still converging for the stretched bond.</dd></div>
     <div class="is-behind" data-qc-pick="fe4s4"><dt>4Fe–4S <small>72 qubits</small></dt><dd class="qc-verdict">7.0 mEh behind</dd><dd class="qc-note">5.0 mEh below every quantum result and past Li–Chan’s DMRG, but behind runs at 3–7× our bond dimension.</dd></div>
   </dl>
   <div class="qc-dossier" data-qc-dossier aria-live="polite">
@@ -45,7 +45,7 @@
       <div class="qc-dossier-grid">
         <section><h3>The problem</h3><p>14 electrons in 28 orbitals at nine bond lengths from 0.80 to 3.00 Å. Stretched, six electrons must choose an atom and simple methods fail. Storing the exact answer would take about 11 TB.</p></section>
         <section><h3>What we did</h3><p>DMRG with bond dimension 5,000–6,000, in orbitals adapted to the wavefunction. Every point is a stored state, reloaded and re-evaluated to better than 10⁻¹³ Eh.</p></section>
-        <section><h3>Result</h3><dl><div><dt>vs tracker HCI</dt><dd>9.5–18.8 µEh lower</dd></div><div><dt>At all nine lengths</dt><dd>lowest known</dd></div><div><dt>HI-VQE vs HCI</dt><dd>55–268 µEh higher</dd></div><div><dt>Equilibrium, 1.10 Å</dt><dd>−109.2811360 Eh</dd></div></dl></section>
+        <section><h3>Result</h3><dl><div><dt>vs tracker HCI at all nine lengths</dt><dd>9.5–18.8 µEh lower</dd></div><div><dt>HI-VQE vs HCI</dt><dd>55–268 µEh higher</dd></div><div><dt>Equilibrium, 1.10 Å</dt><dd>−109.2811360 Eh</dd></div></dl></section>
         <section><h3>What is left</h3><p>The stretched bonds still drop 7–21 µEh at each bond-dimension step, so these are upper bounds. Next: bond dimension 8,000–10,000 and limits good to 1 µEh, a near-exact curve the tracker does not have.</p></section>
       </div>
     </article>
@@ -120,13 +120,13 @@
 </section>
 
 <section class="qc-section" id="n2" aria-labelledby="qc-n2-title">
-  <div class="qc-section-heading"><span class="qc-section-index">04</span><h2 id="qc-n2-title">N₂: lowest known at all nine bond lengths</h2></div>
-  <p class="qc-lede">Pulling apart nitrogen’s triple bond is a classic stress test. Near equilibrium the electrons behave simply. Stretched, six electrons must decide which atom to stay with, and simple methods fail badly. All 14 electrons are treated in 28 orbitals. We used DMRG with bond dimension 5,000–6,000, in orbitals adapted to the wavefunction.</p>
+  <div class="qc-section-heading"><span class="qc-section-index">04</span><div class="qc-n2-heading"><h2 id="qc-n2-title">N₂</h2><a class="qc-link" href="https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/267#issuecomment-7720718297">QAT verified · 3.00 Å</a></div></div>
+  <p class="qc-lede"><strong>Below the tracker’s HCI reference at all nine bond lengths.</strong> Pulling apart nitrogen’s triple bond is a classic stress test. Near equilibrium the electrons behave simply. Stretched, six electrons must decide which atom to stay with, and simple methods fail badly. All 14 electrons are treated in 28 orbitals. We used DMRG with bond dimension 5,000–6,000, in orbitals adapted to the wavefunction.</p>
   <figure class="qc-viz" data-qc-n2>
     <div class="qc-viz-toolbar"><div class="qc-segmented" role="group" aria-label="View" data-qc-n2-tabs></div></div>
     <div class="qc-viz-body">
-      <div class="qc-viz-stage"><svg role="img" aria-label="N₂ energies at nine bond lengths compared with the tracker HCI reference. The same data is in the table below."></svg>
-        <div class="qc-viz-legend" aria-hidden="true"><span><i class="lg-ours"></i>This work (DMRG)</span><span><i class="lg-quantum"></i>HI-VQE (IBM hardware + classical)</span><span><i class="lg-zero"></i>Tracker HCI</span></div>
+      <div class="qc-viz-stage"><svg role="img" aria-label="N₂ energies at nine bond lengths compared with the tracker HCI reference. The DMRG point at 3.00 Å is marked as QAT verified. The same data is in the table below."></svg>
+        <div class="qc-viz-legend" aria-hidden="true"><span><i class="lg-ours"></i>This work (DMRG)</span><span><i class="lg-quantum"></i>HI-VQE (IBM hardware + classical)</span><span><i class="lg-zero"></i>Tracker HCI</span><span><i class="lg-verified"></i>QAT verified · 3.00 Å</span></div>
       </div>
       <div class="qc-viz-detail" data-qc-n2-detail aria-live="polite"></div>
     </div>

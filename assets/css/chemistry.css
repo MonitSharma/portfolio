@@ -47,6 +47,8 @@
 /* Sections */
 .experience section.qc-section {padding-top:0; margin-top:clamp(48px,6.5vw,88px); scroll-margin-top:30px}
 .qc-section-heading {display:flex; align-items:baseline; gap:18px; margin-bottom:22px}
+.qc-n2-heading {display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px}
+.qc-n2-heading .qc-link {font:600 13px var(--sans)}
 .qc-section-index {font:12px/1.5 var(--mono); color:var(--accent); flex-shrink:0}
 .experience .qc-section h2 {font:500 clamp(26px,3vw,37px)/1.2 var(--sans); letter-spacing:-.035em}
 .qc-lede {max-width:70ch; font:17px/1.75 var(--serif); color:var(--muted)}
@@ -174,6 +176,8 @@
 .qc-viz-legend span {display:inline-flex; align-items:center; gap:7px}
 .qc-viz-legend i {display:inline-block; width:10px; height:10px; border-radius:50%}
 .lg-ours {background:var(--qc-ours)} .lg-classical {background:var(--qc-classical)} .lg-quantum {background:var(--qc-quantum)} .lg-shuffled {background:var(--qc-shuffled)}
+.qc-verified-ring {fill:none; stroke:var(--qc-ours); stroke-width:2; pointer-events:none}
+.qc-viz-legend i.lg-verified {border:2px solid var(--qc-ours)}
 .qc-viz-legend i.lg-zero {width:16px; height:0; border-radius:0; border-top:2px dashed var(--qc-classical)}
 .qc-viz-legend i.lg-diamond {border-radius:0; transform:rotate(45deg) scale(.85); background:var(--paper); border:2px solid var(--qc-classical)}
 .qc-viz-legend i.lg-quantum-line {width:16px; height:0; border-radius:0; border-top:2px dashed var(--qc-quantum)}

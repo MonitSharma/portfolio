@@ -55,7 +55,7 @@
     function rowsFor() {
       if (state.sys !== 'n2') return D.ladders[state.sys];
       var n = D.n2, i = state.g, best = n.ours[i];
-      return { label: 'N₂ at ' + n.R[i].toFixed(2) + ' Å', unit: 'µEh', best: best, bestLabel: 'lowest known energy (ours)', rows: [
+      return { label: 'N₂ at ' + n.R[i].toFixed(2) + ' Å', unit: 'µEh', best: best, bestLabel: 'DMRG energy (ours)', rows: [
         { name: 'This work · DMRG, M = ' + n.M[i].toLocaleString('en'), kind: 'ours', e: n.ours[i], size: 'bond dimension ' + n.M[i].toLocaleString('en'), who: 'This project', note: 'Stored state, replayed in a fresh process. The last bond-dimension step still lowered it by ' + Math.abs(n.step[i]).toFixed(1) + ' µEh, so the true answer is a little lower.' },
         { name: 'Tracker HCI', kind: 'classical', e: n.hci[i], size: 'heat-bath selected CI', who: 'Quantum Advantage Tracker', note: 'The tracker’s classical reference at this bond length.' },
         { name: 'HI-VQE', kind: 'quantum', e: n.hivqe[i], size: 'IBM ibm_fez + classical diagonalization', who: 'Qunova + RIKEN', note: 'Quantum-assisted entry on the tracker at this bond length.' }
@@ -112,7 +112,7 @@
     var fig = document.querySelector('[data-qc-n2]');
     if (!fig) return;
     var svg = fig.querySelector('svg'), info = fig.querySelector('[data-qc-n2-detail]'), tabs = fig.querySelector('[data-qc-n2-tabs]');
-    var n = D.n2, state = { view: 'diff', sel: 5 };
+    var n = D.n2, verifiedBondLength = 3.00, state = { view: 'diff', sel: 5 };
     function draw() {
       var s = size(svg), W = s.w, H = s.h, L = 64, R = W - 16, T = 18, B = H - 42;
       clear(svg); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
@@ -143,9 +143,13 @@
         el('text', { x: x(n.R[last]) - 6, y: y(sr.v[last]) + (sr.cls === 'ours' ? 20 : -10), 'text-anchor': 'end', class: 'qc-series-label is-' + sr.cls }, svg, sr.label);
       });
       n.R.forEach(function (r, i) {
-        var g = el('g', { class: 'qc-pt' + (i === state.sel ? ' is-sel' : ''), role: 'button', 'aria-label': 'Bond length ' + r + ' Å' }, svg);
+        var g = el('g', { class: 'qc-pt' + (i === state.sel ? ' is-sel' : ''), role: 'button', 'aria-label': 'Bond length ' + r.toFixed(2) + ' Å' + (r === verifiedBondLength ? ', DMRG result QAT verified' : '') }, svg);
         el('rect', { x: x(r) - 14, y: T, width: 28, height: B - T, class: 'qc-hit' }, g);
         series.forEach(function (sr) { el('circle', { cx: x(r), cy: y(sr.v[i]), r: i === state.sel ? 6 : 4, class: 'qc-dot is-' + sr.cls }, g); });
+        if (r === verifiedBondLength) {
+          var dmrgEnergy = state.view === 'diff' ? (n.ours[i] - n.hci[i]) * 1e6 : n.ours[i];
+          el('circle', { cx: x(r), cy: y(dmrgEnergy), r: 9, class: 'qc-verified-ring' }, g);
+        }
         focusable(g, function () { state.sel = i; draw(); show(); });
         g.addEventListener('mouseenter', function () { if (state.sel !== i) { state.sel = i; draw(); show(); } });
       });
