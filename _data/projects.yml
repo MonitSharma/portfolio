@@ -23,51 +23,39 @@
       caption: What the circuits retain between dates
       alt: The autocallable updates three index sums, constructs temporary integer forms and updates its call and knock-in records. TARF updates one index sum, looks up payment data and updates its accrual and stop records.
       insight: The input path is preserved. Each circuit restores its temporary workspace after producing the digital angle.
-- title: BlueQubit Midwest Quantum Hackathon
-  slug: bluequbit-midwest-otoc
-  updated_at: "2026-11-26T09:07:34+08:00"
-  page: /work/bluequbit-midwest-otoc/
-  category: BlueQubit · Midwest Quantum Hackathon
-  type: challenge
-  summary: Estimated quantum-chaos signals (OTOCs) on 4–38 qubit echo circuits with
-    classical simulators only, scoring 2,560 of 3,000 by calibrating every setting on
-    look-alike circuits with known answers.
-  metric: 2,560 / 3,000
-  metric_label: points · no quantum hardware · $56.60 of GPU credit
-  source_url: https://medium.com/@_monitsharma/simulating-quantum-chaos-without-a-quantum-computer-2560-3000-in-the-bluequbit-midwest-quantum-608d2e5913cc
-  source_label: Read the write-up
+- title: Out-of-Time-Order Correlators
+  slug: otoc
+  updated_at: "2026-12-16T22:39:00+08:00"
+  page: /work/otoc/
+  category: Quantum scrambling · Classical simulation
+  type: research
+  summary: Predicting how disturbances spread through scrambling circuits while
+    keeping only 28–29 of 40 qubits quantum.
+  metric: SNR 6.81
+  metric_label: second-order OTOC at 40 qubits · 30 of 50 circuits · published result 7.28
+  source_url: https://github.com/MonitSharma/bluequbit-otoc-hackathon/blob/main/docs/willow.md
+  source_label: Read the research notes
   code_url: https://github.com/MonitSharma/bluequbit-otoc-hackathon
   essay_url: /writing/simulating-quantum-chaos-without-a-quantum-computer/
-  problems:
-  - {problem: S1, qubits: 4, family: Open sample, score: 100, maximum: 100, method: Exact statevector (Qiskit Aer)}
-  - {problem: S2, qubits: 16, family: Open sample, score: 100, maximum: 100, method: Exact statevector (Qiskit Aer)}
-  - {problem: S3, qubits: 25, family: Open sample, score: 100, maximum: 100, method: Exact statevector (Qiskit Aer)}
-  - {problem: G1, qubits: 30, family: 1D Haar chain, score: 300, maximum: 300, method: "Exact, BlueQubit cpu"}
-  - {problem: G2, qubits: 36, family: Haar chain with secret weak bonds, score: 540, maximum: 600, method: "MPS, bond dimension 128"}
-  - {problem: G3, qubits: 36, family: "6×6 grid, Clifford + rotations", score: 720, maximum: 800, method: "Pauli-path GPU, level 3, tightest threshold"}
-  - {problem: G4, qubits: 38, family: "Google-style fSim grid", score: 700, maximum: 1000, method: "Pauli-path GPU, level 3, δ = 5e-5"}
   figures:
-  - src: assets/imgs/bluequbit-midwest/00_cover.png
-    width: 1600
-    height: 840
-    caption: G3 estimates on the 6×6 grid
-    alt: Cover of the write-up. G3 estimates of the Z expectation on its 6×6 qubit grid, with the butterfly qubit circled, beside the score of 2560 out of 3000.
-  - src: assets/imgs/bluequbit-midwest/01_circuit.png
-    width: 1600
-    height: 590
+  - src: assets/imgs/otoc/circuit.png
+    width: 1498
+    height: 453
     caption: The echo circuit U · X_b · U† · Z_q · U · X_b · U†
     alt: Diagram of the double-echo circuit. The scrambling block U and its inverse wrap a butterfly flip X on qubit b and a probe Z on qubit q; the expectation of Z on q is measured at the end.
   resources:
-  - label: Write-up on Medium
-    url: https://medium.com/@_monitsharma/simulating-quantum-chaos-without-a-quantum-computer-2560-3000-in-the-bluequbit-midwest-quantum-608d2e5913cc
+  - label: Research notes · coherent-core simulation on the Willow circuits
+    url: https://github.com/MonitSharma/bluequbit-otoc-hackathon/blob/main/docs/willow.md
+  - label: Write-up · simulating 30 qubits by keeping 24 of them quantum
+    url: https://github.com/MonitSharma/bluequbit-otoc-hackathon/blob/main/blog/ccs_followup.md
   - label: Code and raw results on GitHub
     url: https://github.com/MonitSharma/bluequbit-otoc-hackathon
-  - label: BlueQubit platform
-    url: https://app.bluequbit.io
-  - label: BlueQubit OTOC tutorial
-    url: https://app.bluequbit.io/tutorial/otoc-tutorial
+  - label: Method paper · Bermejo & Cerezo, arXiv:2612.17283
+    url: https://arxiv.org/abs/2612.17283
+  - label: Google’s Willow OTOC circuits and data (Zenodo)
+    url: https://zenodo.org/records/15640503
   - label: Results data behind these charts (JSON)
-    url: /portfolio/assets/data/bluequbit-midwest/otoc-results.json
+    url: /portfolio/assets/data/otoc/otoc-results.json
 - title: Duke Quantum Hackathon
   slug: duke-quantum
   updated_at: "2026-11-23T14:00:00+08:00"
@@ -96,6 +84,15 @@
   - {problem: G2, score: 591, maximum: 600, method: Adaptive MPS estimates}
   - {problem: G3, score: 216, maximum: 800, method: MPS + Pauli-path estimates}
   - {problem: G4, score: 19, maximum: 1000, method: Pauli-path estimates}
+  # The same challenge format a month later, at the BlueQubit Midwest Quantum Hackathon.
+  midwest_scores:
+  - {problem: S1, qubits: 4, family: Open sample, score: 100, maximum: 100, method: Exact statevector (Qiskit Aer)}
+  - {problem: S2, qubits: 16, family: Open sample, score: 100, maximum: 100, method: Exact statevector (Qiskit Aer)}
+  - {problem: S3, qubits: 25, family: Open sample, score: 100, maximum: 100, method: Exact statevector (Qiskit Aer)}
+  - {problem: G1, qubits: 30, family: 1D Haar chain, score: 300, maximum: 300, method: "Exact, BlueQubit cpu"}
+  - {problem: G2, qubits: 36, family: Haar chain with secret weak bonds, score: 540, maximum: 600, method: "MPS, bond dimension 128"}
+  - {problem: G3, qubits: 36, family: "6×6 grid, Clifford + rotations", score: 720, maximum: 800, method: "Pauli-path GPU, level 3, tightest threshold"}
+  - {problem: G4, qubits: 38, family: "Google-style fSim grid", score: 700, maximum: 1000, method: "Pauli-path GPU, level 3, δ = 5e-5"}
   figures:
   - src: assets/imgs/duke-quantum/certificate.png
     width: 1500

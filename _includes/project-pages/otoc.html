@@ -1,0 +1,150 @@
+<link rel="stylesheet" href="{{ '/assets/css/otoc.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<header class="otoc-hero" id="overview">
+  <div class="otoc-hero-line"><span>Out-of-time-order correlators</span><span>Ongoing research · classical simulation only</span></div>
+  <div class="otoc-hero-grid">
+    <div class="otoc-hero-copy">
+      <p class="otoc-kicker">Quantum scrambling · many-body simulation</p>
+      <h1>How much of a scrambling circuit <em>do you need to simulate?</em></h1>
+      <p class="otoc-lead">Out-of-time-order correlators (OTOCs) measure how a small disturbance on one qubit spreads through a many-body quantum system. This project estimates them classically, and asks which methods work, when they fail, and how to tell without knowing the answer.</p>
+      <div class="otoc-actions">
+        <a class="otoc-button" href="{{ project.source_url }}" target="_blank" rel="noopener">Read the research notes ↗</a>
+        <a class="otoc-link" href="{{ project.code_url }}" target="_blank" rel="noopener">Code &amp; raw results ↗</a>
+      </div>
+    </div>
+    <figure class="otoc-scope" data-otoc-cores>
+      <div class="otoc-scope-head">
+        <span>30-qubit grid · keep 20</span>
+        <div class="otoc-toggle" role="group" aria-label="Rule for choosing which qubits stay quantum">
+          <button type="button" data-rule="influence" aria-pressed="true">Influence</button>
+          <button type="button" data-rule="distance" aria-pressed="false">Nearest</button>
+          <button type="button" data-rule="random" aria-pressed="false">Random</button>
+        </div>
+      </div>
+      <svg viewBox="0 0 360 300" role="group" aria-label="The 30 qubits of a 5 by 6 grid. Filled qubits are simulated quantum mechanically; hollow ones become a classical bath. Choose a qubit to make it the probe."></svg>
+      <p class="otoc-scope-key"><span><i class="k-probe"></i>probe</span><span><i class="k-butterfly"></i>butterfly</span><span><i class="k-core"></i>kept quantum</span><span><i class="k-bath"></i>classical bath</span></p>
+      <figcaption data-cores-caption aria-live="polite"></figcaption>
+    </figure>
+  </div>
+  <dl class="otoc-stats">
+    <div><dt>Largest circuits so far</dt><dd>40 qubits</dd><dd class="otoc-stat-note">from Google’s Willow OTOC release</dd></div>
+    <div><dt>Kept fully quantum</dt><dd>28–29</dd><dd class="otoc-stat-note">the rest is a sampled classical bath</dd></div>
+    <div><dt>Second-order SNR</dt><dd>6.81</dd><dd class="otoc-stat-note">paper: 7.28 · 30 of 50 circuits run</dd></div>
+    <div><dt>First-order SNR</dt><dd>8.09</dd><dd class="otoc-stat-note">paper: 13.93 · not there yet</dd></div>
+  </dl>
+</header>
+
+<div class="otoc-body" data-otoc-src="{{ '/assets/data/otoc/otoc-results.json' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<section class="otoc-section" id="question" aria-labelledby="otoc-question-title">
+  <div class="otoc-heading"><span>01</span><h2 id="otoc-question-title">What an OTOC measures</h2></div>
+  <div class="otoc-split">
+    <div class="otoc-prose">
+      <p>Run a scrambling circuit <b>U</b>, flip one “butterfly” qubit <i>b</i>, then run <b>U</b> backwards. If the flip never reached a probe qubit <i>q</i>, the probe looks as though nothing happened. If it did, the echo is spoiled, and the OTOC records by how much.</p>
+      <p>One echo gives the first-order correlator and two give the second-order one, which also picks up interference between the paths the disturbance takes. These are the observables in Google’s <em>Quantum Echoes</em> experiment on the Willow chip, at 40, 65 and 95 qubits.</p>
+      <p>Simulating every qubit exactly doubles the memory with each one added, so it runs out quickly. The useful question is <strong>how much of the system decides this one number</strong>.</p>
+    </div>
+    {% assign circuit = project.figures[0] %}
+    <figure class="otoc-circuit">
+      <a href="{{ circuit.src | relative_url }}" target="_blank" rel="noopener"><img src="{{ circuit.src | relative_url }}" width="{{ circuit.width }}" height="{{ circuit.height }}" alt="{{ circuit.alt | escape }}" loading="lazy" decoding="async"></a>
+      <figcaption>Second order: ⟨Z<sub>q</sub>⟩ = ⟨0|(Z<sub>q</sub>B)⁴|0⟩ with B = U† X<sub>b</sub> U</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="otoc-section" id="method" aria-labelledby="otoc-method-title">
+  <div class="otoc-heading"><span>02</span><h2 id="otoc-method-title">Keep a coherent core, make the rest classical</h2></div>
+  <p class="otoc-lede">The current work is an independent implementation of <a class="otoc-link" href="https://arxiv.org/abs/2612.17283" target="_blank" rel="noopener">coherent-core simulation</a>, a method by Bermejo and Cerezo. It is tested first on circuits with known answers, then on the ones Google released.</p>
+  <ol class="otoc-lessons">
+    <li><b>1. Absorb the swaps</b>Each two-qubit gate here is a SWAP times a diagonal phase. The SWAP only relabels qubits, so it costs nothing and loses nothing. What remains shows which qubits really interact.</li>
+    <li><b>2. Choose the core</b>Score each qubit by how much influence can pass from the probe, through it, to the butterfly in time. The 20–30 best stay in an exact statevector.</li>
+    <li><b>3. Sample the bath</b>The other qubits become small clusters that act on the core as random classical fields. The same sampled history is used in every pass of U and U†, so the echo still cancels when there is no butterfly.</li>
+  </ol>
+</section>
+
+<section class="otoc-section" id="willow" aria-labelledby="otoc-willow-title">
+  <div class="otoc-heading"><span>03</span><h2 id="otoc-willow-title">Results on Google’s 40-qubit circuits</h2></div>
+  <p class="otoc-lede">Each point is one circuit, with no rescaling of the predictions. Second order is close to the published result. First order is well short of it.</p>
+  <figure class="otoc-chart" data-otoc-willow>
+    <div class="otoc-chart-bar">
+      <div class="otoc-toggle" role="group" aria-label="Correlator order">
+        <button type="button" data-order="second" aria-pressed="true">Second order</button>
+        <button type="button" data-order="first" aria-pressed="false">First order</button>
+      </div>
+      <p class="otoc-legend"><span><i class="lg-ref"></i>Reference</span><span><i class="lg-ccs"></i>This work</span></p>
+    </div>
+    <svg role="img" aria-label="Predicted and reference OTOC for each 40-qubit Willow circuit."></svg>
+    <figcaption data-willow-note></figcaption>
+  </figure>
+  <div class="record-table" tabindex="0" role="region" aria-label="40-qubit results against the paper">
+    <table>
+      <caption>SNR = 1/√(2(1−r)), where r is the correlation across circuits. It ignores a constant shift or scale, so the root mean square error (RMSE) is listed too.</caption>
+      <thead><tr><th scope="col">40-qubit benchmark</th><th scope="col">Core</th><th scope="col">Circuits</th><th scope="col">SNR</th><th scope="col">Paper</th><th scope="col">RMSE</th><th scope="col">Paper</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">First order, against exact values</th><td>29</td><td>50</td><td>8.09</td><td>13.93</td><td>2.5&nbsp;×&nbsp;10⁻⁴</td><td>1.6&nbsp;×&nbsp;10⁻⁴</td></tr>
+        <tr><th scope="row">Second order, off-diagonal, against Google’s classical reference</th><td>28</td><td>30 of 50</td><td>6.81</td><td>7.28</td><td>2.4&nbsp;×&nbsp;10⁻³</td><td>2.2&nbsp;×&nbsp;10⁻³</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="otoc-section" id="findings" aria-labelledby="otoc-findings-title">
+  <div class="otoc-heading"><span>04</span><h2 id="otoc-findings-title">What decides the accuracy</h2></div>
+  <div class="otoc-cal">
+    <div class="otoc-prose">
+      <h3>Which qubits stay quantum matters as much as how many</h3>
+      <p>Influence can travel from probe to butterfly along many paths. My first rule scored a qubit by its strongest single path. Summing over all time-ordered paths works much better on the Willow circuits at the same core size.</p>
+      <p>On the 12 circuits not used to choose the rule, the error fell from 1.38&nbsp;×&nbsp;10⁻³ to 3.0&nbsp;×&nbsp;10⁻⁴. The gain has not carried over to my own 25- and 30-qubit grids, where the two rules are about level.</p>
+    </div>
+    <figure class="otoc-parity" data-otoc-rule>
+      <div class="otoc-toggle" role="group" aria-label="Core-selection rule">
+        <button type="button" data-rule="max" aria-pressed="false">Strongest path</button>
+        <button type="button" data-rule="sum" aria-pressed="true">All paths</button>
+      </div>
+      <svg role="img" aria-label="Predicted against exact first-order OTOC for the same 22 circuits under each core-selection rule. The dashed diagonal marks perfect agreement."></svg>
+      <figcaption data-rule-note></figcaption>
+    </figure>
+  </div>
+  <div class="otoc-findings">
+    <article class="otoc-finding">
+      <h3>The bath helps, up to a point</h3>
+      <p>On a 30-qubit grid with a 20-qubit core, dropping the bath gives corr² 0.73, and eight sampled histories give 0.91. Going to 32 does not improve it. By then the remaining error comes from treating those qubits classically, not from sampling.</p>
+    </article>
+    <article class="otoc-finding">
+      <h3>Refinements do not always transfer</h3>
+      <p>Keeping two core–bath contacts coherent cuts the 27-qubit error from 8.1&nbsp;×&nbsp;10⁻⁴ to 3.7&nbsp;×&nbsp;10⁻⁴. On ten 40-qubit circuits the same refinement made the error larger, at twice the cost.</p>
+    </article>
+  </div>
+</section>
+
+<section class="otoc-section" id="known-answers" aria-labelledby="otoc-known-title">
+  <div class="otoc-heading"><span>05</span><h2 id="otoc-known-title">Testing methods where the answer is known</h2></div>
+  <p class="otoc-lede">Before trusting a simulator on a large circuit, I run it on smaller ones that can be solved exactly. That is where each method’s way of failing shows up.</p>
+  <div class="otoc-cal" data-otoc-cal>
+    <div class="otoc-cal-list" data-cal-list></div>
+    <figure class="otoc-parity">
+      <svg role="img" aria-label="Estimate against exact value, one point per circuit, for the selected method. The dashed diagonal marks perfect agreement." data-parity></svg>
+      <figcaption data-parity-note aria-live="polite"></figcaption>
+    </figure>
+  </div>
+  <ul class="otoc-lessons">
+    <li><b>Pauli-path shrinks the signal</b>On the 30-qubit fSim grid, truncation leaves values at about half their true size. A 24-qubit coherent core gets the size right, with a slope of 0.99.</li>
+    <li><b>Matrix product states struggle on grids</b>Their corr² of 0.93 on the Clifford + Rz grid hides values that have almost vanished. Correlation alone is not enough to judge a method.</li>
+    <li><b>You can tell in advance when to trust the core</b>Count the qubits on any probe-to-butterfly path. On the 30-qubit grid with a 24-qubit core, circuits where they all fit are nearly exact: RMSE 0.0003, against 0.0096 for Pauli-path. Where they do not, it is 0.0034 against 0.0024, and the advantage is gone.</li>
+  </ul>
+</section>
+
+<section class="otoc-section" id="next" aria-labelledby="otoc-next-title">
+  <div class="otoc-heading"><span>06</span><h2 id="otoc-next-title">Open questions</h2></div>
+  <div class="otoc-open">
+    <div><h3>Closing the first-order gap</h3><p>More histories and one more core qubit did not help. A few circuits stay low in every 29-qubit run, which points at the choice of core.</p></div>
+    <div><h3>A mismatch in the reference</h3><p>On some 18-qubit circuits, Google’s second-order values differ from my own Pauli average by more than sampling noise should allow. I do not know why yet.</p></div>
+    <div><h3>65 and 95 qubits</h3><p>These benchmarks have not been run. They are where the bath has to carry far more of the system.</p></div>
+  </div>
+  <p class="otoc-origin"><b>Where it started.</b> The project grew out of the BlueQubit Midwest Quantum Hackathon in November 2026, where Pauli-path and matrix-product-state simulations of 4–38 qubit circuits scored 2,560 of 3,000. Google-style fSim grids were the hardest problem there, and led to the current work. The full account is in <a class="otoc-link" href="{{ project.essay_url | relative_url }}">Simulating Quantum Chaos Without a Quantum Computer</a>.</p>
+  <p class="otoc-origin"><b>Credits.</b> Method: P. Bermejo and M. Cerezo, arXiv:2612.17283. Willow circuits and reference values: Google Quantum AI, Zenodo record 15640503, CC-BY-4.0.</p>
+</section>
+
+</div>
+<script src="{{ '/assets/js/otoc.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+
+{% include project-blocks/resources.html label='Notes, code & data' title='Explore and reproduce' %}
