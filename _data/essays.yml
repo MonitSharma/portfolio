@@ -1,3 +1,10 @@
+- title: From QHack Gold to Phase-Aware Quantum Circuit Synthesis
+  summary: How a QHack 2026 challenge led to cheaper circuits for five-qubit unitaries, with the failed attempts and the full code.
+  url: https://medium.com/@_monitsharma/from-qhack-gold-to-phase-aware-quantum-circuit-synthesis-500383d83933
+  date: "2026-12-17"  # only for essays hosted elsewhere; site essays use their page date
+  topic: circuit-design
+  art: 5  # cover motif 0–5, see _includes/writing/cover-motif.html
+  minutes: 55
 - title: From one point addition to a Shor estimate for secp256k1
   summary: What 14 ECDSA.fail circuits reveal about the qubit and gate costs of Shor’s algorithm
   url: /writing/from-one-point-addition-to-a-shor-estimate-for-secp256k1/

@@ -20,14 +20,14 @@ interactive: true
   </div>
   <div class="project-grid">
     {% for essay in site_essays %}{% assign card_index = card_index | plus: 1 %}
-    {% assign topic = topics | where: 'id', essay.topic | first %}{% assign essay_page = site.pages | where: 'url', essay.url | first %}
-    <a class="project reveal" style="--d:{{ forloop.index0 | modulo: 3 }}" data-type="essay" href="{{ essay.url | relative_url }}">
+    {% assign topic = topics | where: 'id', essay.topic | first %}{% assign essay_page = site.pages | where: 'url', essay.url | first %}{% assign offsite = false %}{% if essay.url contains '://' %}{% assign offsite = true %}{% endif %}
+    <a class="project reveal" style="--d:{{ forloop.index0 | modulo: 3 }}" data-type="essay" href="{{ essay.url | relative_url }}"{% if offsite %} target="_blank" rel="noopener"{% endif %}>
       <div class="project-top"><span>{% if card_index < 10 %}0{% endif %}{{ card_index }}</span><span class="type-chip">essay</span></div>
-      <p class="project-cat">{{ topic.title | escape }} · {{ essay_page.date | date: '%b %Y' }}{% if essay.minutes %} · {{ essay.minutes }} min{% endif %}</p>
+      <p class="project-cat">{{ topic.title | escape }} · {{ essay.date | default: essay_page.date | date: '%b %Y' }}{% if essay.minutes %} · {{ essay.minutes }} min{% endif %}</p>
       <h3>{{ essay.cover_title | default: essay.title | escape }}</h3>
       <p class="project-summary">{{ essay.summary | escape }}</p>
       <div class="project-foot">
-        <span class="project-cta">Read the essay <span class="arrow-dot" aria-hidden="true">→</span></span>
+        <span class="project-cta">{% if offsite %}Read on Medium <span class="arrow-dot" aria-hidden="true">↗</span>{% else %}Read the essay <span class="arrow-dot" aria-hidden="true">→</span>{% endif %}</span>
       </div>
     </a>{% endfor %}
     {% for group in site.data.repositories %}{% for repo in group.items %}{% assign card_index = card_index | plus: 1 %}
