@@ -1,4 +1,12 @@
 # Newest first. `new: true` adds a “New” tag on the home page.
+- date: "2026-12"
+  new: true
+  content: "I was placed **[3rd at QHack 2026](/portfolio/work/qhack/)**, Xanadu's annual quantum coding event. The **[final results](https://pennylane.ai/blog/2026/12/qhack-2026-highlights)** are on the PennyLane blog."
+
+- date: "2026-12"
+  new: true
+  content: "Our **[N₂ ground-state energy result](/portfolio/work/quantum-chemistry/#n2)** at 3.00 Å has been verified and added to the **[Quantum Advantage Tracker](https://quantum-advantage-tracker.github.io/trackers/variational-problems)** (15 December 2026)."
+
 - date: "2026-11"
   new: true
   content: "We posted **[Shared Lookups and Lazy Residues: Fewer Toffoli Gates for Factoring RSA-2048](https://arxiv.org/abs/2611.08907)** on arXiv. We estimate 45% fewer Toffoli gates for factoring within the same budget of 1,806 logical qubits."
