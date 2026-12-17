@@ -163,33 +163,40 @@
     url: https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation
   - label: Public leaderboard
     url: https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard
-- title: QHACK 2026
+- title: QHack 2026
   slug: qhack
-  updated_at: "2026-10-22T18:45:04+08:00"
+  updated_at: "2026-12-17T06:00:00+08:00"
   page: /work/qhack/
-  category: Quantum coding challenges
+  category: Quantum coding championship
   type: challenge
-  summary: Completed all 23 QHACK 2026 coding challenges with team Phase Kickback,
-    earning 5,200 points and ranking 79th of 1,662 teams.
-  metric: '79 / 1,662'
-  metric_label: teams · 23/23 complete · 5,200 points
-  source_url: https://qhack.ai/dashboard/rank
-  source_label: View the QHACK standings
+  summary: Entry to Xanadu's 2026 Quantum Coding Championship as team Phase Kickback,
+    placing 3rd of 1,700 registered teams, with research notes on compiling five-qubit unitaries.
+  metric: 3rd / 1,700
+  metric_label: registered teams · 23/23 challenges
+  source_url: https://pennylane.ai/profile/monitsharma/certificate/2026-coding-championship-top-3
+  source_label: View the certificate
   figures:
-  - src: assets/imgs/qhack/ranking-20261022.png
-    caption: QHACK dashboard · all challenges complete
-    alt: QHACK 2026 dashboard for @monitsharma showing team Phase Kickback
-      ranked 79 of 1662 teams, with 5200 points and 23 of 23 challenges complete.
-    width: 911
-    height: 988
-    insight: Standings captured on 22 October 2026 while the competition was open.
+  - src: assets/imgs/qhack/certificate-3rd.png
+    caption: Certificate of Achievement · 3rd place
+    alt: Certificate of Achievement awarded to Monit Sharma for ranking 3rd in the QHack
+      2026 Quantum Coding Championship, dated December 8, 2026.
+    width: 1800
+    height: 1350
+    insight: Issued by Xanadu on 8 December 2026.
+  - src: assets/imgs/qhack/top-10-winners.webp
+    caption: QHack 2026 top 10 winners
+    alt: Official top 10 graphic. 1 JustTeam, 2 QuanTech, 3 Phase Kickback, 4 Simosc,
+      5 snucat, 6 Team MulGyo, 7 FQX, 8 QuantumDuck, 9 The Quantum Ansatz, 10 The Oracle.
+    width: 1600
+    height: 900
+    insight: Graphic by Xanadu, from qhack.ai.
   resources:
-  - label: QHACK 2026 event
+  - label: 3rd place certificate
+    url: https://pennylane.ai/profile/monitsharma/certificate/2026-coding-championship-top-3
+  - label: Final results on the PennyLane blog
+    url: https://pennylane.ai/blog/2026/12/qhack-2026-highlights
+  - label: QHack 2026 event
     url: https://qhack.ai/
-  - label: Team ranking dashboard
-    url: https://qhack.ai/dashboard/rank
-  - label: Coding challenge portal
-    url: https://qhack.ai/dashboard/challenges
 - title: MettleQ
   category: Scientific software
   type: software

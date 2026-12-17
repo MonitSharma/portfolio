@@ -55,7 +55,7 @@ research. Do not impose a common question, takeaways, glossary, or section order
 on every project. Shared evidence primitives (figures, tables, source links,
 technical disclosures) live in `_includes/project-blocks/`; project-specific
 styles live in `assets/css/project-personalities.css` and support both themes
-and narrow screens. QHACK's completed challenge board is in `_data/qhack.yml`.
+and narrow screens. QHack's event results are in `_data/qhack.yml` and its synthesis results in `_data/qhack_synthesis.yml`.
 
 Project cards are ordered by `updated_at`, newest first. Set this field when adding
 a project, and advance it when its content, results, or figures change, for example

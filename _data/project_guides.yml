@@ -3,7 +3,7 @@
 # takeaways: three plain findings · stack: tools & techniques · glossary: terms used on the page
 
 - slug: qhack
-  tldr: Completed every QHACK 2026 coding challenge with team Phase Kickback, reaching 79th of 1,662 teams with 5,200 points.
+  tldr: Team Phase Kickback’s entry to the QHack 2026 Quantum Coding Championship, placed 3rd of 1,700 registered teams. Includes research notes on compiling five-qubit unitaries.
 
 - slug: mettleq
   tldr: MettleQ lets researchers simulate quantum circuits on a Mac’s GPU, using the Qiskit and PennyLane code they already write.

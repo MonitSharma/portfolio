@@ -78,6 +78,7 @@
 .hack-scoreboard strong{display:block;font:500 clamp(29px,3.7vw,48px)/1.2 var(--sans);letter-spacing:-.045em;margin-top:10px;white-space:nowrap}
 .hack-scoreboard small{font:400 .42em var(--mono);letter-spacing:-.04em}
 .event-ticket.bottom{padding:18px 0;border:0;letter-spacing:.01em;font-size:9px;color:#c8d6bb}
+.hack-credit{margin-top:18px;font-size:12px;color:var(--muted)}
 .challenge-board{padding-top:64px}
 .completion-tag{font:11px var(--mono);background:#d7e6bb;padding:8px 12px;white-space:nowrap}
 .challenge-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}

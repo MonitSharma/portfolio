@@ -1,0 +1,33 @@
+# Personal Best synthesis results. Website costs are accepted public-case means;
+# rotations, T gates, gate totals and errors are local reruns of the accepted sources
+# on one new matrix per size (article/data/fresh_validation.json).
+ceiling: 22809.6
+tiers:
+- {id: bronze, name: Bronze, threshold: 5, idea: "Open every large gate first, then merge rotations and cancel inverse pairs."}
+- {id: silver, name: Silver, threshold: 20, idea: "Split the matrix recursively and pass leftover phases from block to block."}
+- {id: gold, name: Gold, threshold: 60, idea: "Allow a tiny error, so that most rotations can become shared T gates."}
+reference: {2: 660, 3: 3168, 4: 13728, 5: 57024}
+results:
+- {tier: bronze, n: 2, cost: 660, rot: 15, t: 0, gates: 23, error: 1.34e-15}
+- {tier: bronze, n: 3, cost: 2948, rot: 67, t: 0, gates: 115, error: 7.74e-15}
+- {tier: bronze, n: 4, cost: 12628, rot: 287, t: 0, gates: 507, error: 1.45e-14}
+- {tier: bronze, n: 5, cost: 52404, rot: 1191, t: 0, gates: 2123, error: 3.46e-14}
+- {tier: silver, n: 2, cost: 660, rot: 15, t: 0, gates: 45, error: 5.66e-16}
+- {tier: silver, n: 3, cost: 2772, rot: 63, t: 0, gates: 161, error: 1.90e-15}
+- {tier: silver, n: 4, cost: 11220, rot: 255, t: 0, gates: 585, error: 5.22e-15}
+- {tier: silver, n: 5, cost: 45012, rot: 1023, t: 0, gates: 2201, error: 6.81e-15}
+- {tier: gold, n: 5, cost: 22205, other_case: 22187, rot: 124, t: 16830, gates: 71559, error: 6.62e-9}
+routes:
+- {name: General Clifford+T compiler, cost: 96827, status: fail, verdict: Too many gates, scope: one matrix, why: "An off-the-shelf multi-qubit route. It used 245,437 gates against a cap of 100,000."}
+- {name: Exact and approximate hybrid, cost: 44769, status: fail, verdict: Too expensive, scope: mean of two matrices, why: "The rotations it kept exact already cost 31,812, which is more than the whole Gold budget."}
+- {name: "Shared T gates, full blocks", cost: 26432, status: fail, verdict: Too expensive, scope: one matrix, why: "Compiling controlled branches together was the first big step. It was accurate (5.82 × 10⁻⁹) and saved 53.6%, but Gold needs 60%."}
+- {name: "Shared T gates, looser", cost: 23734, status: fail, verdict: Not accurate enough, scope: one matrix, why: "Loosening each local approximation lowered the cost, but the total error rose to 5.19 × 10⁻⁸, five times the limit."}
+- {name: "Phase absorption, local", cost: 20381, status: open, verdict: Not portable, scope: mean of two matrices, why: "Fitting blocks only up to a phase crossed the line. This version relied on a compiled library that the website could not be assumed to have."}
+- {name: First portable version, cost: 20811, status: fail, verdict: Private tests failed, scope: website mean, why: "It passed the public tests and failed the private ones. The platform did not say why, so the cause is unknown."}
+- {name: Accepted Gold, cost: 22205, status: pass, verdict: All tests passed, scope: website mean, why: "It costs a little more than the version before it, and it passed both the public and private tests."}
+followup:
+- {name: Local starting point, target: Same matrix, cost: 20342, t: 18978, gates: 75265, error: 6.66, why: "The best earlier local circuit. The leftover rotations inside each layer are also turned into T gates, so only 31 rotations remain."}
+- {name: Cancel matching phases, target: Same matrix, cost: 20202, t: 18838, why: "T gates are followed through the CNOTs. Where two act on the same parity, they combine into a cheaper gate. This step is exact."}
+- {name: Spend the error budget, target: Same matrix, cost: 19604, t: 18240, gates: 75215, error: 9.87, why: "Start with a looser approximation and tighten only the layers that contribute most error, then adjust the existing phases at no extra cost."}
+- {name: New matrix A, target: Settings fixed, cost: 19578, t: 18214, gates: 75268, error: 9.01, why: "The settings were fixed before this matrix was tried."}
+- {name: New matrix B, target: Settings fixed, cost: 19572, t: 18208, gates: 75040, error: 9.67, why: "The second new matrix, with the same fixed settings. It is the lowest cost measured so far, a saving of 65.7%."}

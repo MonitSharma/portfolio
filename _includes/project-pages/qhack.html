@@ -1,18 +1,210 @@
+<link rel="stylesheet" href="{{ '/assets/css/qhack.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% assign event = site.data.qhack %}
-<header class="hack-poster" id="overview">
-  <div class="event-ticket"><span>Quantum coding hackathon</span><span>2026 edition</span></div>
-  <div class="hack-title"><div><h1>QHACK<span>2026</span></h1><p>Team {{ event.team }}</p></div><div class="completion-seal"><strong>{{ event.completed }}/{{ event.completed }}</strong><span>CHALLENGES<br>COMPLETE</span></div></div>
-  <p class="hack-intro">We solved every challenge across all three groups.</p>
-  <div class="hack-scoreboard" aria-label="Team results">
-    <div><span>TEAM RANK</span><strong>{{ event.rank }}<small> / 1,662</small></strong></div>
-    <div><span>TOTAL SCORE</span><strong>{{ event.score }}<small> pts</small></strong></div>
-    <div><span>STANDING</span><strong>Top 4.8<small>%</small></strong></div>
+{% assign synth = site.data.qhack_synthesis %}
+<header class="qh-cover" id="overview">
+  <div class="qh-masthead">
+    <span>Quantum Coding Championship <span aria-hidden="true">/</span> <b>{{ event.dates }}</b></span>
+    <a class="qh-link" href="{{ project.source_url }}" target="_blank" rel="noopener">Verify the certificate ↗</a>
   </div>
-  <div class="event-ticket bottom"><span>Standings captured {{ event.date }}</span><a href="{{ project.source_url }}" target="_blank" rel="noopener">Official dashboard ↗</a></div>
+  <div class="qh-cover-grid">
+    <div>
+      <img class="qh-logo" src="{{ '/assets/imgs/qhack/logo-2026.webp' | relative_url }}" width="1100" height="533" alt="">
+      <h1><em>3rd place</em> at QHack 2026</h1>
+      <p class="qh-intro">QHack is an annual quantum coding event run by Xanadu. Team {{ event.team }} placed 3rd of {{ event.teams }} registered teams in 2026. The <a class="qh-link" href="{{ event.results_url }}" target="_blank" rel="noopener">final results</a> came out on {{ event.announced }}.</p>
+    </div>
+    <img class="qh-podium" src="{{ '/assets/imgs/qhack/podium-art.webp' | relative_url }}" width="900" height="900" alt="">
+  </div>
+  <dl class="qh-facts">
+    <div><dt>Final rank</dt><dd>{{ event.rank }} <small>of {{ event.teams }} teams</small></dd></div>
+    <div><dt>Challenges</dt><dd>{{ event.completed }} <small>of {{ event.completed }} solved</small></dd></div>
+    <div><dt>Score</dt><dd>{{ event.score }} <small>points</small></dd></div>
+    <div><dt>Participants</dt><dd>{{ event.participants }} <small>from {{ event.countries }} countries</small></dd></div>
+  </dl>
+  <nav class="qh-contents" aria-label="On this page"><a href="#event">The championship</a><a href="#personal-best">Personal Best</a><a href="#levels">Three levels</a><a href="#attempts">What failed</a><a href="#method">The method</a><a href="#replay">Replay</a><a href="#followup">Follow-up</a></nav>
 </header>
-<section class="challenge-board" id="challenges" aria-labelledby="challenge-title">
-  <div class="experience-heading"><div><p class="eyebrow">The completed board</p><h2 id="challenge-title">All 23 challenges solved</h2></div><span class="completion-tag">✓ All complete</span></div>
-  <div class="challenge-groups">{% for group in event.groups %}<article class="challenge-group"><header><p class="eyebrow">{{ group.name }} · {{ group.challenges.size }}/{{ group.challenges.size }}</p><h3>{{ group.focus }}</h3><p class="group-points">{{ group.points }} <span>points</span></p></header><ul>{% for challenge in group.challenges %}<li><span class="solved-check" aria-label="Completed">✓</span><span>{{ challenge.title | escape }}</span><small>{{ challenge.points }}</small></li>{% endfor %}</ul></article>{% endfor %}</div>
+
+<section class="qh-section qh-event" id="event" aria-labelledby="event-title">
+  <h2 class="qh-hidden" id="event-title">The championship</h2>
+  <div class="qh-event-media">
+    {% assign certificate = project.figures[0] %}{% assign winners = project.figures[1] %}{% include project-blocks/media.html figure=certificate %}
+    {% include project-blocks/media.html figure=winners %}
+  </div>
 </section>
-<section class="ranking-proof" id="ranking" aria-labelledby="ranking-title"><div><p class="eyebrow">From the event portal</p><h2 id="ranking-title">Final ranking</h2><p>Phase Kickback · {{ event.date }}</p><p>The dashboard records our rank, full score, and completion of all 23 coding challenges.</p><p class="small-print">The competition was still running when this was captured. Rankings may change. Portal links may require sign-in.</p></div>{% assign selected_figure = project.figures[0] %}{% include project-blocks/media.html figure=selected_figure eager=true %}</section>
-{% include project-blocks/resources.html label='QHACK 2026' title='Back to the event' %}
+
+<section class="qh-section qh-problem" id="personal-best" aria-labelledby="pb-title">
+  <div class="qh-problem-head">
+    <div>
+      <p class="qh-kicker">One problem from the championship · Personal Best</p>
+      <h2 id="pb-title">Cheaper circuits for <span class="qh-nowrap">five-qubit</span> operations</h2>
+      <p class="qh-intro">How much of a quantum circuit’s cost comes from the operation itself, and how much from the way we write it down?</p>
+    </div>
+    <div>
+      <p class="qh-finding">This was the challenge that took the most work. It has three levels, each asking for a larger saving on random five-qubit matrices.</p>
+      <dl class="qh-cover-stats">
+        <div class="is-bronze"><dt><i></i>Bronze</dt><dd>8.1%</dd><dd class="qh-note">needed 5%</dd></div>
+        <div class="is-silver"><dt><i></i>Silver</dt><dd>21.0%</dd><dd class="qh-note">needed 20%</dd></div>
+        <div class="is-gold"><dt><i></i>Gold</dt><dd>61.0%</dd><dd class="qh-note">needed 60%</dd></div>
+      </dl>
+    </div>
+  </div>
+  <figure class="qh-stack" data-stack>
+    <div class="qh-stack-top"><p>The Gold circuit, <b>from first layer to finished matrix</b></p><span class="qh-phase-key"><i></i>colour = phase</span></div>
+    <div class="qh-planes">
+      <span class="qh-wires" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      {% assign film = "2:Layer 1:2 × 2 blocks|3:Layer 2:4 × 4|5:Layer 4:8 × 8|9:Layer 8:16 × 16|17:Layer 16:Halves join|32:Layer 31:The finished matrix" | split: "|" %}{% for f in film %}{% assign part = f | split: ":" %}<a href="#replay" data-frame="{{ part[0] }}" aria-label="{{ part[1] }}, {{ part[2] }}. Open in the replay"><canvas aria-hidden="true"></canvas><span><b>{{ part[1] }}</b>{{ part[2] }}</span></a>{% endfor %}
+    </div>
+    <figcaption>Each panel is the 32 × 32 matrix made by the gates so far, calculated from the real circuit. Select one to open it in the replay.</figcaption>
+  </figure>
+</section>
+
+<script type="application/json" data-qhack-results>{{ synth | jsonify }}</script>
+
+<section class="qh-section" id="problem" aria-labelledby="problem-title">
+  <div class="qh-heading"><span>01</span><h2 id="problem-title">Any matrix in, a cheap circuit out</h2></div>
+  <div class="qh-split">
+    <div class="qh-copy">
+      <p>A quantum algorithm says which operation to apply. A compiler has to turn that operation into gates a machine can run. Here the operation is a random matrix on two to five qubits, so there is no pattern to take advantage of.</p>
+      <p>At five qubits the matrix has 32 × 32 complex entries. The circuit has to match <strong>all 1,024 of them</strong>, phases included, with no entry off by more than 10⁻⁸. It can use at most 100,000 gates.</p>
+      <p>A standard circuit costs 57,024 at this size. Gold asks for at least 60% less, which leaves a budget of <strong>22,809</strong>.</p>
+    </div>
+    <aside class="qh-prices" aria-label="Gate prices">
+      <p class="qh-kicker">The price list</p>
+      <h3>What each gate costs</h3>
+      <dl>
+        <div style="--w:100%"><dt>Rotation <span>any angle</span></dt><dd>44</dd></div>
+        <div style="--w:2.27%"><dt>T gate <span>one fixed angle</span></dt><dd>1</dd></div>
+        <div style="--w:0%"><dt>Clifford gates <span>H, S, CNOT, X, Y, Z</span></dt><dd>0</dd></div>
+      </dl>
+      <p>Each extra qubit used as workspace doubles the total, so none of these circuits use one.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="qh-section" id="levels" aria-labelledby="levels-title">
+  <div class="qh-heading"><span>02</span><h2 id="levels-title">Three ways to write the same matrix</h2></div>
+  <p class="qh-lede">Bronze tidies a standard circuit. Silver starts from a better decomposition, with 1,023 rotations, the fewest an exact circuit of this kind can have. Going further means accepting a tiny error, and that is where Gold begins.</p>
+  <figure class="qh-tanks" data-levels>
+    <div class="qh-stack-top"><p>One tile is <b>the price of one rotation</b>. Empty tiles are cost saved.</p><div class="qh-segmented" role="group" aria-label="Circuit size" data-levels-size></div></div>
+    <div class="qh-tank-row" data-levels-row></div>
+    <div class="qh-tank-key"><span><i class="rot"></i>Rotation</span><span><i class="tt"></i>44 T gates, for the same price</span><span><i class="off"></i>Saved</span><span data-levels-goal><i class="goal"></i>Level to get below</span></div>
+    <figcaption>Each full square is the standard circuit. Costs are the accepted website results, and Gold uses the Silver circuit up to four qubits. Gold’s tiles come from running the accepted code again on a new matrix, which cost slightly more (22,286).</figcaption>
+  </figure>
+  <details class="technical-record qh-sources"><summary>All costs as a table <span aria-hidden="true">+</span></summary><div class="technical-content">
+    <div class="qh-table-wrap" tabindex="0" role="region" aria-label="Accepted costs"><table class="qh-table"><thead><tr><th scope="col">Qubits</th><th scope="col">Reference</th><th scope="col">Bronze</th><th scope="col">Silver</th><th scope="col">Gold, case A</th><th scope="col">Gold, case B</th></tr></thead><tbody>
+      <tr><th scope="row">2</th><td>660</td><td>660</td><td>660</td><td>660</td><td>660</td></tr>
+      <tr><th scope="row">3</th><td>3,168</td><td>2,948</td><td>2,772</td><td>2,772</td><td>2,772</td></tr>
+      <tr><th scope="row">4</th><td>13,728</td><td>12,628</td><td>11,220</td><td>11,220</td><td>11,220</td></tr>
+      <tr><th scope="row">5</th><td>57,024</td><td>52,404</td><td>45,012</td><td>22,187</td><td>22,205</td></tr>
+    </tbody></table></div>
+    <p>Each value is the mean over two matrices in one public test case.</p>
+  </div></details>
+</section>
+
+<section class="qh-section" id="attempts" aria-labelledby="attempts-title">
+  <div class="qh-heading"><span>03</span><h2 id="attempts-title">Most routes to Gold did not work</h2></div>
+  <p class="qh-lede">The obvious idea is to replace each rotation with T gates. That took 82–86 T gates per rotation, almost twice the price of leaving it alone. These are the main attempts that followed.</p>
+  <figure class="qh-viz" data-routes>
+    <div class="qh-viz-body">
+      <div class="qh-stage"><div class="qh-routes" data-routes-rows></div></div>
+      <div class="qh-detail" data-routes-detail aria-live="polite"></div>
+    </div>
+    <figcaption>Five-qubit cost of each attempt. The line marks the Gold budget. The matrices and code changed between attempts, so read this as a history, not a controlled comparison.</figcaption>
+  </figure>
+</section>
+
+<section class="qh-section" id="method" aria-labelledby="method-title">
+  <div class="qh-heading"><span>04</span><h2 id="method-title">Leave the phases for later</h2></div>
+  <div class="qh-split">
+    <div class="qh-copy">
+      <p>The matrix is split again and again by the <a class="qh-link" href="https://arxiv.org/abs/quant-ph/0404089" target="_blank" rel="noopener">cosine–sine decomposition</a> until it becomes 31 layers. In each layer, four qubits choose which of 16 small gates acts on the fifth.</p>
+      <p>Building all 16 gates in full takes 15 shared factors. Matching them <strong>only up to a phase</strong> normally takes 11, because what is left over is a simple diagonal that the next layer can absorb.</p>
+      <p>The gates in a pair of branches are then compiled together, so that one T gate does work for both. This follows the shared-T method of <a class="qh-link" href="https://arxiv.org/abs/2603.14202" target="_blank" rel="noopener">Yamazaki, Akibue and Sano</a>, and the search for each gate follows <a class="qh-link" href="https://arxiv.org/abs/2510.05816" target="_blank" rel="noopener">Morisaki, Sano and Akibue</a>.</p>
+      <p>At the end, the 124 remaining rotations are nudged together to cancel the error that has built up across the whole matrix.</p>
+    </div>
+    <aside class="qh-side">
+      <figure class="qh-share" data-share>
+        <p class="qh-kicker">Try it</p>
+        <h3>One T gate, two jobs</h3>
+        <div class="qh-segmented" role="group" aria-label="Control qubit value"><button type="button" data-x="0" aria-pressed="true">Control = 0</button><button type="button" data-x="1" aria-pressed="false">Control = 1</button></div>
+        <svg viewBox="0 0 320 130" role="img" aria-label="Two CNOT gates surround one T gate. With the control at 0 the lower qubit gets T. With the control at 1 it gets X T X.">
+          <path class="wire control" d="M34 34H300"/><path class="wire" d="M34 92H300"/>
+          <g class="cnot"><path d="M96 34V105"/><circle cx="96" cy="34" r="5" class="dot"/><circle cx="96" cy="92" r="13" class="plus"/><path d="M83 92H109"/></g>
+          <g class="cnot"><path d="M238 34V105"/><circle cx="238" cy="34" r="5" class="dot"/><circle cx="238" cy="92" r="13" class="plus"/><path d="M225 92H251"/></g>
+          <rect x="147" y="72" width="40" height="40" rx="3"/><text x="167" y="98" text-anchor="middle" class="t">T</text>
+          <text x="6" y="39" data-share-x>0</text><text x="6" y="97">q</text>
+        </svg>
+        <figcaption data-share-text aria-live="polite">The CNOTs do nothing. The lower qubit gets <b>T</b>.</figcaption>
+      </figure>
+      <div class="qh-factors">
+        <h3>Factors to synthesize</h3>
+        <dl><div style="--w:100%"><dt>Full blocks</dt><dd>465</dd></div><div class="is-gold" style="--w:73.3%"><dt>Up to a phase</dt><dd>341</dd></div></dl>
+        <p>31 layers with 15 or 11 factors each.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="qh-section" id="replay" aria-labelledby="replay-title">
+  <div class="qh-heading"><span>05</span><h2 id="replay-title">Watch 71,549 gates become one matrix</h2></div>
+  <p class="qh-lede">This is a real circuit from the accepted Gold compiler, replayed layer by layer. It starts as the identity. Small blocks appear along the diagonal and double in size until they fill the matrix. Press play, or pick a layer.</p>
+  <figure class="qh-viz" data-replay data-src="{{ '/assets/data/qhack-replay.json' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <div class="qh-toolbar">
+      <button type="button" class="qh-play" data-play>Play ▸</button>
+      <label class="qh-range"><span class="qh-hidden">Layer</span><input type="range" min="0" max="32" value="32" data-step></label>
+      <span class="qh-phase-key"><i></i>colour = phase, size = magnitude</span>
+    </div>
+    <div class="qh-viz-body">
+      <div class="qh-stage qh-matrix-stage"><canvas role="img" aria-label="The matrix built so far, as a 32 by 32 grid of dots. Rows are output states and columns are input states."></canvas></div>
+      <div class="qh-detail" data-replay-detail></div>
+    </div>
+    <div class="qh-score"><p>Which qubit each layer acts on</p><svg role="group" aria-label="The 31 layers of the circuit. Select one to jump to it."></svg></div>
+    <figcaption>The gates and target were saved by the compiler and multiplied out here by a separate NumPy program. In the first half of the circuit, qubit 0 only selects between two halves of the matrix. Layer 16 joins them.</figcaption>
+  </figure>
+
+  <div class="qh-error">
+    <div class="qh-error-copy">
+      <h3>Is it the right matrix?</h3>
+      <p>The same program compares every entry with the target. The largest difference is <strong>6.33 × 10⁻⁹</strong>, inside the limit of 10⁻⁸, and half of the entries are within 2.34 × 10⁻⁹.</p>
+      <p>Two other matrices compiled with the accepted code cost 22,286 and 22,222, also within the limit.</p>
+    </div>
+    <figure data-errors><svg role="img" aria-label="Histogram of the error in all 1,024 matrix entries. Most are between 1 and 4 times ten to the minus nine. The largest is 6.33, below the limit of 10."></svg><figcaption>Error in each of the 1,024 entries, × 10⁻⁹</figcaption></figure>
+  </div>
+</section>
+
+<section class="qh-section" id="followup" aria-labelledby="followup-title">
+  <div class="qh-heading"><span>06</span><h2 id="followup-title">After the submission</h2></div>
+  <p class="qh-lede">Work continued locally on a version that needs a compiled library. Three changes, shown here in two steps, took the same matrix from 20,342 to 19,604. With the settings fixed, two new matrices came out about the same. None of these circuits were submitted to QHack.</p>
+  <figure class="qh-viz" data-followup>
+    <div class="qh-viz-body">
+      <div class="qh-stage"><div class="qh-follow" data-follow-rows></div></div>
+      <div class="qh-detail" data-follow-detail aria-live="polite"></div>
+    </div>
+    <figcaption>The cost axis is zoomed in to 19,400–20,600. The lower costs come partly from using more of the allowed error.</figcaption>
+  </figure>
+</section>
+
+<section class="qh-section" id="limits" aria-labelledby="limits-title">
+  <div class="qh-heading"><span>07</span><h2 id="limits-title">What this does not show</h2></div>
+  <div class="qh-limits">
+    <div><h3>It is a small sample</h3><p>Only a handful of five-qubit matrices were tested, and the searches are limited. Success on every matrix is not guaranteed.</p></div>
+    <div><h3>Free gates are not free on hardware</h3><p>The follow-up removed 738 T gates and added 370 CNOTs. A cost that counts connections or depth could rank these circuits differently.</p></div>
+    <div><h3>It may not be new or optimal</h3><p>The main ingredients come from published work. Whether this combination is new has not been established, and nothing here proves a lower bound.</p></div>
+    <div><h3>There may be more to save</h3><p>Many exact fits are equivalent. Choosing the one that is cheapest to turn into T gates is an obvious next experiment.</p></div>
+  </div>
+  <details class="technical-record qh-sources" id="references"><summary>References<span aria-hidden="true">+</span></summary><div class="technical-content"><ol>
+  <li>Möttönen, Vartiainen, Bergholm, Salomaa (2004). <a href="https://arxiv.org/abs/quant-ph/0404089" target="_blank" rel="noopener">Quantum Circuits for General Multiqubit Gates</a>.</li>
+  <li>Bergholm, Vartiainen, Möttönen, Salomaa (2005). <a href="https://arxiv.org/abs/quant-ph/0410066" target="_blank" rel="noopener">Quantum circuits with uniformly controlled one-qubit gates</a>.</li>
+  <li>Shende, Bullock, Markov (2006). <a href="https://arxiv.org/abs/quant-ph/0406176" target="_blank" rel="noopener">Synthesis of Quantum Logic Circuits</a>.</li>
+  <li>Amy, Maslov, Mosca (2014). <a href="https://arxiv.org/abs/1303.2042" target="_blank" rel="noopener">Polynomial-time T-depth Optimization of Clifford+T circuits via Matroid Partitioning</a>.</li>
+  <li>Ross, Selinger (2016). <a href="https://arxiv.org/abs/1403.2975" target="_blank" rel="noopener">Optimal ancilla-free Clifford+T approximation of z-rotations</a>.</li>
+  <li>Morisaki, Sano, Akibue (2025). <a href="https://arxiv.org/abs/2510.05816" target="_blank" rel="noopener">Optimal ancilla-free Clifford+T synthesis for general single-qubit unitaries</a>.</li>
+  <li>Yamazaki, Akibue (2025). <a href="https://arxiv.org/abs/2510.08312" target="_blank" rel="noopener">Clifford+V synthesis for multi-qubit unitary gates</a>.</li>
+  <li>Yamazaki, Akibue, Sano (2026). <a href="https://arxiv.org/abs/2603.14202" target="_blank" rel="noopener">Multi-qubit controlled gate synthesis without T-count overhead in the small-error limit</a>.</li>
+  <li>Kottmann, Wierichs, Alonso-Linaje, Killoran (2026). <a href="https://arxiv.org/abs/2603.20376" target="_blank" rel="noopener">Parameter-optimal unitary synthesis with flag decompositions</a>.</li>
+</ol></div></details>
+
+</section>
+
+<script src="{{ '/assets/js/qhack.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% include project-blocks/resources.html label='QHack 2026' title='Results & event' %}
+<p class="small-print hack-credit">QHack logo, artwork and winners graphic © Xanadu, from qhack.ai.</p>
