@@ -1,5 +1,27 @@
 # Update updated_at when adding or materially updating a project; listings show the newest first.
 ---
+- title: Quantum Optimization Past the Fidelity Wall
+  slug: fidelity-wall
+  updated_at: "2026-12-18T14:00:00+08:00"
+  page: /work/fidelity-wall/
+  category: Quantum optimization · AI-guided compilation
+  type: research
+  summary: Can AI-guided search bring hardware optimization circuits back under
+    the fidelity wall our benchmark found at about 770 two-qubit gates?
+  metric: ≈770 two-qubit gates
+  metric_label: where estimated fidelity reaches 0.1 on IBM Heron r2 · pilot running
+  source_url: https://doi.org/10.1088/2058-9565/ae94a4
+  source_label: Read the benchmark paper
+  code_url: https://github.com/SMU-Quantum/quantum-optimization-benchmarks
+  resources:
+  - label: Benchmark paper · Quantum Science and Technology 11, 045029 (2026)
+    url: https://doi.org/10.1088/2058-9565/ae94a4
+  - label: Earlier simulator study · arXiv:2503.12121
+    url: https://arxiv.org/abs/2503.12121
+  - label: Benchmark code, instances and archived results
+    url: https://github.com/SMU-Quantum/quantum-optimization-benchmarks
+  - label: Data behind these charts (JSON)
+    url: /portfolio/assets/data/fidelity-wall/fidelity-wall.json
 - title: Quantum Derivative Pricing
   slug: quantum-derivative-pricing
   updated_at: "2026-11-27T18:10:17+08:00"
