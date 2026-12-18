@@ -263,9 +263,9 @@
       let html, ok = false;
       if (total <= WALL) {
         ok = true;
-        html = `<b>Under the wall.</b> ${num(total)} gates leaves an estimated fidelity of ${fmtF(lgF(total))}. For this circuit, better routing alone gets it across: the target of phase 2.`;
+        html = `<b>Under the wall.</b> ${num(total)} gates leaves an estimated fidelity of ${fmtF(lgF(total))}. For this circuit, better routing alone would get it across.`;
       } else if (prob <= WALL) {
-        html = `<b>A compiler problem.</b> ${share}% of the gates are routing. Removing about <b>${Math.ceil(need * 100)}%</b> of the SWAPs would bring this circuit under the wall, which makes it a phase 2 target.`;
+        html = `<b>A compiler problem.</b> ${share}% of the gates are routing. Removing about <b>${Math.ceil(need * 100)}%</b> of the SWAPs would bring this circuit under the wall. The pilot did not get there: its best compile was ${num(Math.min(...data.pilot.filter(t => t.i === cur.i).map(t => Math.min(t.sabre, t.ai))))} gates (section 05).`;
       } else {
         html = `<b>A formulation problem.</b> Even with every SWAP gone, the problem itself needs <b>${num(prob)}</b> gates, ${(prob / WALL).toFixed(1)}× the wall${c.k === 2 ? ` (${num(cur.logical)} with native ZZ gates)` : ''}. No compiler can fix that. It needs fewer interactions or fewer variables: phase 3.`;
       }
@@ -405,8 +405,8 @@
   if (road) {
     const PHASES = [
       { k: 'Phase 1 · done', t: 'Baseline', p: 'The archived hardware runs from the benchmark, scored with one fidelity proxy and a matched random control. Everything later is measured against this.', d: [['Goal', 'A fixed scoreboard'], ['Scored by', 'Two-qubit gates, F<sub>est</sub>, feasibility and optimality gap'], ['Status', 'Done: 252 runs, published in QST 2026']] },
-      { k: 'Phase 2 · running', t: 'AI at the circuit level', p: 'Learned routing and synthesis, starting with IBM’s reinforcement-learning transpiler passes, on circuits whose problem gates already fit under the wall. Section 02 shows which ones qualify: the independent-set circuits, where routing is more than half of the gates.', d: [['Goal', 'Move circuits from just past the wall to just inside it'], ['Scored by', 'Two-qubit gates and F<sub>est</sub> on the same backend, then hardware gap against the random control'], ['Status', 'Pilot running on the eight circuits in section 05']] },
-      { k: 'Phase 3 · next', t: 'AI at the formulation level', p: 'An evolutionary loop in which a language model proposes penalty weights, slack encodings, QUBO reformulations and ansatz structures, in the style of FunSearch, with the benchmark pipeline scoring each proposal. This is the only route for circuits whose floor sits above the wall.', d: [['Goal', 'Lower the floor: fewer interactions, fewer variables'], ['Scored by', 'Gate count, F<sub>est</sub> and solution quality from the existing pipeline'], ['Status', 'Planned; knapsack and assignment first']] },
+      { k: 'Phase 2 · piloted', t: 'AI at the circuit level', p: 'Learned routing and synthesis, starting with IBM’s reinforcement-learning transpiler passes, on circuits whose problem gates already fit under the wall. The pilot found real but small savings: one of six circuits crossed the wall by compilation alone.', d: [['Goal', 'Move circuits from just past the wall to just inside it'], ['Scored by', 'Two-qubit gates and F<sub>est</sub> on the same backend, then hardware gap against the random control'], ['Status', 'Pilot done on six circuits, section 05. Hardware check pending']] },
+      { k: 'Phase 3 · started', t: 'AI at the formulation level', p: 'The first result is in: dropping slack qubits, with weights from a plain automated search, cut two knapsack circuits by more than 90%. The full version is an evolutionary loop in which a language model proposes penalty weights, slack encodings, QUBO reformulations and ansatz structures, in the style of FunSearch, with the benchmark pipeline scoring each proposal. This is the only route for circuits whose floor sits above the wall.', d: [['Goal', 'Lower the floor: fewer interactions, fewer variables'], ['Scored by', 'Gate count, F<sub>est</sub> and solution quality from the existing pipeline'], ['Status', 'Slack-free knapsack compiled and blind-tuned, sections 05 and 06. Language-model loop and assignment still to do']] },
       { k: 'Phase 4 · planned', t: 'Fault-tolerant extension', p: 'Compile the best candidates to Clifford + T, estimate logical resources, and search for lower T-counts. The question changes from “how many two-qubit gates?” to “which instances fit a given logical error budget, and at what size?”', d: [['Goal', 'Know which instances become runnable with error correction'], ['Scored by', 'T-count, logical qubits and estimated logical error'], ['Status', 'Planned']] },
       { k: 'Phase 5 · planned', t: 'More problems', p: 'Every problem enters the pipeline as a QUBO, so once the loop works, new problem classes plug into it without new machinery.', d: [['Goal', 'Check that the methods generalise'], ['Scored by', 'The same scoreboard'], ['Status', 'Planned']] },
     ];
@@ -426,43 +426,98 @@
         }
       });
     });
-    select(1);
+    select(2);
   }
 
-  /* 05 Pilot ------------------------------------------------------------------ */
-  const pilot = $('[data-fw-pilot]');
-  if (pilot) {
-    const list = $('[data-targets]', pilot), cut = $('[data-cut]', pilot);
-    const LO = 500, HI = 1500, pos = g => `${((g - LO) / (HI - LO)) * 100}%`;
-    list.innerHTML = data.targets.map((t, i) => {
-      const outcome = t.ok ? (t.gap != null ? `gap ${t.gap}%` : 'feasible') : 'no feasible answer';
-      return `<div class="fw-target" role="listitem" data-t="${i}" style="--c:var(--${family(t.m)})">
-        <span><b>${esc(NAMES[t.p])} ${esc(t.i)} · ${esc(t.m)}</b><small>${num(t.g)} gates · F<sub>est</sub> ${fmtF(lgF(t.g))} · ${outcome} · ibm_${esc(t.b)}</small></span>
-        <span class="t-track"><span class="t-wall" style="left:${pos(WALL)}"></span><span class="t-move"></span><span class="t-from" style="left:${pos(t.g)}"></span><span class="t-to"></span></span>
-        <span class="t-val"></span></div>`;
-    }).join('');
-    const update = () => {
-      const c = Number(cut.value) / 100;
-      $('[data-cut-out]', pilot).textContent = `${Number(cut.value).toFixed(cut.value % 1 ? 1 : 0)}%`;
-      let inside = 0;
-      data.targets.forEach((t, i) => {
-        const row = $(`[data-t="${i}"]`, list), after = t.g * (1 - c), ok = after <= WALL;
-        if (ok) inside++;
-        row.classList.toggle('is-in', ok);
-        $('.t-to', row).style.left = pos(after);
-        Object.assign($('.t-move', row).style, { left: pos(after), width: `${((t.g - after) / (HI - LO)) * 100}%` });
-        $('.t-val', row).innerHTML = c === 0 ? `−${t.cut}%<small>needed</small>` : `${num(after)}<small>${ok ? 'inside the wall' : `${num(after - WALL)} past`}</small>`;
+  /* 05 What moved the wall ----------------------------------------------------- */
+  const LABEL = t => `${NAMES[t.p]} ${t.i}`;
+  const pilotFig = $('[data-fw-pilot]');
+  if (pilotFig && data.pilot.length) {
+    const svg = $('svg', pilotFig);
+    const draw = () => {
+      svg.replaceChildren();
+      const W = Math.max(300, svg.clientWidth || 800), narrow = W < 620, RH = narrow ? 58 : 48, T = 24;
+      const L = narrow ? 8 : 210, R = W - 22, B = T + data.pilot.length * RH, lo = Math.log10(40), hi = Math.log10(6000);
+      svg.setAttribute('viewBox', `0 0 ${W} ${B + 36}`);
+      const x = g => L + ((Math.log10(g) - lo) / (hi - lo)) * (R - L);
+      svg.append(el('rect', { class: 'c-zone', x: L, y: T - 6, width: x(WALL) - L, height: B - T + 6 }));
+      [100, 1000].forEach(v => {
+        svg.append(el('line', { class: 'c-grid', x1: x(v), x2: x(v), y1: T - 6, y2: B }));
+        svg.append(el('text', { class: 'c-tick', x: x(v), y: B + 16, 'text-anchor': 'middle' }, tickLabel(v)));
       });
-      $('[data-cut-count]', pilot).innerHTML = `<b>${inside} of ${data.targets.length}</b> circuits back under the wall.` + (c === 0 ? ' Drag the slider.' : '');
+      svg.append(el('line', { class: 'c-wall', x1: x(WALL), x2: x(WALL), y1: T - 16, y2: B }));
+      svg.append(el('text', { class: 'c-wall-label', x: x(WALL) + 5, y: T - 9 }, 'wall'));
+      svg.append(el('text', { class: 'c-tick', x: R, y: B + 31, 'text-anchor': 'end' }, 'two-qubit gates (log)'));
+      data.pilot.forEach((t, i) => {
+        const cy = T + i * RH + RH / 2 + (narrow ? 10 : 2);
+        svg.append(el('text', { class: 'l-row', x: narrow ? L : 0, y: narrow ? cy - 20 : cy - 1 }, LABEL(t)));
+        svg.append(el('text', { class: 'c-tick', x: narrow ? R : 0, y: narrow ? cy - 20 : cy + 14, 'text-anchor': narrow ? 'end' : 'start' }, `${t.m}, ${t.q} qubits`));
+        const pts = [['paper', t.paper, 'As run in the paper'], ['sabre', t.sabre, 'Best of 6 SABRE seeds'], ['ai', t.ai, 'IBM’s AI transpiler'], ['design', t.design, t.slackfree ? 'No slack qubits' : 'Gates reordered']].filter(p => p[1]);
+        const gs = pts.map(p => p[1]);
+        svg.append(el('line', { class: 'l-line', x1: x(Math.min(...gs)), x2: x(Math.max(...gs)), y1: cy, y2: cy }));
+        pts.forEach(([k, g, name]) => {
+          // Compilers often land within a few gates of each other: SABRE sits above the line, AI below.
+          const px = x(g), shape = k === 'sabre'
+            ? el('rect', { class: `m-${k}`, x: px - 5, y: cy - 13, width: 10, height: 10 })
+            : k === 'ai' ? el('path', { class: `m-${k}`, d: `M${px} ${cy + 1}L${px + 7} ${cy + 8}L${px} ${cy + 15}L${px - 7} ${cy + 8}Z` })
+            : el('circle', { class: `m-${k}`, cx: px, cy, r: k === 'design' ? 7 : 5.5 });
+          shape.setAttribute('tabindex', 0);
+          shape.setAttribute('aria-label', `${LABEL(t)}, ${name}: ${g} gates`);
+          const on = e => show(e, `<strong>${esc(LABEL(t))}</strong><br>${name}: ${num(g)} gates · F<sub>est</sub> ${fmtF(lgF(g))}`);
+          ['pointerenter', 'focus'].forEach(ev => shape.addEventListener(ev, on));
+          ['pointerleave', 'blur'].forEach(ev => shape.addEventListener(ev, hide));
+          svg.append(shape);
+        });
+        if (t.slackfree) svg.append(el('text', { class: 'l-val', x: x(t.design) + 13, y: cy + (narrow ? 17 : -8), fill: 'var(--signal)' }, `${num(t.design)} gates`));
+      });
     };
-    // Line the reference marks up with the slider track.
-    const marks = $('.fw-cut-marks', pilot);
-    const align = () => {
-      const box = marks.parentElement.getBoundingClientRect(), r = cut.getBoundingClientRect();
-      Object.assign(marks.style, { margin: '2px 0 0', marginLeft: `${r.left - box.left - 20}px`, width: `${r.width}px` });
+    observe(svg, draw);
+    $('[data-pilot-table]').innerHTML = '<thead><tr><th scope="col">Circuit</th><th scope="col">Paper</th><th scope="col">Default compile</th><th scope="col">SABRE, best of 6</th><th scope="col">AI transpiler</th><th scope="col">Changed circuit</th></tr></thead><tbody>' +
+      data.pilot.map(t => `<tr><th scope="row">${esc(LABEL(t))} · ${esc(t.m)}</th>${[t.paper, t.preset, t.sabre, t.ai, t.design].map(g => `<td${g && g <= WALL ? ' class="is-in"' : ''}>${g ? num(g) : '–'}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  }
+
+  /* 06 What dropping slack costs ----------------------------------------------- */
+  const blindFig = $('[data-fw-blind]');
+  if (blindFig && data.blind.length) {
+    const rows = [...data.blind].sort((a, b) => a.n - b.n), box = $('[data-blind-rows]', blindFig);
+    const maxQ = Math.max(...rows.map(r => r.slack)), maxG = 10;
+    const draw = key => {
+      box.innerHTML = rows.map(r => `<div role="listitem"><b>${esc(r.i)}</b>
+        <span class="b-q"><i class="q-need" style="width:${(r.n / maxQ) * 100}%"></i><i class="q-slack" style="width:${((r.slack - r.n) / maxQ) * 100}%"></i></span><span class="b-n">${r.slack} → ${r.n}</span>
+        <span class="b-g"><i style="width:${(r[key] / maxG) * 100}%"></i></span><span class="b-n">${r[key] === 0 ? 'exact' : `${r[key].toFixed(1)}%`}</span></div>`).join('');
+      const g = rows.map(r => r[key]), exact = g.filter(v => v === 0).length;
+      $('[data-blind-note]', blindFig).innerHTML = `<b>Median gap ${median(g).toFixed(1)}%, worst ${Math.max(...g).toFixed(1)}%.</b> ` +
+        (key === 'five' ? `${exact} of ${g.length} instances are solved exactly, with weights that never saw them.` : 'A single frozen setting is not enough. Trying five and keeping the best feasible answer is what makes it work.');
+      $('[data-blind-note]', blindFig).classList.toggle('is-ok', key === 'five');
     };
-    cut.addEventListener('input', update);
-    update();
-    observe(cut, align);
+    $$('[data-set]', blindFig).forEach(b => b.addEventListener('click', () => { press($$('[data-set]', blindFig), b); draw(b.dataset.set); }));
+    draw('five');
+  }
+
+  /* 07 Does the circuit earn its keep? ------------------------------------------ */
+  const bars = (box, rows, max, fmt) => {
+    box.innerHTML = rows.map(([name, v, cls]) => `<div class="${cls}"><span>${name}</span><b>${fmt(v)}</b><i><u style="width:${(v / max) * 100}%"></u></i></div>`).join('');
+  };
+  const trainFig = $('[data-fw-training]');
+  if (trainFig) {
+    const t = data.training;
+    bars($('[data-train-rows]', trainFig), [
+      ['Untrained, 160 parameters', t.su2_none, 'is-ref'],
+      ['160 parameters, COBYLA', t.su2_cobyla, 'is-quantum'], ['160 parameters, SPSA', t.su2_spsa, 'is-quantum'],
+      ['20 parameters, COBYLA', t.product_cobyla, 'is-classical'], ['20 parameters, SPSA', t.product_spsa, 'is-classical'],
+    ], 1, v => `${Math.round(v * 100)}%`);
+  }
+  const sampFig = $('[data-fw-samplers]');
+  if (sampFig) {
+    const S = { cz: ['Entangled circuit', 'is-quantum'], markov1: ['Classical, correlated bits (A)', 'is-classical'], markov2: ['Classical, correlated bits (B)', 'is-classical'], indep: ['Independent bits', 'is-classical'], indep2: ['Independent bits, equal size', 'is-classical'] };
+    const draw = key => {
+      const get = k => data.samplers.rows.find(r => r.k === k)[key];
+      bars($('[data-sampler-rows]', sampFig), [...Object.entries(S).map(([k, [n, c]]) => [n, get(k), c]), ['Uniform random', data.samplers.uniform, 'is-ref']], 12, v => `${v.toFixed(1)}%`);
+      $('[data-sampler-note]', sampFig).innerHTML = key === 'superpos'
+        ? 'The entangled circuit and classical sampler A differ by 0.13 points, within the uncertainty (95% interval: 0.36 better to 0.10 worse).'
+        : 'From random starts the entangled circuit is clearly ahead, but every sampler does worse than it would from superposition.';
+    };
+    $$('[data-start]', sampFig).forEach(b => b.addEventListener('click', () => { press($$('[data-start]', sampFig), b); draw(b.dataset.start); }));
+    draw('superpos');
   }
 })();

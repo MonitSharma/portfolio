@@ -2,14 +2,14 @@
 ---
 - title: Quantum Optimization Past the Fidelity Wall
   slug: fidelity-wall
-  updated_at: "2026-12-18T14:00:00+08:00"
+  updated_at: "2026-12-18T23:10:00+08:00"
   page: /work/fidelity-wall/
-  category: Quantum optimization · AI-guided compilation
+  category: Quantum optimization · Circuit reduction
   type: research
-  summary: Can AI-guided search bring hardware optimization circuits back under
-    the fidelity wall our benchmark found at about 770 two-qubit gates?
-  metric: ≈770 two-qubit gates
-  metric_label: where estimated fidelity reaches 0.1 on IBM Heron r2 · pilot running
+  summary: Dropping slack qubits cut two knapsack circuits by 92–93%, back under the
+    fidelity wall. Compilers alone trimmed 6–32%. Not yet run on hardware.
+  metric: 847 → 57 two-qubit gates
+  metric_label: knapsack pb5, compiled for IBM Heron at the same VQE depth · hardware test next
   source_url: https://doi.org/10.1088/2058-9565/ae94a4
   source_label: Read the benchmark paper
   code_url: https://github.com/SMU-Quantum/quantum-optimization-benchmarks
