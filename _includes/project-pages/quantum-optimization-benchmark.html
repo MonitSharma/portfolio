@@ -1,0 +1,66 @@
+<header class="project-section" id="overview">
+  <p class="eyebrow">Quantum Science and Technology · Hardware benchmark</p>
+  <h1>What survives compilation?</h1>
+  <p class="body-copy">A circuit that fits on a quantum processor is not necessarily one that returns a useful answer. Monit Sharma and Hoong Chuin Lau tested where that distinction matters across four optimization problems on IBM Heron hardware.</p>
+  <p><a href="{{ project.source_url }}">Read the journal paper ↗</a> · <a href="{{ project.code_url }}">Code and benchmark artifacts ↗</a> · <a href="{{ project.essay_url | relative_url }}">Plain-language write-up ↗</a></p>
+</header>
+<section class="project-section" id="results">
+  <p class="eyebrow">247 method–instance combinations · IBM Heron r1/r2</p>
+  <h2>Fitting, finding a feasible answer, and finding a good answer are different tests</h2>
+  <p class="body-copy">We compared VQE, CVaR-VQE, three QAOA variants, PCE and QRAO. The published benchmark reports transpiled circuit size, a gate-count fidelity proxy, and hardware outcomes. The table summarizes the conclusions by problem; it does not represent individual runs or impute a gap where no feasible result was found.</p>
+  <div class="technical-record">
+    <label for="qst-problem" hidden>Filter by problem</label>
+    <select id="qst-problem" hidden>
+      <option value="">All problems</option>
+      <option value="mdkp">MDKP</option>
+      <option value="mis">MIS</option>
+      <option value="qap">QAP</option>
+      <option value="msp">MSP</option>
+    </select>
+    <p id="qst-status" role="status" hidden></p>
+    <div style="overflow-x:auto">
+      <table>
+        <caption>What limited hardware results in each problem family</caption>
+        <thead><tr><th scope="col">Problem</th><th scope="col">What the study found</th></tr></thead>
+        <tbody id="qst-results">
+          <tr data-problem="mdkp"><th scope="row">Multidimensional knapsack (MDKP)</th><td>At lower estimated fidelity, feasible samples did not necessarily preserve useful optimization signal.</td></tr>
+          <tr data-problem="mis"><th scope="row">Maximum independent set (MIS)</th><td>Most low-fidelity results resembled the matched random control; one warm-start QAOA result was a finite-sample exception.</td></tr>
+          <tr data-problem="qap"><th scope="row">Quadratic assignment (QAP)</th><td>No tested hardware method returned a feasible assignment. With ten facilities, only 10! of the 2<sup>100</sup> one-hot bit strings are feasible.</td></tr>
+          <tr data-problem="msp"><th scope="row">Market share (MSP)</th><td>Qubit-efficient encodings made larger instances runnable, but compression did not guarantee good recovered solutions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <h3>A useful warning sign, not a universal threshold</h3>
+  <p class="body-copy">In the tested MDKP and MIS regimes, outcomes became noise dominated around an estimated fidelity of 0.1, equivalent to roughly 770 two-qubit gates at the study’s median Heron-r2 CZ error rate. This is a model-based proxy, not a measured circuit fidelity or a threshold for other backends. Alternative compilation reduced gate counts in the paper’s counterfactual, but did not rescue the tested QAOA-family circuits. This is not a claim about all QAOA implementations.</p>
+</section>
+<section class="project-section" id="reproduce">
+  <p class="eyebrow">Reproducibility</p>
+  <h2>Read, inspect, reproduce</h2>
+  <ul>
+    <li><a href="{{ project.source_url }}">Published QST paper</a>: definitions, resource comparisons, and hardware diagnostics.</li>
+    <li><a href="https://arxiv.org/abs/2607.11637">Open preprint</a>: full text and per-problem appendices.</li>
+    <li><a href="{{ project.code_url }}">Benchmark repository</a>: instances, instructions and checked-in paper artifacts.</li>
+  </ul>
+  <p class="body-copy">For a follow-up measurement, keep the published results fixed and label new backends, compilation settings, and run dates separately. Report feasibility as well as objective quality; an unavailable run and a run with no feasible samples are not the same outcome.</p>
+</section>
+<script>
+(() => {
+  const filter = document.getElementById('qst-problem');
+  const label = document.querySelector('label[for="qst-problem"]');
+  const status = document.getElementById('qst-status');
+  const rows = [...document.querySelectorAll('#qst-results tr')];
+  if (!filter || !label || !status || !rows.length) return;
+  function render() {
+    let visible = 0;
+    for (const row of rows) {
+      row.hidden = Boolean(filter.value && row.dataset.problem !== filter.value);
+      if (!row.hidden) visible++;
+    }
+    status.textContent = 'Showing ' + visible + ' of ' + rows.length + ' problems.';
+  }
+  filter.addEventListener('change', render);
+  filter.hidden = label.hidden = status.hidden = false;
+  render();
+})();
+</script>
