@@ -39,7 +39,7 @@ def series(pred, ref):
 
 # 40-qubit Willow circuits: [circuit, reference, prediction]
 R1, R2 = np.asarray(reference('40q_otoc1')), np.asarray(reference('40q_otoc2'))
-full, diag = willow('40q_otoc2', 'ccs_otoc2_q28_H4'), willow('40q_otoc2', 'diag_D16384_k4_p16384_s2')
+full, diag = willow('40q_otoc2', 'ccs_otoc2_q29_H4'), willow('40q_otoc2', 'diag_D16384_k4_p16384_s2')
 out = {'willow': {'first': series(willow('40q_otoc1', 'ccs_otoc1_q29_H4'), R1),
                   'second': series({i: v - diag[i] for i, v in full.items() if i in diag}, R2)}}
 

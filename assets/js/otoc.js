@@ -104,7 +104,7 @@
     const note = willow.querySelector('[data-willow-note]');
     const text = {
       first: d => `<b>First order, 29-qubit core: SNR ${d.snr.toFixed(2)}</b> over ${d.n} circuits. The reference is exact.`,
-      second: d => `<b>Second order, off-diagonal, 28-qubit core: SNR ${d.snr.toFixed(2)}</b>. ${d.n} of 50 circuits have been run; the rest show the reference only. Predictions are about 10% too large, which SNR does not see.`,
+      second: d => `<b>Second order, off-diagonal, 29-qubit core: SNR ${d.snr.toFixed(2)}</b> over ${d.n} circuits; the paper reports 8.20. The reference is Google’s classical estimate. Predictions are about 8% too large, which SNR does not see.`,
     };
     let order = 'second';
     const draw = () => {

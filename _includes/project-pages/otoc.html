@@ -27,8 +27,8 @@
   </div>
   <dl class="ot-facts">
     <div><dt>Largest circuits</dt><dd>40 <small>qubits, from Google’s Willow release</small></dd></div>
-    <div><dt>Kept fully quantum</dt><dd>28–29 <small>the rest is a sampled bath</small></dd></div>
-    <div><dt>Second-order SNR</dt><dd>6.81 <small>paper: 7.28 · 30 of 50 circuits</small></dd></div>
+    <div><dt>Kept fully quantum</dt><dd>29 <small>the rest is a sampled bath</small></dd></div>
+    <div><dt>Second-order SNR</dt><dd>8.80 <small>paper: 8.20 · 50 circuits</small></dd></div>
     <div><dt>First-order SNR</dt><dd>8.09 <small>paper: 13.93 · not there yet</small></dd></div>
   </dl>
   <nav class="ot-contents" aria-label="On this page"><a href="#paper">The paper</a><a href="#question">What an OTOC is</a><a href="#replicate">Reproduce</a><a href="#understand">Understand</a><a href="#improve">Improve</a><a href="#next">Open questions</a><a href="#hackathons">The hackathons</a></nav>
@@ -46,8 +46,8 @@
     <div>
       <p class="ot-finding">The paper says yes: keep 20–30 well-chosen qubits in an exact statevector and replace the rest with sampled classical noise. This project rebuilds the method from the paper and checks it against the paper’s own benchmarks.</p>
       <dl class="ot-compare">
-        <div><dt>27 qubits</dt><dd>54.8</dd><dd class="ot-note">paper: 81</dd></div>
-        <div><dt>40 q, 2nd order</dt><dd>6.81</dd><dd class="ot-note">paper: 7.28</dd></div>
+        <div><dt>27 qubits</dt><dd>80.0</dd><dd class="ot-note">paper: 81.0</dd></div>
+        <div><dt>40 q, 2nd order</dt><dd>8.80</dd><dd class="ot-note">paper: 8.20</dd></div>
         <div><dt>40 q, 1st order</dt><dd>8.09</dd><dd class="ot-note">paper: 13.93</dd></div>
       </dl>
     </div>
@@ -96,7 +96,7 @@
     <figure class="ot-viz">
       <div class="ot-rows" role="table" aria-label="SNR of each variant on 27 qubits, against the paper's 81">
         <div class="ot-rows-head" role="row"><span role="columnheader">Variant</span><span role="columnheader">SNR, 0 to 90 <b>· paper 81</b></span><span role="columnheader">SNR</span></div>
-        {% assign rows = "Plain, 4 histories:12.7:1.5 × 10<sup>−3</sup>|Plain, 64 histories:23.4:8.1 × 10<sup>−4</sup>|Conditional averaging:19.6:9.6 × 10<sup>−4</sup>|Exact sum over all histories:27.2:7.1 × 10<sup>−4</sup>|Two coherent contacts:54.8:3.7 × 10<sup>−4</sup>" | split: "|" %}
+        {% assign rows = "Plain, 4 histories:12.7:1.5 × 10<sup>−3</sup>|Plain, 64 histories:23.4:8.1 × 10<sup>−4</sup>|Conditional averaging:19.6:9.6 × 10<sup>−4</sup>|Exact sum over all histories:27.2:7.1 × 10<sup>−4</sup>|Two coherent contacts, 64 sampled histories:54.8:3.7 × 10<sup>−4</sup>|Two contacts, histories summed exactly:71.4:2.7 × 10<sup>−4</sup>|Same, with the new core rule (Part III):80.0:2.4 × 10<sup>−4</sup>" | split: "|" %}
         {% for r in rows %}{% assign c = r | split: ":" %}
         <div class="ot-row{% if forloop.last %} is-best{% endif %}" role="row"><span role="cell"><b>{{ c[0] }}</b><small>RMSE {{ c[2] }}</small></span><span class="ot-track" role="cell" style="--v:{{ c[1] | times: 100.0 | divided_by: 90 }}%"><i></i></span><span class="ot-val" role="cell">{{ c[1] }}</span></div>
         {% endfor %}
@@ -105,26 +105,27 @@
     </figure>
     <aside class="ot-side">
       <p class="ot-kicker">Best refinement</p>
-      <h3>Two coherent contacts</h3>
-      <dl class="ot-side-stats"><div><dt>SNR</dt><dd>54.8</dd></div><div><dt>Paper</dt><dd>81</dd></div></dl>
-      <p>Keeping two core–bath contacts coherent is the one refinement that changes the picture. It still falls short of the paper, one of the gaps Part II looks at.</p>
+      <h3>Two coherent contacts, summed exactly</h3>
+      <dl class="ot-side-stats"><div><dt>SNR</dt><dd>80.0</dd></div><div><dt>Paper</dt><dd>81.0</dd></div></dl>
+      <p>Keeping two core–bath contacts coherent is the one refinement that changes the picture. Sampling the remaining histories first gave 54.8. Summing all 64 exactly, as the paper does, raised that to 71.4, and the core rule from Part III took it to 80.0, with RMSE 2.4&nbsp;×&nbsp;10<sup>−4</sup> against the paper’s 2.3&nbsp;×&nbsp;10<sup>−4</sup>.</p>
     </aside>
   </div>
 </section>
 
 <section class="ot-section" id="willow" aria-labelledby="otoc-willow-title">
   <div class="ot-heading"><span>03</span><h2 id="otoc-willow-title">40 qubits, against the paper’s Table I</h2></div>
-  <p class="ot-lede">The chart at the top of the page shows these runs circuit by circuit. Second order is close to the published result at the same core size; first order is well short of it.</p>
+  <p class="ot-lede">The chart at the top of the page shows these runs circuit by circuit. Second order now edges past the published result at the same core size; first order is well short of it.</p>
   <div class="record-table ot-table" tabindex="0" role="region" aria-label="40-qubit results against the paper">
     <table>
       <thead><tr><th scope="col">40-qubit benchmark</th><th scope="col">Core</th><th scope="col">Circuits</th><th scope="col">SNR</th><th scope="col">Paper</th><th scope="col">RMSE</th><th scope="col">Paper</th></tr></thead>
       <tbody>
         <tr><th scope="row">First order, against exact values</th><td>29</td><td>50</td><td>8.09</td><td>13.93</td><td>2.5&nbsp;×&nbsp;10<sup>−4</sup></td><td>1.6&nbsp;×&nbsp;10<sup>−4</sup></td></tr>
-        <tr><th scope="row">Second order, off-diagonal, against Google’s reference</th><td>28</td><td>30 of 50</td><td>6.81</td><td>7.28</td><td>2.4&nbsp;×&nbsp;10<sup>−3</sup></td><td>2.2&nbsp;×&nbsp;10<sup>−3</sup></td></tr>
+        <tr><th scope="row">Second order, off-diagonal, against Google’s reference</th><td>29</td><td>50</td><td><b>8.80</b></td><td>8.20</td><td><b>1.9&nbsp;×&nbsp;10<sup>−3</sup></b></td><td>2.1&nbsp;×&nbsp;10<sup>−3</sup></td></tr>
+        <tr><th scope="row">Second order, same, smaller core</th><td>28</td><td>50</td><td>5.51</td><td>7.28</td><td>2.5&nbsp;×&nbsp;10<sup>−3</sup></td><td>2.2&nbsp;×&nbsp;10<sup>−3</sup></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="ot-note-line">SNR ignores a constant shift or scale, so the root mean square error (RMSE) is listed too. Second-order values are still about 10% too large (slope 1.11). The 29-qubit second-order run and the 65- and 95-qubit benchmarks have not been done yet.</p>
+  <p class="ot-note-line">SNR ignores a constant shift or scale, so the root mean square error (RMSE) is listed too. Second-order values are still about 8% too large (slope 1.08). Google’s reference has its own error: the paper estimates that even an exact prediction would score only about 9.35 against it, so the lead over 8.20 is real but modest. The 65- and 95-qubit benchmarks have not been run yet.</p>
 </section>
 
 <p class="ot-part" id="understand"><span>Part II</span>Understand where the error comes from</p>
@@ -208,7 +209,7 @@
     <div><h3>Closing the first-order gap</h3><p>More histories and one more core qubit did not help. A few circuits stay low in every 29-qubit run, which points at the choice of core.</p></div>
     <div><h3>A mismatch in the reference</h3><p>On some 18-qubit circuits, Google’s second-order values differ from my own Pauli average by more than sampling noise should allow. I do not know why yet.</p></div>
     <div><h3>65 and 95 qubits</h3><p>These benchmarks have not been run. They are where the bath has to carry far more of the system.</p></div>
-    <div><h3>Why 27 qubits stops at 54.8</h3><p>The paper reports 81 with the same refinement. Those runs used my first core rule; rerunning them with the new one is the next check.</p></div>
+    <div><h3>Second-order values run large</h3><p>At 40 qubits the predictions are about 8% too large, at both core sizes. SNR does not see a constant scale, but the RMSE does, so removing it would help.</p></div>
   </div>
 </section>
 

@@ -47,14 +47,14 @@
       insight: The input path is preserved. Each circuit restores its temporary workspace after producing the digital angle.
 - title: Out-of-Time-Order Correlators
   slug: otoc
-  updated_at: "2026-12-18T12:00:00+08:00"
+  updated_at: "2026-12-18T15:00:00+08:00"
   page: /work/otoc/
   category: Quantum scrambling · Classical simulation
   type: research
   summary: Reproducing, testing and extending Bermejo and Cerezo’s coherent-core
     simulation of OTOCs on Google’s 40-qubit Willow circuits.
-  metric: SNR 6.81
-  metric_label: second-order OTOC at 40 qubits · 30 of 50 circuits · published result 7.28
+  metric: SNR 8.80
+  metric_label: second-order OTOC at 40 qubits · 50 circuits · published result 8.20
   source_url: https://github.com/MonitSharma/bluequbit-otoc-hackathon/blob/main/docs/willow.md
   source_label: Read the research notes
   code_url: https://github.com/MonitSharma/bluequbit-otoc-hackathon
