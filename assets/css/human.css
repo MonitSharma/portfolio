@@ -155,16 +155,14 @@ body,.editorial{font-size:17.5px;line-height:1.65;font-optical-sizing:auto;font-
 /* Project pages keep their own themes. Only legibility is evened out here:
    labels that rendered at 7–10px get a readable floor, decorative chip/diagram text a smaller one. */
 .experience :is(.media-zoom,thead th,.compiler-masthead span,.compiler-status,.compiler-footer span,.compiler-footer strong,
-  .duke-event-line span,.duke-event-stats div span,.duke-methods article span,
   .factoring-margin-notes p span,.factoring-margin a,.factoring-cover-footer span,.factoring-read-link,.factoring-file,
   .event-ticket span,.event-ticket a,.completion-seal span,.hack-scoreboard div span,.group-points span,.challenge-list small,ul li small,
   .ledger-heading span,.official-record div span,.record-deltas span,.podium-rank span,.notebook-label span,.notebook-machines,
   .paper-masthead span,.chem-specs div span,.atelier-tabs span,.equation-label){font-size:12px!important;letter-spacing:.03em!important}
-.experience :is(.compiler-panel-bar span,.compiler-panel-note,.duke-echo-top span,.duke-echo-caption,.chip-pin,.chip-metal,.gpu-chip span){font-size:10px!important}
+.experience :is(.compiler-panel-bar span,.compiler-panel-note,.chip-pin,.chip-metal,.gpu-chip span){font-size:10px!important}
 .experience .topline{font-size:12px}
-/* These two themes had secondary text just under 4.5:1 */
+/* This theme had secondary text just under 4.5:1 */
 .experience--ecdsa{--muted:#6b5e53}
-.experience--duke-quantum{--muted:#55637c}
 @media(max-width:560px){
   .experience .topline span,.experience .pager-metric,.experience .factoring-masthead span{font-size:11.5px!important}
   .experience .benchmark-strip span{font-size:11.5px!important}

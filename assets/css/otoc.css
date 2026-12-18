@@ -1,177 +1,298 @@
-/* OTOC research project: graph paper, ink, and a dark "scope" that shows which qubits
-   stay quantum. Blue = coherent core, grey = Pauli-path, orange = probe / poor method. */
+/* OTOC research project, in the QHack page's language: white paper, navy ink, DM Sans
+   headings over serif text, and dark navy panels for the showcase figures.
+   Blue = coherent core / this work, grey = Pauli-path, orange = probe / poor method. */
 .experience--otoc {
-  --paper:#f5f3ec; --surface:#fffdf8; --ink:#1b2130; --muted:#5c6271; --accent:#2f62c9;
-  --line:#dcd7ca; --line-strong:#b4ae9e; --soft:#ece8dc; --project-radius:6px;
-  --o-pos:#2f62c9; --o-neg:#c4572f; --o-amber:#b97f00; --o-l2:#9a9586;
-  --o-scope:#10151f; --o-scope-line:#2a3142; --o-scope-ink:#e9ecf2; --o-scope-muted:#8f96a6;
-  --o-grid:#e6e1d4; --o-tip:#fffdf8;
+  --paper:#fff; --surface:#fff; --ink:#15233a; --muted:#5d6878; --accent:#2b5cb8;
+  --line:#e2e6ea; --line-strong:#b6bfc9; --soft:#f3f5f8; --project-radius:3px;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --o-pos:#2f62c9; --o-neg:#c4572f; --o-amber:#b97f00; --o-l2:#8f9aab;
+  --o-grid:#e9edf0; --o-tip:#fff; --o-panel:#f5f7f9;
+  --o-duke:#8f9aab; --o-midwest:#c48a00;
+  font-family:var(--serif);
 }
 [data-theme="dark"] .experience--otoc {
-  --paper:#15181e; --surface:#1b1f27; --ink:#e7e9ee; --muted:#a2a8b5; --accent:#7f9ff0;
-  --line:#323844; --line-strong:#4c5463; --soft:#232833;
-  --o-pos:#6b8ae6; --o-neg:#c96a43; --o-amber:#d19a2a; --o-l2:#7d8492;
-  --o-scope:#0b0e14; --o-scope-line:#272e3d; --o-grid:#2a303b; --o-tip:#1f242d;
+  --paper:#161c24; --surface:#161c24; --ink:#e8ecf2; --muted:#a3adbb; --accent:#8fb0f5;
+  --line:#303945; --line-strong:#536070; --soft:#202933;
+  --o-pos:#7f9ff0; --o-neg:#d77a52; --o-amber:#d39a1c; --o-l2:#8a96a8;
+  --o-grid:#2a323d; --o-tip:#1c242e; --o-panel:#1c242e;
+  --o-duke:#9fb0c8; --o-midwest:#f0b93f;
 }
-.experience--otoc .main-inner {
-  background-image:linear-gradient(var(--o-grid) 1px,transparent 1px),linear-gradient(90deg,var(--o-grid) 1px,transparent 1px);
-  background-size:28px 28px; background-position:-1px -1px;
+.experience--otoc :is(.site-header,.editorial-footer) {font-family:var(--serif)}
+.experience--otoc .topline {margin-bottom:24px}
+.ot-link {color:var(--accent); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--line-strong)}
+.ot-link:hover {text-decoration-color:currentColor}
+.experience--otoc sup {font-size:.72em; line-height:0; vertical-align:.45em}
+.experience--otoc :is(button,a,[tabindex]):focus-visible {outline:2px solid var(--accent); outline-offset:2px}
+
+/* Cover ---------------------------------------------------------------------- */
+.ot-cover {border-top:2px solid var(--ink)}
+.ot-masthead {display:flex; justify-content:space-between; gap:16px; padding:14px 0; font:13px/1.5 var(--sans); color:var(--muted)}
+.ot-masthead b {color:var(--ink); font-weight:500}
+.ot-masthead .ot-link {white-space:nowrap; align-self:start}
+.ot-cover-grid {display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(28px,4.5vw,64px); align-items:center; padding:clamp(24px,3.4vw,46px) 0 44px}
+.experience .ot-cover h1 {font:600 clamp(38px,4.7vw,64px)/1.04 var(--sans); letter-spacing:-.05em; color:var(--ink)}
+.experience .ot-cover h1 em {display:block; font-style:normal; color:var(--accent)}
+.ot-intro {max-width:36ch; margin-top:24px; font:400 clamp(18px,1.8vw,22px)/1.5 var(--serif); color:var(--ink)}
+.ot-cover-links {display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:22px; font:500 14px/1.5 var(--sans)}
+
+.ot-scope {margin:0; padding:18px 18px 14px; border-radius:8px; background:radial-gradient(90% 120% at 70% 40%,#1d3157 0,#101c34 55%,#0c1528 100%); color:#aab8d0; box-shadow:0 24px 50px #0c152833}
+.ot-scope-head {display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font:13px/1.5 var(--sans)}
+.ot-scope svg {display:block; width:100%; max-width:390px; margin:12px auto 4px; overflow:visible}
+.ot-scope figcaption {min-height:3em; padding-top:10px; border-top:1px solid #ffffff1c; font:13px/1.55 var(--sans); color:#aab8d0}
+.ot-scope figcaption b {color:#f3f6fb; font-weight:500}
+.ot-scope-key {display:flex; flex-wrap:wrap; justify-content:center; gap:4px 16px; margin:8px 0; font:12.5px/1.5 var(--sans)}
+.ot-scope-key span {display:inline-flex; align-items:center; gap:6px}
+.ot-scope-key i {width:9px; height:9px; border-radius:50%}
+
+.ot-facts {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; border-top:1px solid var(--line)}
+.ot-facts>div {padding:18px 14px 22px 0}
+.ot-facts>div+div {padding-left:20px; border-left:1px solid var(--line)}
+.ot-facts dt {font:13px/1.4 var(--sans); color:var(--muted)}
+.ot-facts dd {margin:5px 0 0; font:600 clamp(27px,3vw,38px)/1.1 var(--sans); letter-spacing:-.04em; color:var(--ink); font-variant-numeric:tabular-nums}
+.ot-facts small {display:block; margin-top:5px; font:14px/1.4 var(--sans); letter-spacing:0; color:var(--muted)}
+.ot-contents {display:flex; flex-wrap:wrap; gap:8px 28px; padding:14px 0; border-block:1px solid var(--line); font:13px/1.5 var(--sans); color:var(--muted)}
+.ot-contents a:hover {color:var(--accent)}
+
+/* Segmented toggles (light and on navy) */
+.otoc-toggle {display:inline-flex; gap:4px; padding:3px; border:1px solid var(--line); border-radius:4px; background:var(--soft)}
+.otoc-toggle button {cursor:pointer; padding:6px 12px; border:0; border-radius:3px; background:transparent; color:var(--muted); font:500 13px/1.3 var(--sans)}
+.otoc-toggle button[aria-pressed=true] {background:var(--paper); color:var(--accent); box-shadow:0 1px 2px #0000001f; font-weight:600}
+:is(.ot-scope,.ot-panel) .otoc-toggle {border-color:#ffffff24; background:#ffffff0d}
+:is(.ot-scope,.ot-panel) .otoc-toggle button {color:#aab8d0}
+:is(.ot-scope,.ot-panel) .otoc-toggle button[aria-pressed=true] {background:#f3f6fb; color:#15233a}
+:is(.ot-scope,.ot-panel) :is(button,[tabindex]):focus-visible {outline-color:#f0b93f}
+
+/* Sections ------------------------------------------------------------------- */
+.experience section.ot-section {padding-top:0; margin-top:clamp(56px,7vw,96px); scroll-margin-top:30px}
+.ot-heading {display:flex; align-items:baseline; gap:18px; margin-bottom:22px}
+.ot-heading>span {font:13px/1.5 var(--mono); color:var(--accent)}
+.experience .ot-heading h2 {font:500 clamp(27px,3vw,38px)/1.2 var(--sans); letter-spacing:-.035em; color:var(--ink)}
+.experience .ot-section h3 {font:500 18px/1.4 var(--sans); letter-spacing:-.015em; color:var(--ink)}
+.ot-kicker {font:500 13px/1.4 var(--sans); color:var(--accent); margin-bottom:4px}
+.ot-lede {max-width:69ch; font:17px/1.75 var(--serif); color:var(--muted)}
+.ot-copy {max-width:65ch; font:17px/1.8 var(--serif); color:var(--muted)}
+.ot-copy p+p {margin-top:16px}
+.ot-copy :is(strong,b) {color:var(--ink); font-weight:600}
+.ot-split {display:grid; grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr); gap:clamp(32px,6vw,80px); align-items:start}
+.ot-split-even {grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,4vw,56px)}
+.ot-note-line {margin-top:14px; max-width:82ch; font:13px/1.6 var(--sans); color:var(--muted)}
+
+/* Part dividers */
+.ot-part {display:flex; align-items:baseline; gap:14px; margin:clamp(72px,9vw,120px) 0 0; padding-top:16px; border-top:2px solid var(--ink); font:600 clamp(24px,2.8vw,34px)/1.15 var(--sans); letter-spacing:-.04em; color:var(--ink); scroll-margin-top:24px}
+.ot-part>span {font:500 15px/1 var(--sans); letter-spacing:0; color:var(--accent); flex-shrink:0}
+.experience .ot-part+section.ot-section {margin-top:clamp(32px,4vw,48px)}
+
+/* The paper and the hackathons: big two-column heads, like QHack's problem block */
+.experience section.ot-section.ot-problem {padding-top:26px; border-top:2px solid var(--ink)}
+.ot-problem-head {display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(28px,5vw,72px); align-items:end}
+.experience .ot-problem h2 {margin-top:12px; font:600 clamp(34px,4.2vw,56px)/1.05 var(--sans); letter-spacing:-.045em; color:var(--ink)}
+.ot-finding {max-width:50ch; font:15px/1.65 var(--sans); color:var(--muted)}
+.ot-compare {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:24px 0 0; max-width:520px; border-top:1px solid var(--line)}
+.ot-events .ot-compare {grid-template-columns:repeat(2,minmax(0,1fr)); max-width:360px}
+.ot-compare>div {padding:13px 12px 0 0}
+.ot-compare>div+div {padding-left:14px; border-left:1px solid var(--line)}
+.ot-compare dt {display:flex; align-items:center; gap:7px; font:13px/1.4 var(--sans); color:var(--muted)}
+.ot-compare dt i {width:9px; height:9px; border-radius:2px; background:var(--c)}
+.ot-compare dd {margin:4px 0 0; font:600 clamp(27px,3.2vw,39px)/1 var(--sans); letter-spacing:-.04em; color:var(--ink); font-variant-numeric:tabular-nums}
+.ot-compare dd.ot-note {margin-top:7px; font:13px/1.4 var(--sans); letter-spacing:0; color:var(--muted)}
+.is-duke {--c:var(--o-duke)} .is-midwest {--c:var(--o-midwest)}
+
+/* Navy showcase panels */
+.ot-panel {
+  --ink:#f3f6fb; --muted:#aab8d0; --surface:#101c34; --o-grid:#ffffff14; --line-strong:#ffffff3d; --o-pos:#86a8ff;
+  margin:36px 0 0; padding:22px clamp(16px,2.6vw,34px) 18px; border-radius:8px; color:#aab8d0;
+  background:radial-gradient(90% 120% at 82% 35%,#1d3157 0,#101c34 55%,#0c1528 100%);
 }
-.otoc-hero,.otoc-body {position:relative}
-.otoc-hero {padding:0 0 8px; border-top:2px solid var(--ink)}
-.otoc-hero-line {display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 20px; padding:12px 0; font:11px/1.6 var(--mono); color:var(--muted); letter-spacing:.02em; text-transform:uppercase}
-.otoc-hero-grid {display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr); gap:clamp(28px,4vw,56px); align-items:center; padding:clamp(20px,3vw,40px) 0}
-.otoc-kicker {font:500 12px/1.5 var(--mono); color:var(--o-amber); letter-spacing:.03em}
-.experience .otoc-hero h1 {margin-top:14px; font:600 clamp(36px,4.4vw,58px)/1.05 var(--sans); letter-spacing:-.05em; color:var(--ink)}
-.otoc-hero h1 em {display:block; font-style:normal; color:var(--accent)}
-.otoc-lead {margin-top:22px; max-width:52ch; font:18px/1.65 var(--serif); color:var(--muted)}
-.otoc-actions {display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin-top:22px; font:500 14px/1.4 var(--sans)}
-.otoc-button {padding:10px 16px; border-radius:4px; background:var(--ink); color:var(--paper)}
-.otoc-button:hover {background:var(--accent); color:#fff}
-.otoc-link {color:var(--accent); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--line-strong)}
-.otoc-link:hover {text-decoration-color:currentColor}
+.ot-panel-top {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 20px; font:14px/1.5 var(--sans)}
+.ot-panel-top b {color:#f3f6fb; font-weight:500}
+.ot-panel svg {display:block; width:100%; height:clamp(250px,30vw,340px); margin-top:16px; overflow:visible}
+.ot-panel-key {display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:12px; font:13px/1.5 var(--sans)}
+.ot-panel-key span {display:inline-flex; align-items:center; gap:8px}
+.ot-panel-key i {width:10px; height:10px; border-radius:50%}
+.ot-panel-key i.lg-ref {width:20px; height:0; border-radius:0; border-top:2px dashed #f3f6fb}
+.ot-panel figcaption {margin-top:10px; padding-top:12px; border-top:1px solid #ffffff1c; font:13px/1.6 var(--sans); color:#aab8d0; min-height:2.6em}
+.ot-panel figcaption b {color:#f3f6fb; font-weight:500}
+.lg-ccs {background:var(--o-pos)}
+.ot-panel .lg-duke {background:#b4c3da; border-radius:2px}
+.ot-panel .lg-midwest {background:#f0b93f; border-radius:2px}
 
-.otoc-scope {margin:0; padding:16px 16px 12px; border-radius:10px; background:var(--o-scope); color:var(--o-scope-ink); box-shadow:0 18px 40px #10151f2e}
-.otoc-scope-head {display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font:11px/1.5 var(--mono); color:var(--o-scope-muted)}
-.otoc-scope svg {display:block; width:100%; max-width:380px; margin:10px auto 4px; overflow:visible}
-.otoc-scope figcaption {min-height:3em; font:12.5px/1.5 var(--sans); color:var(--o-scope-muted); text-align:center}
-.otoc-scope .otoc-toggle {background:#1b2231; border-color:#2a3142}
-.otoc-scope .otoc-toggle button {color:#a9b1c2}
-.otoc-scope .otoc-toggle button[aria-pressed=true] {background:#e9ecf2; color:#10151f}
+/* Circuit and three steps */
+.ot-circuit {margin:0; padding:14px; background:#fff; border:1px solid var(--line); border-radius:4px}
+.ot-circuit img {display:block; width:100%; height:auto}
+.ot-circuit figcaption {margin-top:8px; font:13px/1.5 var(--mono); color:#5d6878; text-align:center}
+.ot-steps {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px clamp(20px,3vw,40px); margin:34px 0 0; padding:0; list-style:none}
+.ot-steps li {padding-top:14px; border-top:2px solid var(--ink)}
+.ot-steps li>span {font:13px/1.4 var(--mono); color:var(--accent)}
+.experience .ot-steps h3 {margin:4px 0 8px}
+.ot-steps p {font:15.5px/1.65 var(--serif); color:var(--muted)}
+.ot-lessons li {border-top-width:1px; border-top-color:var(--line-strong)}
 
-.otoc-stats {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:8px 0 0; border-block:1px solid var(--line-strong); background:var(--surface)}
-.otoc-stats>div {padding:16px 16px 18px}
-.otoc-stats>div+div {border-left:1px solid var(--line)}
-.otoc-stats dt {font:12px/1.4 var(--sans); color:var(--muted)}
-.otoc-stats dd {margin:6px 0 4px; font:600 30px/1 var(--sans); letter-spacing:-.04em; color:var(--ink); font-variant-numeric:tabular-nums}
-.otoc-stats dd.otoc-stat-note {margin:0; font:12px/1.45 var(--sans); letter-spacing:0; color:var(--muted)}
+/* Rows with a reference line (27-qubit variants), plus a result side panel */
+.ot-attempts {display:grid; grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr); gap:clamp(24px,4vw,48px); align-items:start; margin-top:28px}
+.ot-viz {margin:0; border-block:1px solid var(--line-strong)}
+.ot-viz>figcaption {padding:13px 0 15px; max-width:82ch; font:13px/1.6 var(--sans); color:var(--muted)}
+.ot-rows-head,.ot-row {display:grid; grid-template-columns:minmax(150px,1.1fr) minmax(0,1.6fr) 52px; gap:16px; align-items:center}
+.ot-rows-head {padding:12px 0 8px; border-bottom:1px solid var(--line); font:12.5px/1.4 var(--sans); color:var(--muted)}
+.ot-rows-head b {font-weight:500; color:var(--o-amber)}
+.ot-rows-head span:last-child,.ot-val {text-align:right}
+.ot-row {padding:10px 0; border-bottom:1px solid var(--line); font:14px/1.35 var(--sans)}
+.ot-row:last-child {border-bottom:0}
+.ot-row b {display:block; font-weight:500; color:var(--ink)}
+.ot-row small {font-size:12.5px; color:var(--muted)}
+.ot-track {position:relative; height:24px}
+.ot-track::before {content:''; position:absolute; left:0; right:0; top:50%; height:2px; background:var(--o-grid)}
+.ot-track::after {content:''; position:absolute; left:90%; top:-6px; bottom:-6px; width:2px; background:var(--o-amber)}
+.ot-track i {position:absolute; left:0; top:50%; width:var(--v); height:2px; background:var(--o-l2)}
+.ot-track i::after {content:''; position:absolute; right:-7px; top:-6px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--o-l2)}
+.ot-row.is-best .ot-track i,.ot-row.is-best .ot-track i::after {background:var(--o-pos); border-color:var(--o-pos)}
+.ot-val {font:600 15px/1 var(--sans); color:var(--ink); font-variant-numeric:tabular-nums}
+.ot-side {padding:20px 22px 22px; background:var(--o-panel); border-radius:4px; font:14px/1.6 var(--sans); color:var(--muted)}
+.ot-side .ot-kicker {margin:0}
+.experience .ot-side h3 {margin:4px 0 12px; font-size:20px}
+.ot-side-stats {display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px; padding-bottom:14px; border-bottom:1px solid var(--line)}
+.ot-side-stats dt {font:13px/1.4 var(--sans); color:var(--muted)}
+.ot-side-stats dd {margin:2px 0 0; font:600 30px/1.1 var(--sans); letter-spacing:-.04em; color:var(--ink)}
+.ot-side-stats div+div dd {color:var(--o-amber)}
 
-.otoc-toggle {display:inline-flex; gap:3px; padding:3px; border:1px solid var(--line); border-radius:5px; background:var(--soft)}
-.otoc-toggle button {cursor:pointer; padding:5px 10px; border:0; border-radius:3px; background:transparent; color:var(--muted); font:500 12.5px/1.3 var(--sans)}
-.otoc-toggle button[aria-pressed=true] {background:var(--surface); color:var(--ink); box-shadow:0 1px 2px #0000001f; font-weight:600}
-.experience--otoc :is(button,[tabindex]):focus-visible {outline:2px solid var(--accent); outline-offset:2px}
+/* Tables */
+.ot-table {margin-top:24px}
+.ot-table td {font-variant-numeric:tabular-nums}
+.ot-table tr.is-total :is(th,td) {font-weight:600; border-top:1px solid var(--line-strong)}
 
-.experience section.otoc-section {padding-top:0; margin-top:clamp(52px,7vw,92px); scroll-margin-top:24px}
-.otoc-heading {display:flex; align-items:baseline; gap:16px; margin-bottom:20px}
-.otoc-heading>span {font:12px/1 var(--mono); color:var(--o-amber); flex-shrink:0}
-.experience .otoc-heading h2 {font:500 clamp(26px,3vw,36px)/1.2 var(--sans); letter-spacing:-.035em; color:var(--ink)}
-.otoc-lede {max-width:72ch; font:17px/1.7 var(--serif); color:var(--muted)}
-.otoc-prose {font:17px/1.75 var(--serif); color:var(--muted); max-width:64ch}
-.otoc-prose p+p {margin-top:14px}
-.otoc-prose b,.otoc-prose strong {color:var(--ink)}
-.otoc-split {display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(24px,4vw,48px); align-items:start}
-.otoc-circuit {margin:0; padding:14px; background:#fff; border:1px solid var(--line); border-radius:6px}
-.otoc-circuit img {display:block; width:100%; height:auto}
-.otoc-circuit figcaption {margin-top:8px; font:13px/1.5 var(--mono); color:#5c6271; text-align:center}
+/* Four findings / open questions */
+.ot-grid4 {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px clamp(28px,5vw,64px)}
+.ot-grid4>div {padding-top:14px; border-top:1px solid var(--line-strong)}
+.experience .ot-grid4 h3 {margin-bottom:8px}
+.ot-grid4 p {font:15.5px/1.65 var(--serif); color:var(--muted)}
 
+/* Known-answer comparison */
+.ot-cal {display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(18px,3vw,36px); align-items:start; margin-top:26px; padding:16px 0 18px}
+.otoc-cal-list {border-top:1px solid var(--line)}
+.cal-row {display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px; gap:12px; align-items:center; width:100%; padding:10px 8px; border:0; border-bottom:1px solid var(--line); background:transparent; text-align:left; color:var(--ink); font:13.5px/1.35 var(--sans); cursor:pointer}
+.cal-row:hover {background:var(--soft)}
+.cal-row[aria-pressed=true] {background:var(--o-panel); box-shadow:inset 3px 0 0 var(--accent)}
+.cal-label b {display:block; font-weight:500}
+.cal-label small {font:12px/1.4 var(--sans); color:var(--muted)}
+.cal-track {height:6px; background:var(--o-grid); border-radius:3px; overflow:hidden}
+.cal-track i {display:block; height:100%; background:var(--o-pos); border-radius:3px}
+.cal-track i.is-pp {background:var(--o-l2)}
+.cal-track i.is-mps {background:var(--o-neg)}
+.cal-value {font:600 14px/1 var(--sans); text-align:right; font-variant-numeric:tabular-nums}
+.cal-scale {margin-top:8px; font:12.5px/1.4 var(--sans); color:var(--muted)}
+.ot-parity svg,.ot-rule svg {display:block; width:100%; height:clamp(260px,30vw,340px); overflow:visible}
+.ot-parity-note,.ot-rule figcaption {margin-top:8px; font:13px/1.6 var(--sans); color:var(--muted)}
+:is(.ot-parity-note,.ot-rule figcaption) b {color:var(--ink); font-weight:600}
+.ot-toolbar {padding:12px 0; border-bottom:1px solid var(--line)}
+.ot-rule svg {margin-top:14px}
+.ot-rule figcaption {padding-bottom:14px}
 
-.otoc-chart {margin:20px 0 0; padding:14px 16px 6px; background:var(--surface); border:1px solid var(--line); border-radius:6px}
-.otoc-chart svg {display:block; width:100%; height:clamp(240px,30vw,330px); overflow:visible}
-.otoc-chart figcaption {padding:8px 0 8px; font:13px/1.55 var(--sans); color:var(--muted); min-height:2.6em}
-.otoc-chart figcaption b {color:var(--ink)}
-.otoc-chart-bar {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px; padding-bottom:10px}
-.otoc-legend {display:flex; gap:14px; font:12px/1.4 var(--sans); color:var(--muted)}
-.otoc-legend span {display:inline-flex; align-items:center; gap:6px}
-.otoc-legend i {width:9px; height:9px; border-radius:50%}
+/* Engine meters, like QHack's price list */
+.ot-meters h3 {margin-bottom:4px}
+.ot-meter-group {margin-top:14px; font:500 12.5px/1.4 var(--sans); color:var(--ink)}
+.ot-meters dl {margin:4px 0 0}
+.ot-meters dl>div {position:relative; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:7px 0 11px; font:13.5px/1.4 var(--sans)}
+.ot-meters dl>div::before,.ot-meters dl>div::after {content:''; position:absolute; left:0; bottom:0; height:4px; border-radius:0 2px 2px 0}
+.ot-meters dl>div::before {width:100%; background:var(--o-grid)}
+.ot-meters dl>div::after {width:var(--w); background:var(--accent)}
+.ot-meters dl>div.is-aer::after {background:var(--o-l2)}
+.ot-meters dd {margin:0; font:500 20px/1 var(--sans); letter-spacing:-.03em; color:var(--ink); font-variant-numeric:tabular-nums}
+.ot-meters>p:last-child {margin-top:14px; font-size:13px}
+
+/* Hackathons */
+.ot-events .ot-problem-head h2 {max-width:14ch}
+.ot-scores .sb-rows {margin-top:16px}
+.sb-rows {display:grid}
+.sb-row {display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr); gap:8px 24px; align-items:center; padding:10px 0; border-top:1px solid #ffffff14}
+.sb-label {font:13px/1.4 var(--sans); color:#aab8d0}
+.sb-label b {display:inline-block; min-width:28px; margin-right:6px; color:#f3f6fb; font-weight:600}
+.sb-bars {display:grid; gap:5px}
+.sb-bar {display:flex; align-items:center; gap:9px; cursor:default}
+.sb-bar i {display:block; height:9px; min-width:3px; border-radius:2px; background:#b4c3da}
+.sb-bar.is-midwest i {background:#f0b93f}
+.sb-bar em {font:600 12.5px/1 var(--sans); font-style:normal; color:#f3f6fb; font-variant-numeric:tabular-nums}
+.ot-events-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px clamp(28px,5vw,64px); margin-top:40px}
+.ot-event {padding-top:16px; border-top:3px solid var(--c); font:16px/1.7 var(--serif); color:var(--muted); scroll-margin-top:30px}
+.ot-event .ot-kicker {color:var(--muted); font-weight:400}
+.experience .ot-event h3 {margin:2px 0 6px; font:600 24px/1.25 var(--sans); letter-spacing:-.03em}
+.ot-event-score {margin-bottom:12px; font:600 36px/1.1 var(--sans); letter-spacing:-.045em; color:var(--ink); font-variant-numeric:tabular-nums}
+.ot-event-score span {font:14px/1.4 var(--sans); letter-spacing:0; color:var(--muted)}
+.ot-event p+p {margin-top:12px}
+.ot-event strong {color:var(--ink); font-weight:600}
+.ot-event-links {display:flex; flex-wrap:wrap; gap:6px 20px; font:500 14px/1.5 var(--sans)}
+.ot-small {font:12.5px/1.6 var(--sans) !important}
+.ot-cert {display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:20px; align-items:center; margin-top:40px; padding:16px 0; border-block:1px solid var(--line); font:14px/1.5 var(--sans); color:var(--muted)}
+.ot-cert img {display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:3px}
+.ot-cert b {display:block; font-weight:500; color:var(--ink)}
+.ot-cert:hover b {color:var(--accent)}
+.ot-details {border-bottom:1px solid var(--line)}
+.ot-details summary {display:flex; justify-content:space-between; padding:14px 0; cursor:pointer; list-style:none; font:500 14px/1.5 var(--sans); color:var(--ink)}
+.ot-details summary::-webkit-details-marker {display:none}
+.ot-details summary::after {content:'+'; color:var(--accent); font-size:18px; line-height:1}
+.ot-details[open] summary::after {content:'−'}
+.ot-details .ot-table {margin:0 0 18px}
+.ot-refs {margin:0 0 18px; padding-left:18px; font:15px/1.7 var(--serif); color:var(--muted)}
+.ot-refs li+li {margin-top:8px}
+
+/* Chart primitives drawn by otoc.js ------------------------------------------ */
 .c-grid {stroke:var(--o-grid)}
 .c-zero {stroke:var(--line-strong)}
 .c-tick,.c-axis {fill:var(--muted); font:11.5px var(--sans); font-variant-numeric:tabular-nums}
 .c-axis {fill:var(--ink)}
 .c-hit {fill:transparent}
-
-.otoc-cal {display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(18px,3vw,36px); margin-top:22px; align-items:start}
-.otoc-cal-list {border-top:1px solid var(--line-strong)}
-.cal-row {display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px; gap:12px; align-items:center; width:100%; padding:10px 8px; border:0; border-bottom:1px solid var(--line); background:transparent; text-align:left; color:var(--ink); font:13px/1.35 var(--sans)}
-.cal-label b {display:block; font-weight:500}
-.cal-label small {font:11px/1.4 var(--mono); color:var(--muted)}
-.cal-track {height:8px; background:var(--soft); border-radius:4px; overflow:hidden}
-.cal-track i {display:block; height:100%; background:var(--o-pos); border-radius:4px}
-.cal-value {font:600 14px/1 var(--sans); text-align:right; font-variant-numeric:tabular-nums}
-.cal-scale {margin-top:8px; font:12px/1.4 var(--sans); color:var(--muted)}
-.otoc-parity {margin:0; padding:12px; background:var(--surface); border:1px solid var(--line); border-radius:6px}
-.otoc-parity svg {display:block; width:100%; height:clamp(260px,30vw,340px); overflow:visible}
-.otoc-parity figcaption {margin-top:6px; font:13px/1.55 var(--sans); color:var(--muted)}
-.otoc-parity figcaption b {color:var(--ink)}
-.p-frame {fill:none; stroke:var(--line)}
-.p-diag {stroke:var(--line-strong); stroke-dasharray:5 4}
-.p-dot {fill:var(--o-pos); stroke:var(--surface); stroke-width:1.6; cursor:pointer}
-.p-dot:hover,.p-dot:focus-visible {stroke:var(--ink); outline:none}
-.otoc-lessons {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 28px; margin:26px 0 0; padding:0; list-style:none}
-.otoc-lessons li {padding-top:12px; border-top:2px solid var(--ink); font:15px/1.6 var(--serif); color:var(--muted)}
-.otoc-lessons b {display:block; margin-bottom:4px; font:600 15px/1.35 var(--sans); color:var(--ink)}
-
-.otoc-findings {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,40px)}
-.otoc-finding {padding:18px 20px 20px; background:var(--surface); border:1px solid var(--line); border-radius:6px; font:15.5px/1.65 var(--serif); color:var(--muted)}
-.experience .otoc-finding h3 {margin:6px 0 12px; font:500 21px/1.3 var(--sans); letter-spacing:-.02em; color:var(--ink)}
-.otoc-finding strong {color:var(--ink)}
-
-
-
-.otoc-tip {position:fixed; left:0; top:0; z-index:50; max-width:270px; padding:8px 11px; border:1px solid var(--line-strong,#b4ae9e); border-radius:5px; background:var(--o-tip,#fffdf8); color:var(--muted,#5c6271); box-shadow:0 8px 22px #10151f26; font:12.5px/1.5 'DM Sans',system-ui,sans-serif; pointer-events:none}
-.otoc-tip strong {color:var(--ink,#1b2130)}
-.otoc-tip span {color:var(--muted,#5c6271); font-size:11.5px}
-
-/* Figures */
-.g-bond {stroke:var(--o-scope-line); stroke-width:1.6}
-.g-node {cursor:pointer; outline:none}
-.g-dot {fill:var(--o-scope); stroke:#59627a; stroke-width:1.6; transition:fill .3s,stroke .3s}
-.g-label {fill:#98a1b5; font:600 12px var(--sans); pointer-events:none}
-.g-node.is-core .g-dot {fill:#2f6fca; stroke:#2f6fca}
-.g-node.is-probe .g-dot {fill:#c4501f; stroke:#c4501f}
-.g-node.is-butterfly .g-dot {fill:#7a5bd6; stroke:#7a5bd6}
-.g-node:not(.is-bath) .g-label {fill:#fff}
-.g-node.is-bath .g-dot {stroke-dasharray:3 3}
-.g-node:hover .g-dot,.g-node:focus-visible .g-dot {stroke:#fff; stroke-width:2.4; stroke-dasharray:none}
-@media (prefers-reduced-motion:reduce) {.g-dot {transition:none}}
-.otoc-scope-key {display:flex; flex-wrap:wrap; justify-content:center; gap:4px 16px; margin:8px 0; font:12px/1.5 var(--sans); color:var(--o-scope-muted)}
-.otoc-scope-key span {display:inline-flex; align-items:center; gap:6px}
-.otoc-scope-key i {width:9px; height:9px; border-radius:50%}
-.k-probe {background:#c4501f}
-.k-butterfly {background:#7a5bd6}
-.k-core {background:#2f6fca}
-.k-bath {border:1.5px dashed #8f96a6}
-.otoc-scope figcaption b {color:var(--o-scope-ink)}
-.lg-ccs {background:var(--o-pos)}
-.otoc-legend i.lg-ref {width:18px; height:0; border-radius:0; border-top:2px dashed var(--ink)}
 .w-ref {fill:none; stroke:var(--ink); stroke-width:1.3; stroke-dasharray:5 3; opacity:.75}
 .w-refdot {fill:var(--ink)}
 .w-dot {fill:var(--o-pos); stroke:var(--surface); stroke-width:1.5}
 .w-col {outline:none}
-.w-col:hover .c-hit,.w-col:focus-visible .c-hit {fill:var(--o-pos); opacity:.09}
+.w-col:hover .c-hit,.w-col:focus-visible .c-hit {fill:var(--o-pos); opacity:.12}
+.p-frame {fill:none; stroke:var(--line)}
+.p-diag {stroke:var(--line-strong); stroke-dasharray:5 4}
+.p-dot {fill:var(--o-pos); stroke:var(--surface); stroke-width:1.6; cursor:pointer}
+.p-dot:hover,.p-dot:focus-visible {stroke:var(--ink); outline:none}
 .p-dot.is-pp {fill:var(--o-l2)}
 .p-dot.is-mps {fill:var(--o-neg)}
-button.cal-row {cursor:pointer}
-button.cal-row:hover {background:var(--soft)}
-.cal-row[aria-pressed=true] {background:var(--surface); box-shadow:inset 3px 0 0 var(--accent)}
-.cal-track i.is-pp {background:var(--o-l2)}
-.cal-track i.is-mps {background:var(--o-neg)}
-.otoc-section .record-table {margin-top:22px}
-.experience .otoc-prose h3 {margin-bottom:12px; font:500 21px/1.3 var(--sans); letter-spacing:-.02em; color:var(--ink)}
-.otoc-findings {margin-top:26px}
-.experience .otoc-finding h3 {margin-top:0}
-.otoc-parity>.otoc-toggle {margin-bottom:8px}
-.otoc-open {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
-.otoc-open>div {padding:14px 16px 16px; background:var(--surface); border:1px dashed var(--line-strong); border-radius:6px}
-.experience .otoc-open h3 {font:600 15px/1.35 var(--sans); color:var(--ink)}
-.otoc-open p {margin-top:6px; font:15px/1.6 var(--serif); color:var(--muted)}
-.otoc-origin {margin-top:24px; max-width:76ch; font:16px/1.7 var(--serif); color:var(--muted)}
-.otoc-origin+.otoc-origin {margin-top:10px; font-size:14.5px}
-.otoc-origin b {color:var(--ink)}
+.otoc-tip {position:fixed; left:0; top:0; z-index:50; max-width:270px; padding:8px 11px; border:1px solid var(--line-strong,#b6bfc9); border-radius:4px; background:var(--o-tip,#fff); color:var(--muted,#5d6878); box-shadow:0 8px 22px #15233a26; font:12.5px/1.5 'DM Sans',system-ui,sans-serif; pointer-events:none}
+.otoc-tip strong {color:var(--ink,#15233a)}
+
+/* Qubit grid in the cover */
+.g-bond {stroke:#2a3a5c; stroke-width:1.6}
+.g-node {cursor:pointer; outline:none}
+.g-dot {fill:#0f1b33; stroke:#59688a; stroke-width:1.6; transition:fill .3s,stroke .3s}
+.g-label {fill:#98a5bf; font:600 12px var(--sans); pointer-events:none}
+.g-node.is-core .g-dot {fill:#3c74dc; stroke:#3c74dc}
+.g-node.is-probe .g-dot {fill:#e0703a; stroke:#e0703a}
+.g-node.is-butterfly .g-dot {fill:#8b6cf0; stroke:#8b6cf0}
+.g-node:not(.is-bath) .g-label {fill:#fff}
+.g-node.is-bath .g-dot {stroke-dasharray:3 3}
+.g-node:hover .g-dot,.g-node:focus-visible .g-dot {stroke:#f0b93f; stroke-width:2.4; stroke-dasharray:none}
+.k-probe {background:#e0703a}
+.k-butterfly {background:#8b6cf0}
+.k-core {background:#3c74dc}
+.k-bath {border:1.5px dashed #8f9ab0}
+
 .otoc-body.is-offline :is([data-otoc-willow],[data-otoc-rule],[data-otoc-cal]) {display:none}
 
+@media (prefers-reduced-motion:reduce) {.g-dot {transition:none}}
 @media(max-width:860px) {
-  .otoc-hero-grid,.otoc-split,.otoc-cal,.otoc-findings {grid-template-columns:1fr}
-  .otoc-scope {max-width:440px}
-  .otoc-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .otoc-stats>div:nth-child(3) {border-left:0}
-  .otoc-stats>div:nth-child(n+3) {border-top:1px solid var(--line)}
-  .otoc-lessons,.otoc-open {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ot-cover-grid,.ot-split,.ot-split-even,.ot-problem-head,.ot-attempts,.ot-cal {grid-template-columns:1fr}
+  .ot-scope {max-width:460px}
+  .ot-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ot-facts>div:nth-child(3) {padding-left:0; border-left:0}
+  .ot-facts>div:nth-child(n+3) {border-top:1px solid var(--line)}
+  .ot-steps {grid-template-columns:1fr}
+  .ot-events-grid {grid-template-columns:1fr}
 }
 @media(max-width:540px) {
-  .experience .otoc-hero h1 {font-size:clamp(34px,10vw,44px)}
-  .otoc-lead {font-size:17px}
-  .otoc-stats dd {font-size:25px}
-  .otoc-stats>div {padding:12px 10px 14px}
-  .otoc-lessons,.otoc-open {grid-template-columns:1fr}
-  .otoc-chart {padding:10px 10px 4px}
+  .experience .ot-cover h1 {font-size:clamp(34px,10vw,44px)}
+  .ot-masthead {flex-direction:column; gap:4px}
+  .ot-facts dd {font-size:26px}
+  .ot-facts small {font-size:13px}
+  .ot-grid4 {grid-template-columns:1fr}
+  .ot-compare {grid-template-columns:1fr 1fr 1fr}
+  .ot-compare dd {font-size:24px}
+  .ot-rows-head,.ot-row {grid-template-columns:minmax(0,1fr) 44px; gap:6px 12px}
+  .ot-rows-head span:nth-child(2) {display:none}
+  .ot-row .ot-track {grid-column:1 / -1; grid-row:2}
+  .sb-row {grid-template-columns:1fr; gap:6px}
+  .ot-cert {grid-template-columns:120px minmax(0,1fr); gap:14px}
+  .ot-panel {padding-inline:14px}
 }

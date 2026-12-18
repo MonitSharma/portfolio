@@ -1,19 +1,19 @@
 <link rel="stylesheet" href="{{ '/assets/css/otoc.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<header class="otoc-hero" id="overview">
-  <div class="otoc-hero-line"><span>Out-of-time-order correlators</span><span>Ongoing research · classical simulation only</span></div>
-  <div class="otoc-hero-grid">
-    <div class="otoc-hero-copy">
-      <p class="otoc-kicker">Quantum scrambling · many-body simulation</p>
-      <h1>How much of a scrambling circuit <em>do you need to simulate?</em></h1>
-      <p class="otoc-lead">Out-of-time-order correlators (OTOCs) measure how a small disturbance on one qubit spreads through a many-body quantum system. This project estimates them classically, and asks which methods work, when they fail, and how to tell without knowing the answer.</p>
-      <div class="otoc-actions">
-        <a class="otoc-button" href="{{ project.source_url }}" target="_blank" rel="noopener">Read the research notes ↗</a>
-        <a class="otoc-link" href="{{ project.code_url }}" target="_blank" rel="noopener">Code &amp; raw results ↗</a>
-      </div>
+{% assign duke = project.hackathons | where: 'id', 'duke' | first %}{% assign midwest = project.hackathons | where: 'id', 'midwest' | first %}
+<header class="ot-cover" id="overview">
+  <div class="ot-masthead">
+    <span>Research <span aria-hidden="true">/</span> <b>October–December 2026</b> <span aria-hidden="true">/</span> classical simulation only</span>
+    <a class="ot-link" href="https://arxiv.org/abs/2612.17283" target="_blank" rel="noopener">Read the paper ↗</a>
+  </div>
+  <div class="ot-cover-grid">
+    <div>
+      <h1><em>Coherent-core</em> simulation of quantum echoes</h1>
+      <p class="ot-intro">Reproducing, testing and extending a new way to simulate quantum scrambling, on the 40-qubit circuits from Google’s Willow experiment.</p>
+      <p class="ot-cover-links"><a class="ot-link" href="{{ project.source_url }}" target="_blank" rel="noopener">Research notes ↗</a><a class="ot-link" href="{{ project.code_url }}" target="_blank" rel="noopener">Code &amp; raw results ↗</a></p>
     </div>
-    <figure class="otoc-scope" data-otoc-cores>
-      <div class="otoc-scope-head">
-        <span>30-qubit grid · keep 20</span>
+    <figure class="ot-scope" data-otoc-cores>
+      <div class="ot-scope-head">
+        <span>30-qubit grid · keep 20 quantum</span>
         <div class="otoc-toggle" role="group" aria-label="Rule for choosing which qubits stay quantum">
           <button type="button" data-rule="influence" aria-pressed="true">Influence</button>
           <button type="button" data-rule="distance" aria-pressed="false">Nearest</button>
@@ -21,130 +21,276 @@
         </div>
       </div>
       <svg viewBox="0 0 360 300" role="group" aria-label="The 30 qubits of a 5 by 6 grid. Filled qubits are simulated quantum mechanically; hollow ones become a classical bath. Choose a qubit to make it the probe."></svg>
-      <p class="otoc-scope-key"><span><i class="k-probe"></i>probe</span><span><i class="k-butterfly"></i>butterfly</span><span><i class="k-core"></i>kept quantum</span><span><i class="k-bath"></i>classical bath</span></p>
+      <p class="ot-scope-key"><span><i class="k-probe"></i>probe</span><span><i class="k-butterfly"></i>butterfly</span><span><i class="k-core"></i>kept quantum</span><span><i class="k-bath"></i>classical bath</span></p>
       <figcaption data-cores-caption aria-live="polite"></figcaption>
     </figure>
   </div>
-  <dl class="otoc-stats">
-    <div><dt>Largest circuits so far</dt><dd>40 qubits</dd><dd class="otoc-stat-note">from Google’s Willow OTOC release</dd></div>
-    <div><dt>Kept fully quantum</dt><dd>28–29</dd><dd class="otoc-stat-note">the rest is a sampled classical bath</dd></div>
-    <div><dt>Second-order SNR</dt><dd>6.81</dd><dd class="otoc-stat-note">paper: 7.28 · 30 of 50 circuits run</dd></div>
-    <div><dt>First-order SNR</dt><dd>8.09</dd><dd class="otoc-stat-note">paper: 13.93 · not there yet</dd></div>
+  <dl class="ot-facts">
+    <div><dt>Largest circuits</dt><dd>40 <small>qubits, from Google’s Willow release</small></dd></div>
+    <div><dt>Kept fully quantum</dt><dd>28–29 <small>the rest is a sampled bath</small></dd></div>
+    <div><dt>Second-order SNR</dt><dd>6.81 <small>paper: 7.28 · 30 of 50 circuits</small></dd></div>
+    <div><dt>First-order SNR</dt><dd>8.09 <small>paper: 13.93 · not there yet</small></dd></div>
   </dl>
+  <nav class="ot-contents" aria-label="On this page"><a href="#paper">The paper</a><a href="#question">What an OTOC is</a><a href="#replicate">Reproduce</a><a href="#understand">Understand</a><a href="#improve">Improve</a><a href="#next">Open questions</a><a href="#hackathons">The hackathons</a></nav>
 </header>
 
 <div class="otoc-body" data-otoc-src="{{ '/assets/data/otoc/otoc-results.json' | relative_url }}?v={{ site.time | date: '%s' }}">
 
-<section class="otoc-section" id="question" aria-labelledby="otoc-question-title">
-  <div class="otoc-heading"><span>01</span><h2 id="otoc-question-title">What an OTOC measures</h2></div>
-  <div class="otoc-split">
-    <div class="otoc-prose">
-      <p>Run a scrambling circuit <b>U</b>, flip one “butterfly” qubit <i>b</i>, then run <b>U</b> backwards. If the flip never reached a probe qubit <i>q</i>, the probe looks as though nothing happened. If it did, the echo is spoiled, and the OTOC records by how much.</p>
-      <p>One echo gives the first-order correlator and two give the second-order one, which also picks up interference between the paths the disturbance takes. These are the observables in Google’s <em>Quantum Echoes</em> experiment on the Willow chip, at 40, 65 and 95 qubits.</p>
-      <p>Simulating every qubit exactly doubles the memory with each one added, so it runs out quickly. The useful question is <strong>how much of the system decides this one number</strong>.</p>
+<section class="ot-section ot-problem" id="paper" aria-labelledby="paper-title">
+  <div class="ot-problem-head">
+    <div>
+      <p class="ot-kicker">The paper · P. Bermejo and M. Cerezo, 2026</p>
+      <h2 id="paper-title">Keep a coherent core, make the rest classical</h2>
+      <p class="ot-intro">Much of a 40-qubit circuit has little effect on the echo being measured. Can you simulate only the part that does?</p>
     </div>
-    {% assign circuit = project.figures[0] %}
-    <figure class="otoc-circuit">
-      <a href="{{ circuit.src | relative_url }}" target="_blank" rel="noopener"><img src="{{ circuit.src | relative_url }}" width="{{ circuit.width }}" height="{{ circuit.height }}" alt="{{ circuit.alt | escape }}" loading="lazy" decoding="async"></a>
-      <figcaption>Second order: ⟨Z<sub>q</sub>⟩ = ⟨0|(Z<sub>q</sub>B)⁴|0⟩ with B = U† X<sub>b</sub> U</figcaption>
-    </figure>
+    <div>
+      <p class="ot-finding">The paper says yes: keep 20–30 well-chosen qubits in an exact statevector and replace the rest with sampled classical noise. This project rebuilds the method from the paper and checks it against the paper’s own benchmarks.</p>
+      <dl class="ot-compare">
+        <div><dt>27 qubits</dt><dd>54.8</dd><dd class="ot-note">paper: 81</dd></div>
+        <div><dt>40 q, 2nd order</dt><dd>6.81</dd><dd class="ot-note">paper: 7.28</dd></div>
+        <div><dt>40 q, 1st order</dt><dd>8.09</dd><dd class="ot-note">paper: 13.93</dd></div>
+      </dl>
+    </div>
   </div>
-</section>
-
-<section class="otoc-section" id="method" aria-labelledby="otoc-method-title">
-  <div class="otoc-heading"><span>02</span><h2 id="otoc-method-title">Keep a coherent core, make the rest classical</h2></div>
-  <p class="otoc-lede">The current work is an independent implementation of <a class="otoc-link" href="https://arxiv.org/abs/2612.17283" target="_blank" rel="noopener">coherent-core simulation</a>, a method by Bermejo and Cerezo. It is tested first on circuits with known answers, then on the ones Google released.</p>
-  <ol class="otoc-lessons">
-    <li><b>1. Absorb the swaps</b>Each two-qubit gate here is a SWAP times a diagonal phase. The SWAP only relabels qubits, so it costs nothing and loses nothing. What remains shows which qubits really interact.</li>
-    <li><b>2. Choose the core</b>Score each qubit by how much influence can pass from the probe, through it, to the butterfly in time. The 20–30 best stay in an exact statevector.</li>
-    <li><b>3. Sample the bath</b>The other qubits become small clusters that act on the core as random classical fields. The same sampled history is used in every pass of U and U†, so the echo still cancels when there is no butterfly.</li>
-  </ol>
-</section>
-
-<section class="otoc-section" id="willow" aria-labelledby="otoc-willow-title">
-  <div class="otoc-heading"><span>03</span><h2 id="otoc-willow-title">Results on Google’s 40-qubit circuits</h2></div>
-  <p class="otoc-lede">Each point is one circuit, with no rescaling of the predictions. Second order is close to the published result. First order is well short of it.</p>
-  <figure class="otoc-chart" data-otoc-willow>
-    <div class="otoc-chart-bar">
+  <figure class="ot-panel" data-otoc-willow>
+    <div class="ot-panel-top">
+      <p>Google’s 40-qubit circuits, <b>one column per circuit, no rescaling</b></p>
       <div class="otoc-toggle" role="group" aria-label="Correlator order">
         <button type="button" data-order="second" aria-pressed="true">Second order</button>
         <button type="button" data-order="first" aria-pressed="false">First order</button>
       </div>
-      <p class="otoc-legend"><span><i class="lg-ref"></i>Reference</span><span><i class="lg-ccs"></i>This work</span></p>
     </div>
     <svg role="img" aria-label="Predicted and reference OTOC for each 40-qubit Willow circuit."></svg>
+    <p class="ot-panel-key"><span><i class="lg-ref"></i>Reference</span><span><i class="lg-ccs"></i>This work</span></p>
     <figcaption data-willow-note></figcaption>
   </figure>
-  <div class="record-table" tabindex="0" role="region" aria-label="40-qubit results against the paper">
-    <table>
-      <caption>SNR = 1/√(2(1−r)), where r is the correlation across circuits. It ignores a constant shift or scale, so the root mean square error (RMSE) is listed too.</caption>
-      <thead><tr><th scope="col">40-qubit benchmark</th><th scope="col">Core</th><th scope="col">Circuits</th><th scope="col">SNR</th><th scope="col">Paper</th><th scope="col">RMSE</th><th scope="col">Paper</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">First order, against exact values</th><td>29</td><td>50</td><td>8.09</td><td>13.93</td><td>2.5&nbsp;×&nbsp;10⁻⁴</td><td>1.6&nbsp;×&nbsp;10⁻⁴</td></tr>
-        <tr><th scope="row">Second order, off-diagonal, against Google’s classical reference</th><td>28</td><td>30 of 50</td><td>6.81</td><td>7.28</td><td>2.4&nbsp;×&nbsp;10⁻³</td><td>2.2&nbsp;×&nbsp;10⁻³</td></tr>
-      </tbody>
-    </table>
+</section>
+
+<section class="ot-section" id="question" aria-labelledby="otoc-question-title">
+  <div class="ot-heading"><span>01</span><h2 id="otoc-question-title">What an OTOC measures</h2></div>
+  <div class="ot-split">
+    <div class="ot-copy">
+      <p>Run a scrambling circuit <b>U</b>, flip one “butterfly” qubit <i>b</i>, then run <b>U</b> backwards. If the flip never reached a probe qubit <i>q</i>, the probe looks as though nothing happened. If it did, the echo is spoiled, and the OTOC records by how much.</p>
+      <p>One echo gives the first-order correlator and two give the second-order one, which also picks up interference between the paths the disturbance takes. These are the observables in Google’s <em>Quantum Echoes</em> experiment on the Willow chip, at 40, 65 and 95 qubits.</p>
+      <p>Simulating every qubit exactly doubles the memory with each one added. The useful question is <strong>how much of the system decides this one number</strong>.</p>
+    </div>
+    {% assign circuit = project.figures[0] %}
+    <figure class="ot-circuit">
+      <a href="{{ circuit.src | relative_url }}" target="_blank" rel="noopener"><img src="{{ circuit.src | relative_url }}" width="{{ circuit.width }}" height="{{ circuit.height }}" alt="{{ circuit.alt | escape }}" loading="lazy" decoding="async"></a>
+      <figcaption>Second order: ⟨Z<sub>q</sub>⟩ = ⟨0|(Z<sub>q</sub>B)⁴|0⟩ with B = U† X<sub>b</sub> U</figcaption>
+    </figure>
+  </div>
+  <ol class="ot-steps">
+    <li><span>Step 1</span><h3>Absorb the swaps</h3><p>Each two-qubit gate here is a SWAP times a diagonal phase. The SWAP only relabels qubits, so it costs nothing and loses nothing.</p></li>
+    <li><span>Step 2</span><h3>Choose the core</h3><p>Score each qubit by how much influence can pass from the probe, through it, to the butterfly in time. The best 20–30 stay exact.</p></li>
+    <li><span>Step 3</span><h3>Sample the bath</h3><p>The other qubits act on the core as random classical fields. The same history is reused in every pass, so the echo still cancels without a butterfly.</p></li>
+  </ol>
+</section>
+
+<p class="ot-part" id="replicate"><span>Part I</span>Reproduce the paper</p>
+
+<section class="ot-section" id="rebuild" aria-labelledby="otoc-rebuild-title">
+  <div class="ot-heading"><span>02</span><h2 id="otoc-rebuild-title">Rebuilding it from the equations</h2></div>
+  <p class="ot-lede">An independent implementation written from the paper: core selection, bath clusters and histories, coherent contacts, conditional averaging, nested-core control variates and the second-order diagonal term. Seven tests check it against exact answers, and all pass. The first comparison was the paper’s 27-qubit benchmark.</p>
+  <div class="ot-attempts">
+    <figure class="ot-viz">
+      <div class="ot-rows" role="table" aria-label="SNR of each variant on 27 qubits, against the paper's 81">
+        <div class="ot-rows-head" role="row"><span role="columnheader">Variant</span><span role="columnheader">SNR, 0 to 90 <b>· paper 81</b></span><span role="columnheader">SNR</span></div>
+        {% assign rows = "Plain, 4 histories:12.7:1.5 × 10<sup>−3</sup>|Plain, 64 histories:23.4:8.1 × 10<sup>−4</sup>|Conditional averaging:19.6:9.6 × 10<sup>−4</sup>|Exact sum over all histories:27.2:7.1 × 10<sup>−4</sup>|Two coherent contacts:54.8:3.7 × 10<sup>−4</sup>" | split: "|" %}
+        {% for r in rows %}{% assign c = r | split: ":" %}
+        <div class="ot-row{% if forloop.last %} is-best{% endif %}" role="row"><span role="cell"><b>{{ c[0] }}</b><small>RMSE {{ c[2] }}</small></span><span class="ot-track" role="cell" style="--v:{{ c[1] | times: 100.0 | divided_by: 90 }}%"><i></i></span><span class="ot-val" role="cell">{{ c[1] }}</span></div>
+        {% endfor %}
+      </div>
+      <figcaption>50 circuits, 27 qubits, a 21-qubit core, scored against the exact second-order OTOC. SNR = 1/√(2(1−r)). The line marks the paper’s 81.</figcaption>
+    </figure>
+    <aside class="ot-side">
+      <p class="ot-kicker">Best refinement</p>
+      <h3>Two coherent contacts</h3>
+      <dl class="ot-side-stats"><div><dt>SNR</dt><dd>54.8</dd></div><div><dt>Paper</dt><dd>81</dd></div></dl>
+      <p>Keeping two core–bath contacts coherent is the one refinement that changes the picture. It still falls short of the paper, one of the gaps Part II looks at.</p>
+    </aside>
   </div>
 </section>
 
-<section class="otoc-section" id="findings" aria-labelledby="otoc-findings-title">
-  <div class="otoc-heading"><span>04</span><h2 id="otoc-findings-title">What decides the accuracy</h2></div>
-  <div class="otoc-cal">
-    <div class="otoc-prose">
-      <h3>Which qubits stay quantum matters as much as how many</h3>
-      <p>Influence can travel from probe to butterfly along many paths. My first rule scored a qubit by its strongest single path. Summing over all time-ordered paths works much better on the Willow circuits at the same core size.</p>
-      <p>On the 12 circuits not used to choose the rule, the error fell from 1.38&nbsp;×&nbsp;10⁻³ to 3.0&nbsp;×&nbsp;10⁻⁴. The gain has not carried over to my own 25- and 30-qubit grids, where the two rules are about level.</p>
+<section class="ot-section" id="willow" aria-labelledby="otoc-willow-title">
+  <div class="ot-heading"><span>03</span><h2 id="otoc-willow-title">40 qubits, against the paper’s Table I</h2></div>
+  <p class="ot-lede">The chart at the top of the page shows these runs circuit by circuit. Second order is close to the published result at the same core size; first order is well short of it.</p>
+  <div class="record-table ot-table" tabindex="0" role="region" aria-label="40-qubit results against the paper">
+    <table>
+      <thead><tr><th scope="col">40-qubit benchmark</th><th scope="col">Core</th><th scope="col">Circuits</th><th scope="col">SNR</th><th scope="col">Paper</th><th scope="col">RMSE</th><th scope="col">Paper</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">First order, against exact values</th><td>29</td><td>50</td><td>8.09</td><td>13.93</td><td>2.5&nbsp;×&nbsp;10<sup>−4</sup></td><td>1.6&nbsp;×&nbsp;10<sup>−4</sup></td></tr>
+        <tr><th scope="row">Second order, off-diagonal, against Google’s reference</th><td>28</td><td>30 of 50</td><td>6.81</td><td>7.28</td><td>2.4&nbsp;×&nbsp;10<sup>−3</sup></td><td>2.2&nbsp;×&nbsp;10<sup>−3</sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ot-note-line">SNR ignores a constant shift or scale, so the root mean square error (RMSE) is listed too. Second-order values are still about 10% too large (slope 1.11). The 29-qubit second-order run and the 65- and 95-qubit benchmarks have not been done yet.</p>
+</section>
+
+<p class="ot-part" id="understand"><span>Part II</span>Understand where the error comes from</p>
+
+<section class="ot-section" id="findings" aria-labelledby="otoc-findings-title">
+  <div class="ot-heading"><span>04</span><h2 id="otoc-findings-title">What decides the accuracy</h2></div>
+  <div class="ot-grid4">
+    <div><h3>The bath helps, up to a point</h3><p>On a 30-qubit grid with a 20-qubit core, dropping the bath gives corr² 0.73 and eight sampled histories give 0.91. Thirty-two do no better: the rest of the error comes from treating those qubits classically.</p></div>
+    <div><h3>First order is limited by more than noise</h3><p>Sampling noise is about 1.4&nbsp;×&nbsp;10<sup>−4</sup> against a total error of 2.5&nbsp;×&nbsp;10<sup>−4</sup>. More histories and a 29th core qubit do not help. Circuits 1, 2 and 4 are low in every run, which points at the core.</p></div>
+    <div><h3>Refinements do not always transfer</h3><p>Coherent contacts cut the 27-qubit error from 8.1&nbsp;×&nbsp;10<sup>−4</sup> to 3.7&nbsp;×&nbsp;10<sup>−4</sup>. On ten 40-qubit circuits the same refinement made the error larger, at twice the cost.</p></div>
+    <div><h3>The second-order diagonal term is noisy</h3><p>Its estimate keeps an error of about 1.7&nbsp;×&nbsp;10<sup>−3</sup> on 18 qubits even after averaging six seeds, which points to the block approximation. Larger blocks were no better and over 20× slower.</p></div>
+  </div>
+</section>
+
+<section class="ot-section" id="known-answers" aria-labelledby="otoc-known-title">
+  <div class="ot-heading"><span>05</span><h2 id="otoc-known-title">Beside the usual methods, where the answer is known</h2></div>
+  <p class="ot-lede">On smaller circuits that can be solved exactly, coherent-core simulation runs beside Pauli-path propagation and matrix product states. That is where each method’s way of failing shows up.</p>
+  <figure class="ot-viz ot-cal" data-otoc-cal>
+    <div class="otoc-cal-list" data-cal-list></div>
+    <div class="ot-parity">
+      <svg role="img" aria-label="Estimate against exact value, one point per circuit, for the selected method. The dashed diagonal marks perfect agreement." data-parity></svg>
+      <p class="ot-parity-note" data-parity-note aria-live="polite"></p>
     </div>
-    <figure class="otoc-parity" data-otoc-rule>
-      <div class="otoc-toggle" role="group" aria-label="Core-selection rule">
-        <button type="button" data-rule="max" aria-pressed="false">Strongest path</button>
-        <button type="button" data-rule="sum" aria-pressed="true">All paths</button>
+  </figure>
+  <ol class="ot-steps ot-lessons">
+    <li><h3>Pauli-path shrinks the signal</h3><p>On the 30-qubit fSim grid, truncation leaves values at about half their true size. A 24-qubit coherent core gets the size right, with a slope of 0.99.</p></li>
+    <li><h3>Matrix product states struggle on grids</h3><p>Their corr² of 0.93 on the Clifford + Rz grid hides values that have almost vanished. Correlation alone is not enough to judge a method.</p></li>
+    <li><h3>You can tell in advance when to trust the core</h3><p>Where every probe-to-butterfly path fits in a 24-qubit core, RMSE is 0.0003 against 0.0096 for Pauli-path. Where it does not, 0.0034 against 0.0024: the advantage is gone.</p></li>
+  </ol>
+</section>
+
+<p class="ot-part" id="improve"><span>Part III</span>Try to improve it</p>
+
+<section class="ot-section" id="core-rule" aria-labelledby="otoc-rule-title">
+  <div class="ot-heading"><span>06</span><h2 id="otoc-rule-title">A core rule that counts every path</h2></div>
+  <div class="ot-split ot-split-even">
+    <div class="ot-copy">
+      <p>The paper passes influence between interacting qubits with a factor of ½, but does not spell out how several paths combine. My first reading kept only the strongest single path. <strong>Summing over all time-ordered paths</strong>, weighted by 2<sup>−hops</sup> and renormalised after every gate, works much better on the Willow circuits at the same core size.</p>
+      <p>The rule was chosen on ten circuits. On the twelve not used for that choice, the error fell from 1.38&nbsp;×&nbsp;10<sup>−3</sup> to <strong>3.0&nbsp;×&nbsp;10<sup>−4</sup></strong>. The gain has not carried over to my own 25- and 30-qubit grids, where the two rules are about level, so this is a better reading of one step rather than a general fix.</p>
+    </div>
+    <figure class="ot-viz ot-rule" data-otoc-rule>
+      <div class="ot-toolbar">
+        <div class="otoc-toggle" role="group" aria-label="Core-selection rule">
+          <button type="button" data-rule="max" aria-pressed="false">Strongest path</button>
+          <button type="button" data-rule="sum" aria-pressed="true">All paths</button>
+        </div>
       </div>
       <svg role="img" aria-label="Predicted against exact first-order OTOC for the same 22 circuits under each core-selection rule. The dashed diagonal marks perfect agreement."></svg>
       <figcaption data-rule-note></figcaption>
     </figure>
   </div>
-  <div class="otoc-findings">
-    <article class="otoc-finding">
-      <h3>The bath helps, up to a point</h3>
-      <p>On a 30-qubit grid with a 20-qubit core, dropping the bath gives corr² 0.73, and eight sampled histories give 0.91. Going to 32 does not improve it. By then the remaining error comes from treating those qubits classically, not from sampling.</p>
-    </article>
-    <article class="otoc-finding">
-      <h3>Refinements do not always transfer</h3>
-      <p>Keeping two core–bath contacts coherent cuts the 27-qubit error from 8.1&nbsp;×&nbsp;10⁻⁴ to 3.7&nbsp;×&nbsp;10⁻⁴. On ten 40-qubit circuits the same refinement made the error larger, at twice the cost.</p>
-    </article>
+</section>
+
+<section class="ot-section" id="engine" aria-labelledby="otoc-engine-title">
+  <div class="ot-heading"><span>07</span><h2 id="otoc-engine-title">A faster engine for larger cores</h2></div>
+  <div class="ot-split">
+    <div class="ot-copy">
+      <p>Each extra core qubit doubles the work, so the core size is limited by how fast the statevector runs. I wrote a small C engine that stores amplitudes in blocks of 32, either as 32-bit complex numbers or as 8-bit integers with one scale per block, and fuses the diagonal phases into tiled passes.</p>
+      <p>The 8-bit version needs 2.125 bytes per amplitude, so a 32-qubit core would fit in about 9 GB. Its rounding stays within about 10<sup>−5</sup> on the Willow circuits but reached 3&nbsp;×&nbsp;10<sup>−3</sup> on one test grid, so it has to be checked on each new family of circuits.</p>
+    </div>
+    <aside class="ot-side ot-meters">
+      <p class="ot-kicker">One 40-qubit circuit</p>
+      <h3>Seconds per run</h3>
+      {% assign groups = "24-qubit core:8.0:1.5:1.6|26-qubit core:23.3:6.6:6.7" | split: "|" %}
+      {% for g in groups %}{% assign t = g | split: ":" %}
+      <p class="ot-meter-group">{{ t[0] }}</p>
+      <dl>
+        <div style="--w:{{ t[1] | times: 100.0 | divided_by: 23.3 }}%" class="is-aer"><dt>Qiskit Aer</dt><dd>{{ t[1] }}</dd></div>
+        <div style="--w:{{ t[2] | times: 100.0 | divided_by: 23.3 }}%"><dt>Engine, FP32</dt><dd>{{ t[2] }}</dd></div>
+        <div style="--w:{{ t[3] | times: 100.0 | divided_by: 23.3 }}%"><dt>Engine, INT8</dt><dd>{{ t[3] }}</dd></div>
+      </dl>
+      {% endfor %}
+      <p>About 3.5–5× faster than Aer for the same calculation.</p>
+    </aside>
   </div>
 </section>
 
-<section class="otoc-section" id="known-answers" aria-labelledby="otoc-known-title">
-  <div class="otoc-heading"><span>05</span><h2 id="otoc-known-title">Testing methods where the answer is known</h2></div>
-  <p class="otoc-lede">Before trusting a simulator on a large circuit, I run it on smaller ones that can be solved exactly. That is where each method’s way of failing shows up.</p>
-  <div class="otoc-cal" data-otoc-cal>
-    <div class="otoc-cal-list" data-cal-list></div>
-    <figure class="otoc-parity">
-      <svg role="img" aria-label="Estimate against exact value, one point per circuit, for the selected method. The dashed diagonal marks perfect agreement." data-parity></svg>
-      <figcaption data-parity-note aria-live="polite"></figcaption>
-    </figure>
-  </div>
-  <ul class="otoc-lessons">
-    <li><b>Pauli-path shrinks the signal</b>On the 30-qubit fSim grid, truncation leaves values at about half their true size. A 24-qubit coherent core gets the size right, with a slope of 0.99.</li>
-    <li><b>Matrix product states struggle on grids</b>Their corr² of 0.93 on the Clifford + Rz grid hides values that have almost vanished. Correlation alone is not enough to judge a method.</li>
-    <li><b>You can tell in advance when to trust the core</b>Count the qubits on any probe-to-butterfly path. On the 30-qubit grid with a 24-qubit core, circuits where they all fit are nearly exact: RMSE 0.0003, against 0.0096 for Pauli-path. Where they do not, it is 0.0034 against 0.0024, and the advantage is gone.</li>
-  </ul>
-</section>
-
-<section class="otoc-section" id="next" aria-labelledby="otoc-next-title">
-  <div class="otoc-heading"><span>06</span><h2 id="otoc-next-title">Open questions</h2></div>
-  <div class="otoc-open">
+<section class="ot-section" id="next" aria-labelledby="otoc-next-title">
+  <div class="ot-heading"><span>08</span><h2 id="otoc-next-title">Open questions</h2></div>
+  <div class="ot-grid4">
     <div><h3>Closing the first-order gap</h3><p>More histories and one more core qubit did not help. A few circuits stay low in every 29-qubit run, which points at the choice of core.</p></div>
     <div><h3>A mismatch in the reference</h3><p>On some 18-qubit circuits, Google’s second-order values differ from my own Pauli average by more than sampling noise should allow. I do not know why yet.</p></div>
     <div><h3>65 and 95 qubits</h3><p>These benchmarks have not been run. They are where the bath has to carry far more of the system.</p></div>
+    <div><h3>Why 27 qubits stops at 54.8</h3><p>The paper reports 81 with the same refinement. Those runs used my first core rule; rerunning them with the new one is the next check.</p></div>
   </div>
-  <p class="otoc-origin"><b>Where it started.</b> The project grew out of the BlueQubit Midwest Quantum Hackathon in November 2026, where Pauli-path and matrix-product-state simulations of 4–38 qubit circuits scored 2,560 of 3,000. Google-style fSim grids were the hardest problem there, and led to the current work. The full account is in <a class="otoc-link" href="{{ project.essay_url | relative_url }}">Simulating Quantum Chaos Without a Quantum Computer</a>.</p>
-  <p class="otoc-origin"><b>Credits.</b> Method: P. Bermejo and M. Cerezo, arXiv:2612.17283. Willow circuits and reference values: Google Quantum AI, Zenodo record 15640503, CC-BY-4.0.</p>
+</section>
+
+<section class="ot-section ot-problem ot-events" id="hackathons" aria-labelledby="otoc-events-title">
+  <div class="ot-problem-head">
+    <div>
+      <p class="ot-kicker">Before the research · where it started</p>
+      <h2 id="otoc-events-title">Two hackathons on the same problem</h2>
+      <p class="ot-intro">Three open circuits, four hidden families of up to 38 qubits, and 3,000 points to estimate them.</p>
+    </div>
+    <div>
+      <p class="ot-finding">BlueQubit posed OTOC estimation as a scored challenge twice in autumn 2026, each time with its own circuits. The hardest family, Google-style fSim grids, is what led to coherent-core simulation.</p>
+      <dl class="ot-compare">
+        <div class="is-duke"><dt><i></i>Duke · Oct</dt><dd>{{ duke.total }}</dd><dd class="ot-note">rank {{ duke.final_rank }} of {{ duke.participants }}</dd></div>
+        <div class="is-midwest"><dt><i></i>Midwest · Nov</dt><dd>{{ midwest.total }}</dd><dd class="ot-note">of 3,000 points</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <figure class="ot-panel ot-scores">
+    <div class="ot-panel-top"><p>Points per problem, <b>each bar scaled to that problem’s maximum</b></p><p class="ot-panel-key"><span><i class="lg-duke"></i>Duke</span><span><i class="lg-midwest"></i>Midwest</span></p></div>
+    <div class="sb-rows" role="list">
+      {% for m in midwest.scores %}{% assign d = duke.scores | where: 'problem', m.problem | first %}
+      <div class="sb-row" role="listitem">
+        <p class="sb-label"><b>{{ m.problem }}</b><small>{{ m.qubits }} qubits · {{ m.family }} · {{ m.maximum }} pts</small></p>
+        <div class="sb-bars">
+          <span class="sb-bar is-duke" title="Duke: {{ d.method }}"><i style="width:{{ d.score | times: 100.0 | divided_by: d.maximum }}%"></i><em>{{ d.score }}</em></span>
+          <span class="sb-bar is-midwest" title="Midwest: {{ m.method }}"><i style="width:{{ m.score | times: 100.0 | divided_by: m.maximum }}%"></i><em>{{ m.score }}</em></span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <figcaption>Almost all of the gain is on the two grid problems, G3 and G4. G2 went down slightly: Duke used adaptive MPS estimates, Midwest a fixed bond dimension of 128.</figcaption>
+  </figure>
+
+  <div class="ot-events-grid">
+    <article class="ot-event is-duke" id="duke" aria-labelledby="otoc-duke-title">
+      <p class="ot-kicker">{{ duke.host }} · {{ duke.dates }} · 24 hours</p>
+      <h3 id="otoc-duke-title">{{ duke.name }}</h3>
+      <p class="ot-event-score">{{ duke.total }}<span> / 3,000 · rank {{ duke.final_rank }} of {{ duke.participants }}</span></p>
+      <p>My first attempt at the problem. Exact statevector simulation took full points on the three samples and G1, adaptive matrix product states nearly all of G2, and matrix-product-state and Pauli-path estimates went to the grids. Those were the weak spot: 216 of 800 on G3 and 19 of 1,000 on G4.</p>
+      <p class="ot-event-links"><a class="ot-link" href="{{ duke.leaderboard_url }}" target="_blank" rel="noopener">Final leaderboard ↗</a><a class="ot-link" href="{{ '/assets/data/duke-quantum/score-snapshot-20261025.json' | relative_url }}" target="_blank" rel="noopener">Score snapshot ↗</a></p>
+      <p class="ot-small">Total and rank from the BlueQubit leaderboard, checked {{ duke.leaderboard_checked }}. Per-problem scores from my saved submission ledger, {{ duke.score_snapshot }}.</p>
+    </article>
+    <article class="ot-event is-midwest" id="midwest" aria-labelledby="otoc-midwest-title">
+      <p class="ot-kicker">{{ midwest.host }} · {{ midwest.dates }}</p>
+      <h3 id="otoc-midwest-title">{{ midwest.name }}</h3>
+      <p class="ot-event-score">{{ midwest.total }}<span> / 3,000 · $56.60 of GPU credit</span></p>
+      <p>A month later, three changes made most of the difference. <strong>Pauli-path on a GPU</strong> gave the identical answer for one G3 circuit in 11 seconds instead of 41 minutes. <strong>The heaviest circuit pre-processing</strong> lifted G3 from 400 to 720 and G4 from 500 to 700. And every setting was first <strong>checked on look-alike circuits</strong> small enough to solve exactly.</p>
+      <p>G4 still stopped at 70%: on fSim grids Pauli-path shrinks the values, which is what Part II measures and the coherent core addresses.</p>
+      <p class="ot-event-links"><a class="ot-link" href="{{ project.essay_url | relative_url }}">Read the full write-up →</a></p>
+    </article>
+  </div>
+
+  {% assign cert = project.figures[1] %}
+  <a class="ot-cert" href="{{ '/assets/data/duke-quantum/participation-certificate.pdf' | relative_url }}" target="_blank" rel="noopener"><img src="{{ cert.src | relative_url }}" width="{{ cert.width }}" height="{{ cert.height }}" alt="{{ cert.alt | escape }}" loading="lazy" decoding="async"><span><b>{{ cert.caption }}</b>Issued by BlueQubit. Open the PDF ↗</span></a>
+
+  <details class="ot-details">
+    <summary>Scores and methods as a table</summary>
+    <div class="record-table ot-table" tabindex="0" role="region" aria-label="Scores and methods at both hackathons">
+      <table>
+        <thead><tr><th scope="col">Problem</th><th scope="col">Max</th><th scope="col">Duke</th><th scope="col">Method</th><th scope="col">Midwest</th><th scope="col">Method</th></tr></thead>
+        <tbody>
+          {% for m in midwest.scores %}{% assign d = duke.scores | where: 'problem', m.problem | first %}
+          <tr><th scope="row">{{ m.problem }}</th><td>{{ m.maximum }}</td><td>{{ d.score }}</td><td>{{ d.method | escape }}</td><td>{{ m.score }}</td><td>{{ m.method | escape }}</td></tr>
+          {% endfor %}
+          <tr class="is-total"><th scope="row">Total</th><td>3,000</td><td>{{ duke.total }}</td><td></td><td>{{ midwest.total }}</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ot-details">
+    <summary>References</summary>
+    <ul class="ot-refs">
+      <li>P. Bermejo and M. Cerezo, “Coherent-core simulation of out-of-time-order correlators”, <a class="ot-link" href="https://arxiv.org/abs/2612.17283" target="_blank" rel="noopener">arXiv:2612.17283</a> (2026). The method reproduced here.</li>
+      <li>Google Quantum AI, Willow OTOC circuits and reference values, <a class="ot-link" href="https://zenodo.org/records/15640503" target="_blank" rel="noopener">Zenodo record 15640503</a>, CC-BY-4.0.</li>
+      <li>Hackathons and cloud simulators: BlueQubit. The Duke event was run with DuQuantum.</li>
+    </ul>
+  </details>
 </section>
 
 </div>
 <script src="{{ '/assets/js/otoc.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
-{% include project-blocks/resources.html label='Notes, code & data' title='Explore and reproduce' %}
+{% include project-blocks/resources.html label='Paper, notes, code & records' title='Explore and reproduce' %}
