@@ -2,10 +2,10 @@
 <div class="fw" data-fw-src="{{ '/assets/data/fidelity-wall/fidelity-wall.json' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <header class="fw-cover" id="overview">
-  <p class="fw-mast"><span class="fw-live"><i></i>Research log · pilot done, hardware test next</span><span>Started 18 December 2026</span><a href="https://doi.org/10.1088/2058-9565/ae94a4" target="_blank" rel="noopener">Builds on our QST 2026 benchmark ↗</a></p>
+  <p class="fw-mast"><span class="fw-live"><i></i>Research log · first hardware test done</span><span>Started 18 December 2026</span><a href="https://doi.org/10.1088/2058-9565/ae94a4" target="_blank" rel="noopener">Builds on our QST 2026 benchmark ↗</a></p>
   <h1>Every two-qubit gate spends a little <em>signal</em>.</h1>
   <div class="fw-cover-row">
-    <p class="fw-intro">Our hardware benchmark measured where quantum optimization circuits run out of it: about <b>770 two-qubit gates</b> on IBM Heron. Past that line, answers look like random guesses. This log follows an attempt to bring circuits back under it. The pilot’s answer so far: better compilers, learned ones included, trim 6–32%. <b>Rewriting the knapsack problem without slack qubits cuts 92–93%</b>, in compiled circuits not yet run on hardware.</p>
+    <p class="fw-intro">Our hardware benchmark measured where quantum optimization circuits run out of it: about <b>770 two-qubit gates</b> on IBM Heron. Past that line, answers look like random guesses. This log follows an attempt to bring circuits back under it. The answer so far: better compilers, learned ones included, trim 6–32%. <b>Rewriting the knapsack problem without slack qubits cuts 92–93%</b>, and on an IBM processor the smaller circuit kept its signal where the original lost all of it. We have found no quantum advantage.</p>
     <nav class="fw-toc" aria-label="On this page">
       <a href="#scope"><span>00</span>Signal into noise</a>
       <a href="#runs"><span>01</span>Every run, against the wall</a>
@@ -15,7 +15,11 @@
       <a href="#pilot"><span>05</span>What moved the wall</a>
       <a href="#slack"><span>06</span>What dropping slack costs</a>
       <a href="#samplers"><span>07</span>Does the circuit earn its keep?</a>
-      <a href="#log"><span>08</span>Log and sources</a>
+      <a href="#search"><span>08</span>Searching for better weights</a>
+      <a href="#hardware"><span>09</span>On the hardware</a>
+      <a href="#valid"><span>10</span>Assignment, always valid</a>
+      <a href="#tolerant"><span>11</span>With error correction</a>
+      <a href="#log"><span>12</span>Log and sources</a>
     </nav>
   </div>
 
@@ -47,8 +51,8 @@
   <dl class="fw-facts">
     <div><dt>Hardware runs archived</dt><dd>252</dd><small>7 methods · 4 problems · 3 Heron chips</small></div>
     <div><dt>Inside the wall</dt><dd>115</dd><small>almost all VQE-family or qubit-efficient</small></div>
-    <div><dt>Feasible assignment answers</dt><dd>0 / 65</dd><small>every method, every size</small></div>
     <div><dt>Knapsack pb5, no slack</dt><dd>847 → 57</dd><small>two-qubit gates, compiled, same VQE depth</small></div>
+    <div><dt>Signal kept on hardware</dt><dd>0 → 27%</dd><small>pb5 shots back at zero after run and undo, section 09</small></div>
   </dl>
 </header>
 
@@ -133,14 +137,14 @@
 
 <section class="fw-sec" id="roadmap" aria-labelledby="fw-road-title">
   <header class="fw-sec-head"><span>04</span><div><h2 id="fw-road-title">The question and the plan</h2></div></header>
-  <blockquote class="fw-quote"><p>Can AI-guided search bring these circuits back inside the fidelity budget, first on today’s noisy hardware, then on error-corrected logical qubits?</p><footer>Success means a circuit that was past the wall coming back under it, with a hardware answer better than the uniform-random control. Not a claim of quantum advantage. The pilot has met the first half, in compiled circuits; the hardware half is still open.</footer></blockquote>
+  <blockquote class="fw-quote"><p>Can AI-guided search bring these circuits back inside the fidelity budget, first on today’s noisy hardware, then on error-corrected logical qubits?</p><footer>Success means a circuit that was past the wall coming back under it, with a hardware answer better than the uniform-random control. Not a claim of quantum advantage. Knapsack pb5 now meets both halves, with a catch: the trained circuit beats random guessing, but so does one with no entanglement.</footer></blockquote>
   <div class="fw-road" data-fw-road>
     <ol class="fw-road-track" role="tablist" aria-label="Phases">
       <li><button type="button" role="tab" data-phase="0" aria-selected="false"><i></i><span>Phase 1</span>Baseline</button></li>
-      <li><button type="button" role="tab" data-phase="1" aria-selected="true"><i></i><span>Phase 2</span>Circuit level</button></li>
+      <li><button type="button" role="tab" data-phase="1" aria-selected="false"><i></i><span>Phase 2</span>Circuit level</button></li>
       <li><button type="button" role="tab" data-phase="2" aria-selected="false"><i></i><span>Phase 3</span>Formulation level</button></li>
       <li><button type="button" role="tab" data-phase="3" aria-selected="false"><i></i><span>Phase 4</span>Fault tolerant</button></li>
-      <li><button type="button" role="tab" data-phase="4" aria-selected="false"><i></i><span>Phase 5</span>More problems</button></li>
+      <li><button type="button" role="tab" data-phase="4" aria-selected="true"><i></i><span>Phase 5</span>More problems</button></li>
     </ol>
     <div class="fw-road-panel" role="tabpanel" data-phase-panel aria-live="polite"></div>
   </div>
@@ -173,7 +177,7 @@
     <div class="fw-blind" data-blind-rows role="list"></div>
     <p class="fw-verdict is-ok" data-blind-note aria-live="polite"></p>
   </div>
-  <p class="fw-small">“Best of 5” solves five QUBOs and keeps the most profitable feasible answer, so it costs five runs. The original slack formulation has the true optimum as its lowest state by design; this one trades about 2% of quality for a far smaller circuit. On 23 held-out synthetic instances, 17 landed within 5% and 3 had no feasible answer, all of them with ten tight constraints. The weights came from a plain automated search, not a language model.</p>
+  <p class="fw-small">“Best of 5” solves five QUBOs and keeps the most profitable feasible answer, so it costs five runs. The original slack formulation has the true optimum as its lowest state by design; this one trades about 2% of quality for a far smaller circuit. On 23 held-out synthetic instances, 17 landed within 5% and 3 had no feasible answer, all of them with ten tight constraints. The weights came from a plain automated search, not a language model. Section 08 improves on them.</p>
 </section>
 
 <section class="fw-sec" id="samplers" aria-labelledby="fw-samplers-title">
@@ -200,11 +204,108 @@
   <p class="fw-small">Simulated with a simple depolarizing noise model and no readout error. Each bar on the right averages 40 runs on each of 23 instances. The entangled circuit is one line of CZ gates between two layers of rotations. Over all runs it beat the unentangled circuit of equal size by 0.70 points (95% interval 0.39 to 1.06), shrinking to about 0.2 at 18 and 20 qubits.</p>
 </section>
 
+<section class="fw-sec" id="search" aria-labelledby="fw-search-title">
+  <header class="fw-sec-head"><span>08</span><div><h2 id="fw-search-title">Searching for better penalty weights</h2><p>The pilot gave every constraint the same penalty strength, and failed when there were many tight ones. So we searched for a better formula. A language model (Claude Opus 5.5) proposed 13 over three rounds, and evolution tuned each one. As a control, evolution alone tuned one generic formula with the same total budget.</p></div></header>
+  <div class="fw-split">
+    <figure class="fw-panel" data-fw-search>
+      <h3>Mean gap to the optimum, best of 5 settings</h3>
+      <div class="fw-tabs" role="group" aria-label="Instances" style="margin-top:12px">
+        <button type="button" data-split="test" aria-pressed="true">180 unseen</button>
+        <button type="button" data-split="tight" aria-pressed="false">Ten tight constraints</button>
+        <button type="button" data-split="real" aria-pressed="false">12 real</button>
+      </div>
+      <div class="fw-bars" data-search-rows></div>
+      <figcaption data-search-note aria-live="polite"></figcaption>
+    </figure>
+    <div class="fw-notes">
+      <div><h3>What worked: pricing each constraint</h3><p>The winning formula weights each constraint by its shadow price: how much profit one more unit of that capacity would buy. The strength also depends on how many constraints there are.</p></div>
+      <div><h3>The failures are gone</h3><p>On the 180 unseen instances, cases with no feasible answer fell from 12 to 0, and the average gap from 8.4% to 1.4%.</p></div>
+      <div><h3>The language model is not the reason</h3><p>Evolution alone reached 1.7% with the same budget. The difference is within the uncertainty.</p></div>
+    </div>
+  </div>
+  <p class="fw-small">An answer that breaks a constraint counts as a 100% gap. Choices were made on separate validation instances, and the 180 test instances were opened only after they were frozen. Scores are exact classical solves of each QUBO, not quantum runs. “Best of 5” costs five runs; with a single setting, the new formula is not clearly better than the classical greedy rule. For pet6 and pet7 some solves hit the time limit, so their gaps may come from non-optimal solutions.</p>
+</section>
+
+<section class="fw-sec" id="hardware" aria-labelledby="fw-hw-title">
+  <header class="fw-sec-head"><span>09</span><div><h2 id="fw-hw-title">On the hardware</h2><p>On 19 December we ran 42 circuits on <i>ibm_kingston</i>, a Heron processor, with 2,000 shots each. The first question was whether the smaller circuit really keeps its signal.</p></div></header>
+  <div class="fw-two" id="mirror">
+    <figure class="fw-panel" data-fw-mirror>
+      <h3>Run it, then undo it</h3>
+      <p>pb5’s circuit followed by its inverse should return every qubit to zero. Share of shots that did.</p>
+      <div class="fw-bars" data-mirror-rows></div>
+      <figcaption>“Nothing run” measures the qubits straight away, so it shows readout error alone. After the 116-qubit circuit, 49.4% of bits were flipped. Pure noise would flip 50%.</figcaption>
+    </figure>
+    <figure class="fw-panel" data-fw-hw>
+      <h3>Do trained circuits beat guessing?</h3>
+      <p>Expected gap of the best of 1,000 shots, measured on hardware. Mean of 5 trained circuits per bar; lower is better.</p>
+      <div class="fw-tabs" role="group" aria-label="Instance">
+        <button type="button" data-hw="pb5" aria-pressed="true">pb5</button>
+        <button type="button" data-hw="pet4" aria-pressed="false">pet4</button>
+      </div>
+      <div class="fw-bars" data-hw-rows></div>
+      <figcaption>The 57-gate circuit has too many parameters for the benchmark’s training budget, so it samples much like random guessing, as it did in simulation. The 19-gate circuit clearly beats guessing. So does a circuit with no two-qubit gates, which a laptop can sample.</figcaption>
+    </figure>
+  </div>
+  <p class="fw-verdict"><b>The wall is closer than 770 gates.</b> For the 57-gate circuit, the estimate used on this page predicts a fidelity of 0.84. The undo test implies about 0.60 after correcting for readout. The estimate counts only two-qubit gate errors and leaves out idling, single-qubit gates and readout.</p>
+  <p class="fw-small">One device, one day, one job, 25 seconds of processor time, no error mitigation. The undo test doubles each circuit’s depth: 696 and 114 two-qubit gates. Circuits were trained in simulation and only sampled on hardware. The 19-gate circuits kept 73–93% of their intended pattern, the 57-gate ones 30–65%.</p>
+</section>
+
+<section class="fw-sec" id="valid" aria-labelledby="fw-valid-title">
+  <header class="fw-sec-head"><span>10</span><div><h2 id="fw-valid-title">Assignment, valid on every shot</h2><p>Section 03 showed why one-hot assignment never produced a valid answer. The fix is to let the circuit output any bits at all, and have a classical decoder turn them into a permutation. Nothing can be invalid.</p></div></header>
+  <dl class="fw-facts" style="margin:0 0 24px">
+    <div><dt>Valid answers</dt><dd>0 → 100%</dd><small>0 of 65 benchmark runs, now every shot</small></div>
+    <div><dt>Qubits, n = 12</dt><dd>144 → 33</dd><small>bits that number the permutations</small></div>
+    <div><dt>Two-qubit gates</dt><dd>82k+ → 32</dd><small>n = 12, benchmark’s QAOA runs against one line of CZ gates</small></div>
+    <div><dt>Kept on hardware</dt><dd>69–95%</dd><small>of the gain over random bits, 6 circuits on nug12 and tai12a</small></div>
+  </dl>
+  <div class="fw-split">
+    <div>
+      <figure class="fw-panel" data-fw-assign>
+        <h3>Gap to the best known answer</h3>
+        <p class="fw-small" style="margin-top:4px">Best of 1,000 shots, mean over 11 instances, simulated. Lower is better.</p>
+        <div class="fw-bars" data-assign-rows></div>
+        <figcaption>Training beats random bits on all 11 instances. The circuit without entanglement beats the entangled one on 10 of them.</figcaption>
+      </figure>
+      <details class="fw-details"><summary>Show all 11 instances</summary><div class="fw-table-wrap"><table class="fw-table" data-assign-table></table></div></details>
+    </div>
+    <div class="fw-notes">
+      <div><h3>Valid is not the same as good</h3><p>These instances are easy classically. A basic local search that swaps two locations at a time reaches the best known answer on all 11.</p></div>
+      <div><h3>Independent set: the decoder does the work</h3><p>The same idea gives valid independent sets too. But random bits through the decoder did as well as any trained circuit on all 7 instances, so the circuit adds nothing there.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="fw-sec" id="tolerant" aria-labelledby="fw-ft-title">
+  <header class="fw-sec-head"><span>11</span><div><h2 id="fw-ft-title">What it would cost with error correction</h2><p>Error-corrected machines remove the fidelity wall and charge for it in qubits and time. We estimated the bill for three QAOA layers on each knapsack instance, with and without slack qubits.</p></div></header>
+  <figure class="fw-panel" data-fw-ft>
+    <div class="fw-panel-top">
+      <div class="fw-key"><span class="k-paper">With slack qubits</span><span class="k-design">No slack</span></div>
+      <div class="fw-chips" role="group" aria-label="Physical error rate">
+        <button type="button" data-rate="e3" aria-pressed="true">Error rate 10⁻³</button>
+        <button type="button" data-rate="e4" aria-pressed="false">Error rate 10⁻⁴</button>
+      </div>
+    </div>
+    <svg class="fw-ft-svg" role="img" aria-label="Estimated physical qubits for each of 12 knapsack instances, with and without slack qubits, on a log axis. The same numbers are in the table below."></svg>
+    <figcaption>Estimated physical qubits for one 3-layer QAOA circuit. Point at a dot for T gates and time per shot.</figcaption>
+  </figure>
+  <details class="fw-details"><summary>Show the numbers at error rate 10⁻³</summary><div class="fw-table-wrap"><table class="fw-table" data-ft-table></table></div></details>
+  <div class="fw-notes">
+    <div><h3>Dropping slack still pays</h3><p>The median instance needs 3.5 times fewer T gates and 3 times fewer physical qubits. pb5 goes from about 276,000 qubits and 7.4 seconds per shot to 44,000 and 0.7.</p></div>
+    <div><h3>Out of reach today</h3><p>With the best logical T gate we found demonstrated, estimated fidelity drops to 0.1 after about 55 rotations. One layer of slack-free pb5 needs 230.</p></div>
+    <div><h3>A cost, not a promise</h3><p>These numbers say what the circuits cost to run. They do not show that three layers of QAOA would solve the problem.</p></div>
+  </div>
+  <p class="fw-small">Estimates are per shot and leave out training, decoding delays and extra routing. The sources for the model are listed below.</p>
+</section>
+
 <section class="fw-sec" id="log" aria-labelledby="fw-log-title">
-  <header class="fw-sec-head"><span>08</span><div><h2 id="fw-log-title">Log and sources</h2></div></header>
+  <header class="fw-sec-head"><span>12</span><div><h2 id="fw-log-title">Log and sources</h2></div></header>
   <div class="fw-log-grid">
     <ol class="fw-log">
-      <li class="is-now"><time>Next</time><h3>Hardware test</h3><p>Run the 57-gate pb5 circuit on IBM Heron against the uniform-random control and the classical samplers. Then try separate weights per constraint for the tight instances that still fail.</p></li>
+      <li class="is-now"><time>Next</time><h3>Find a case worth a quantum circuit</h3><p>So far, every circuit that beat guessing was matched by one without entanglement. Look for instances where entanglement helps, and repeat the hardware run on other days and devices.</p></li>
+      <li><time datetime="2026-12-19">19 Dec 2026</time><h3>Error-corrected costs estimated</h3><p>Dropping slack cuts the estimated physical qubits by a median factor of 3. Even one layer is still too deep for today’s logical gates.</p></li>
+      <li><time datetime="2026-12-19">19 Dec 2026</time><h3>First hardware run</h3><p>42 circuits on <i>ibm_kingston</i>. The 116-qubit pb5 circuit never came back from run-and-undo; the 20-qubit one did in 27% of shots. The fidelity estimate turned out too optimistic.</p></li>
+      <li><time datetime="2026-12-19">19 Dec 2026</time><h3>Assignment made always valid</h3><p>Decoding bits into permutations took feasible answers from 0 of 65 runs to every shot, with 33 qubits. Entanglement did not help.</p></li>
+      <li><time datetime="2026-12-19">19 Dec 2026</time><h3>Formulation search finished</h3><p>Weights built from shadow prices cut the average knapsack gap from 8.4% to 1.4% on 180 unseen instances. A language model proposed them, but evolution alone came close enough that we claim no edge for it.</p></li>
       <li><time datetime="2026-12-18">18 Dec 2026</time><h3>Entanglement tested, and not needed</h3><p>The entangled circuit beat an unentangled one on 21 of 23 held-out instances. Then a classical sampler with correlated bits tied with it from a good start, so we dropped the claim.</p></li>
       <li><time datetime="2026-12-18">18 Dec 2026</time><h3>Training audited</h3><p>At the benchmark’s budget, the 160-parameter circuit samples like random guessing. The fix was fewer parameters, not a different optimizer.</p></li>
       <li><time datetime="2026-12-18">18 Dec 2026</time><h3>Slack qubits dropped</h3><p>pb5 went from 847 to 57 gates and pet5 from 1,016 to 81. With penalty weights tuned blind, the new encoding’s best answer is within 2.8% of optimal on all 12 real instances.</p></li>
@@ -217,7 +318,8 @@
       <ul>
         <li>M. Sharma and H. C. Lau, “From circuits to hardware: benchmarking standard and qubit-efficient quantum optimization on real hardware”, <i>Quantum Sci. Technol.</i> <b>11</b>, 045029 (2026), <a href="https://doi.org/10.1088/2058-9565/ae94a4" target="_blank" rel="noopener">doi:10.1088/2058-9565/ae94a4</a>. The source of the hardware and recompilation numbers in sections 00 to 03.</li>
         <li>M. Sharma and H. C. Lau, “A comparative study of quantum optimization techniques for solving combinatorial optimization benchmark problems”, <a href="https://arxiv.org/abs/2503.12121" target="_blank" rel="noopener">arXiv:2503.12121</a> (2025). The earlier, simulator-only study.</li>
-        <li>Code, instances and archived results: <a href="https://github.com/SMU-Quantum/quantum-optimization-benchmarks" target="_blank" rel="noopener">SMU-Quantum/quantum-optimization-benchmarks</a>. The data behind these charts: <a href="{{ '/assets/data/fidelity-wall/fidelity-wall.json' | relative_url }}">fidelity-wall.json</a>. The pilot’s own scripts are not published yet.</li>
+        <li>Code, instances and archived results: <a href="https://github.com/SMU-Quantum/quantum-optimization-benchmarks" target="_blank" rel="noopener">SMU-Quantum/quantum-optimization-benchmarks</a>. The data behind these charts: <a href="{{ '/assets/data/fidelity-wall/fidelity-wall.json' | relative_url }}">fidelity-wall.json</a>. The scripts for the pilot and the follow-up are not published yet.</li>
+        <li>Error-correction model: logical T gate from Perlin et al., <i>PRX</i> <b>16</b>, 041048, <a href="https://arxiv.org/abs/2603.04584" target="_blank" rel="noopener">arXiv:2603.04584</a>; magic states from Litinski, <a href="https://arxiv.org/abs/1905.06903" target="_blank" rel="noopener">arXiv:1905.06903</a>; rotation synthesis from Kliuchnikov et al., <a href="https://arxiv.org/abs/2203.10064" target="_blank" rel="noopener">arXiv:2203.10064</a>.</li>
       </ul>
     </div>
   </div>

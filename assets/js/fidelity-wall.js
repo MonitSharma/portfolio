@@ -391,7 +391,7 @@
       $('[data-q-frac]', qap).innerHTML = lgFrac > -3 ? `${(10 ** lgFrac * 100).toFixed(1)}%` : `1 in ${pow(-lgFrac)}`;
       const m = Math.ceil(lgValid / Math.log10(2));
       const denseValid = 10 ** (lgValid - m * Math.log10(2));
-      $('[data-q-note]', qap).innerHTML = `The benchmark’s assignment instances have n = 10 and 12, so a random sampler, and a noisy circuit close to one, essentially never lands on a valid answer. A denser encoding that numbers the permutations directly needs only <b>${m} qubits</b> instead of ${n * n}, and ${(denseValid * 100).toFixed(0)}% of its bitstrings are valid. The catch is that its cost function picks up many-body terms, which cost gates of their own. Finding encodings that win on both counts is what phase 3 searches for.`;
+      $('[data-q-note]', qap).innerHTML = `The benchmark’s assignment instances have n = 10 and 12, so a random sampler, and a noisy circuit close to one, essentially never lands on a valid answer. A denser encoding that numbers the permutations directly needs only <b>${m} qubits</b> instead of ${n * n}, and ${(denseValid * 100).toFixed(0)}% of its bitstrings are valid. The catch is that its cost function picks up many-body terms, which cost gates of their own. Section 10 avoids that catch by decoding each shot classically instead of writing the cost as a circuit.`;
       drawOdds();
       showValid();
     };
@@ -405,10 +405,10 @@
   if (road) {
     const PHASES = [
       { k: 'Phase 1 · done', t: 'Baseline', p: 'The archived hardware runs from the benchmark, scored with one fidelity proxy and a matched random control. Everything later is measured against this.', d: [['Goal', 'A fixed scoreboard'], ['Scored by', 'Two-qubit gates, F<sub>est</sub>, feasibility and optimality gap'], ['Status', 'Done: 252 runs, published in QST 2026']] },
-      { k: 'Phase 2 · piloted', t: 'AI at the circuit level', p: 'Learned routing and synthesis, starting with IBM’s reinforcement-learning transpiler passes, on circuits whose problem gates already fit under the wall. The pilot found real but small savings: one of six circuits crossed the wall by compilation alone.', d: [['Goal', 'Move circuits from just past the wall to just inside it'], ['Scored by', 'Two-qubit gates and F<sub>est</sub> on the same backend, then hardware gap against the random control'], ['Status', 'Pilot done on six circuits, section 05. Hardware check pending']] },
-      { k: 'Phase 3 · started', t: 'AI at the formulation level', p: 'The first result is in: dropping slack qubits, with weights from a plain automated search, cut two knapsack circuits by more than 90%. The full version is an evolutionary loop in which a language model proposes penalty weights, slack encodings, QUBO reformulations and ansatz structures, in the style of FunSearch, with the benchmark pipeline scoring each proposal. This is the only route for circuits whose floor sits above the wall.', d: [['Goal', 'Lower the floor: fewer interactions, fewer variables'], ['Scored by', 'Gate count, F<sub>est</sub> and solution quality from the existing pipeline'], ['Status', 'Slack-free knapsack compiled and blind-tuned, sections 05 and 06. Language-model loop and assignment still to do']] },
-      { k: 'Phase 4 · planned', t: 'Fault-tolerant extension', p: 'Compile the best candidates to Clifford + T, estimate logical resources, and search for lower T-counts. The question changes from “how many two-qubit gates?” to “which instances fit a given logical error budget, and at what size?”', d: [['Goal', 'Know which instances become runnable with error correction'], ['Scored by', 'T-count, logical qubits and estimated logical error'], ['Status', 'Planned']] },
-      { k: 'Phase 5 · planned', t: 'More problems', p: 'Every problem enters the pipeline as a QUBO, so once the loop works, new problem classes plug into it without new machinery.', d: [['Goal', 'Check that the methods generalise'], ['Scored by', 'The same scoreboard'], ['Status', 'Planned']] },
+      { k: 'Phase 2 · done', t: 'AI at the circuit level', p: 'Learned routing and synthesis, starting with IBM’s reinforcement-learning transpiler passes, on circuits whose problem gates already fit under the wall. The savings were real but small: one of six circuits crossed the wall by compilation alone.', d: [['Goal', 'Move circuits from just past the wall to just inside it'], ['Scored by', 'Two-qubit gates and F<sub>est</sub> on the same backend'], ['Status', 'Done on six circuits, section 05']] },
+      { k: 'Phase 3 · first pass done', t: 'AI at the formulation level', p: 'Dropping slack qubits took two knapsack circuits under the wall. A language model then proposed 13 penalty formulas over three rounds, with evolution tuning each one. The best cut the average gap from 8.4% to 1.4%, but evolution on a generic formula did about as well.', d: [['Goal', 'Lower the floor: fewer interactions, fewer variables'], ['Scored by', 'Exact solves of each QUBO on sealed test instances'], ['Status', 'Knapsack and assignment done, sections 05, 06, 08 and 10. Hardware check in section 09']] },
+      { k: 'Phase 4 · first estimates', t: 'Fault-tolerant extension', p: 'Estimated what the same circuits cost on error-corrected machines. The smaller circuits stay cheaper there, but even one QAOA layer is beyond the logical gates demonstrated so far.', d: [['Goal', 'Know which instances become runnable with error correction'], ['Scored by', 'T gates, physical qubits and time per shot'], ['Status', 'Estimates done, section 11. No search for lower T-counts yet']] },
+      { k: 'Phase 5 · two problems done', t: 'More problems', p: 'Assignment and independent set now use decoders that turn any bitstring into a valid answer. That fixes feasibility. It has not shown a reason to use a quantum circuit.', d: [['Goal', 'Check that the methods generalise'], ['Scored by', 'Gap to the best known answer, against random bits through the same decoder'], ['Status', 'Done for assignment and independent set, section 10. Market share still to do']] },
     ];
     const panel = $('[data-phase-panel]', road);
     const btns = $$('[data-phase]', road);
@@ -426,7 +426,7 @@
         }
       });
     });
-    select(2);
+    select(4);
   }
 
   /* 05 What moved the wall ----------------------------------------------------- */
@@ -519,5 +519,88 @@
     };
     $$('[data-start]', sampFig).forEach(b => b.addEventListener('click', () => { press($$('[data-start]', sampFig), b); draw(b.dataset.start); }));
     draw('superpos');
+  }
+
+  /* 08 Searching for a better formulation --------------------------------------- */
+  const searchFig = $('[data-fw-search]');
+  if (searchFig) {
+    const N = { retuned: ['Pilot formula, retuned', 'is-ref'], greedy: ['Classical greedy', 'is-ref'], evolved: ['Evolution alone', 'is-classical'], agent: ['Language model + evolution', 'is-agent'] };
+    const NOTE = {
+      test: 'Language model against evolution alone: 0.26 points better, 95% interval 0.63 better to 0.10 worse. Too close to call.',
+      tight: '20 of the 180, the kind of instance the pilot failed on: ten constraints, each with room for a quarter of the items’ total weight.',
+      real: 'A small, secondary check. Evolution alone found no feasible answer for pb4, which alone adds 8.3 points to its mean; the language model’s formula beat it on 10 of 12.',
+    };
+    const draw = key => {
+      const S = data.search[key], ks = Object.keys(N);
+      bars($('[data-search-rows]', searchFig), ks.map(k => [N[k][0] + (S[k].bad ? ` <small>${S[k].bad} with no feasible answer</small>` : ''), S[k].gap, N[k][1]]), Math.max(...ks.map(k => S[k].gap)), v => `${v.toFixed(1)}%`);
+      $('[data-search-note]', searchFig).textContent = NOTE[key];
+    };
+    $$('[data-split]', searchFig).forEach(b => b.addEventListener('click', () => { press($$('[data-split]', searchFig), b); draw(b.dataset.split); }));
+    draw('test');
+  }
+
+  /* 09 On the hardware ----------------------------------------------------------- */
+  const mirrorFig = $('[data-fw-mirror]');
+  if (mirrorFig) {
+    const M = data.hardware.mirror, pc = v => (v ? `${(v * 100).toFixed(0)}%` : `0 of ${num(data.hardware.shots)}`), s = v => v / data.hardware.shots;
+    bars($('[data-mirror-rows]', mirrorFig), [
+      ['116 qubits, with slack: nothing run', s(M.slack116.readout), 'is-ref'], ['116 qubits, with slack: circuit and inverse', s(M.slack116.circuit), 'is-wall'],
+      ['20 qubits, no slack: nothing run', s(M.noslack20.readout), 'is-ref'], ['20 qubits, no slack: circuit and inverse', s(M.noslack20.circuit), 'is-agent'],
+    ], 1, pc);
+  }
+  const hwFig = $('[data-fw-hw]');
+  if (hwFig) {
+    const draw = key => {
+      const H = data.hardware.samplers[key];
+      bars($('[data-hw-rows]', hwFig), [['Uniform random', H.uniform, 'is-ref'], ['57 two-qubit gates', H.g57, 'is-quantum'], ['19 two-qubit gates', H.g19, 'is-quantum'], ['No two-qubit gates', H.g0, 'is-classical']], 8, v => `${v.toFixed(1)}%`);
+    };
+    $$('[data-hw]', hwFig).forEach(b => b.addEventListener('click', () => { press($$('[data-hw]', hwFig), b); draw(b.dataset.hw); }));
+    draw('pb5');
+  }
+
+  /* 10 Assignment, always valid --------------------------------------------------- */
+  const asgFig = $('[data-fw-assign]');
+  if (asgFig) {
+    const A = data.assignment, avg = k => A.reduce((s, r) => s + r[k], 0) / A.length;
+    bars($('[data-assign-rows]', asgFig), [['Random bits, same decoder', avg('uniform'), 'is-ref'], ['Trained, entangled', avg('cz'), 'is-quantum'], ['Trained, no entanglement', avg('product'), 'is-classical']], 40, v => `${v.toFixed(0)}%`);
+    $('[data-assign-table]').innerHTML = '<thead><tr><th scope="col">Instance</th><th scope="col">Random bits</th><th scope="col">Entangled</th><th scope="col">No entanglement</th></tr></thead><tbody>' +
+      A.map(r => `<tr><th scope="row">${esc(r.i)}</th>${['uniform', 'cz', 'product'].map(k => `<td>${r[k].toFixed(1)}%</td>`).join('')}</tr>`).join('') + '</tbody>';
+  }
+
+  /* 11 On error-corrected machines ------------------------------------------------- */
+  const ftFig = $('[data-fw-ft]');
+  if (ftFig) {
+    const svg = $('svg', ftFig), rows = [...data.ft].sort((a, b) => b.slack.e3[0] - a.slack.e3[0]);
+    const kq = v => `${num(v / 1000)}k`, sec = v => `${v < 1 ? v.toFixed(2) : v.toFixed(1)} s`;
+    let rate = 'e3';
+    const draw = () => {
+      svg.replaceChildren();
+      const W = Math.max(280, svg.clientWidth || 800), RH = 30, T = 8, L = 52, R = W - 48, B = T + rows.length * RH;
+      const lo = Math.log10(3000), hi = Math.log10(400000), x = v => L + ((Math.log10(v) - lo) / (hi - lo)) * (R - L);
+      svg.setAttribute('viewBox', `0 0 ${W} ${B + 38}`);
+      [10000, 100000].forEach(v => {
+        svg.append(el('line', { class: 'c-grid', x1: x(v), x2: x(v), y1: T, y2: B }));
+        svg.append(el('text', { class: 'c-tick', x: x(v), y: B + 16, 'text-anchor': 'middle' }, tickLabel(v)));
+      });
+      svg.append(el('text', { class: 'c-tick', x: R, y: B + 33, 'text-anchor': 'end' }, 'physical qubits (log)'));
+      rows.forEach((r, i) => {
+        const cy = T + i * RH + RH / 2, a = r.slack[rate], b = r.none[rate];
+        svg.append(el('text', { class: 'l-row', x: 0, y: cy + 4 }, r.i));
+        svg.append(el('line', { class: 'l-line', x1: x(b[0]), x2: x(a[0]), y1: cy, y2: cy }));
+        [['m-paper', a, r.slack.t, 'With slack'], ['m-design', b, r.none.t, 'No slack']].forEach(([cls, v, tg, name]) => {
+          const c = el('circle', { class: cls, cx: x(v[0]), cy, r: 6, tabindex: 0, 'aria-label': `${r.i}, ${name}: ${num(v[0])} physical qubits` });
+          const on = e => show(e, `<strong>${esc(r.i)} · ${name}</strong><br>${num(v[0])} physical qubits<br>${num(tg)} T gates · ${sec(v[1])} per shot`);
+          ['pointerenter', 'focus'].forEach(ev => c.addEventListener(ev, on));
+          ['pointerleave', 'blur'].forEach(ev => c.addEventListener(ev, hide));
+          svg.append(c);
+        });
+        svg.append(el('text', { class: 'c-tick', x: x(b[0]) - 11, y: cy + 4, 'text-anchor': 'end' }, kq(b[0])));
+        svg.append(el('text', { class: 'c-tick', x: x(a[0]) + 11, y: cy + 4 }, kq(a[0])));
+      });
+    };
+    $$('[data-rate]', ftFig).forEach(b => b.addEventListener('click', () => { press($$('[data-rate]', ftFig), b); rate = b.dataset.rate; draw(); }));
+    observe(svg, draw);
+    $('[data-ft-table]').innerHTML = '<thead><tr><th scope="col">Instance</th><th scope="col">T gates, slack</th><th scope="col">No slack</th><th scope="col">Qubits, slack</th><th scope="col">No slack</th><th scope="col">Time per shot, slack</th><th scope="col">No slack</th></tr></thead><tbody>' +
+      rows.map(r => `<tr><th scope="row">${esc(r.i)}</th>${[num(r.slack.t), num(r.none.t), num(r.slack.e3[0]), num(r.none.e3[0]), sec(r.slack.e3[1]), sec(r.none.e3[1])].map(v => `<td>${v}</td>`).join('')}</tr>`).join('') + '</tbody>';
   }
 })();

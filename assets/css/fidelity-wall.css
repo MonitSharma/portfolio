@@ -216,11 +216,11 @@
 .fw-quote p::after {content:'”'; color:var(--signal)}
 .fw-quote footer {max-width:66ch; margin-top:14px; font:15px/1.65 var(--serif); color:var(--muted)}
 .fw-road-track {position:relative; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin:0; padding:0; list-style:none}
-.fw-road-track::before {content:''; position:absolute; left:9%; right:9%; top:11px; height:2px; background:linear-gradient(90deg,var(--ink) 0 46%,var(--signal) 46% 54%,var(--line-strong) 54%)}
+.fw-road-track::before {content:''; position:absolute; left:9%; right:9%; top:11px; height:2px; background:var(--ink)}
 .fw-road-track button {position:relative; display:grid; justify-items:center; gap:2px; width:100%; padding:0 4px 12px; border:0; background:none; cursor:pointer; font:600 14px/1.3 var(--sans); color:var(--muted); text-align:center}
 .fw-road-track button i {width:24px; height:24px; margin-bottom:8px; border-radius:50%; border:2px solid var(--line-strong); background:var(--paper)}
 .fw-road-track li:nth-child(-n+2) i {border-color:var(--ink); background:var(--ink)}
-.fw-road-track li:nth-child(3) i {border-color:var(--signal); background:var(--paper); box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 12px var(--signal)}
+.fw-road-track li:nth-child(n+3) i {border-color:var(--signal); background:var(--paper); box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 12px var(--signal)}
 .fw-road-track button span {font:500 11.5px/1.3 var(--mono); color:var(--muted)}
 .fw-road-track button[aria-selected=true] {color:var(--ink)}
 .fw-road-track button[aria-selected=true]::after {content:''; position:absolute; left:20%; right:20%; bottom:0; height:3px; border-radius:2px; background:var(--ink)}
@@ -279,7 +279,18 @@
 .fw-bars u {display:block; height:100%; border-radius:2px; background:var(--vqe); transition:width .25s}
 .fw-bars .is-quantum u {background:var(--qe)} .fw-bars .is-ref u {background:var(--noise)}
 
-/* 08 Log and sources */
+.fw-bars .is-agent u {background:var(--signal)} .fw-bars .is-wall u {background:var(--wall)}
+.fw-bars small {margin-left:6px; font-size:12px; color:var(--wall)}
+
+/* 08-11 Follow-up results */
+.fw-panel+.fw-details {margin-top:12px}
+.fw-split {display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(20px,3vw,40px); align-items:start}
+.fw-split>.fw-notes {grid-template-columns:minmax(0,1fr); margin-top:0}
+.fw-panel-top {display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 20px}
+.fw-panel-top .fw-key {margin:0; align-items:center}
+.fw-ft-svg {margin-top:14px}
+
+/* 12 Log and sources */
 .fw-log-grid {display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:clamp(28px,5vw,64px); align-items:start}
 .fw-log {position:relative; margin:0; padding:0 0 0 22px; list-style:none}
 .fw-log::before {content:''; position:absolute; left:4px; top:6px; bottom:6px; width:2px; background:var(--line)}
@@ -298,11 +309,11 @@
 .fw-tip {position:fixed; left:0; top:0; z-index:50; max-width:280px; padding:8px 11px; border:1px solid var(--line-strong,#b9b2a5); border-radius:6px; background:var(--card,#fffdf8); color:var(--muted,#5e6662); box-shadow:0 10px 24px #17201d29; font:12.5px/1.5 'DM Sans',system-ui,sans-serif; pointer-events:none}
 .fw-tip strong {color:var(--ink,#17201d)}
 
-.fw.is-offline :is([data-fw-scope] .fw-scope-body,[data-fw-scope] .fw-scrub,[data-fw-runs],[data-fw-anatomy],[data-fw-ladder],[data-fw-pilot],.fw-details,[data-fw-blind],.fw-two) {display:none}
+.fw.is-offline :is([data-fw-scope] .fw-scope-body,[data-fw-scope] .fw-scrub,[data-fw-runs],[data-fw-anatomy],[data-fw-ladder],[data-fw-pilot],.fw-details,[data-fw-blind],.fw-two,[data-fw-search],[data-fw-assign],[data-fw-ft]) {display:none}
 
 @media (prefers-reduced-motion:reduce) {.fw-live i {animation:none} .fw-shots i,.fw-bar span,.fw-bar-wall,.b-q i,.b-g i,.fw-bars u {transition:none}}
 @media(max-width:900px) {
-  .fw-cover-row,.fw-scope-body,.fw-explorer-body,.fw-qap,.fw-road-panel,.fw-log-grid,.fw-notes,.fw-two {grid-template-columns:minmax(0,1fr)}
+  .fw-cover-row,.fw-scope-body,.fw-explorer-body,.fw-qap,.fw-road-panel,.fw-log-grid,.fw-notes,.fw-two,.fw-split {grid-template-columns:minmax(0,1fr)}
   .fw-card {position:static}
   .fw-facts,.fw-a-read {grid-template-columns:repeat(2,minmax(0,1fr))}
   .fw-facts>div:nth-child(3),.fw-a-read>div:nth-child(3) {padding-left:0; border-left:0}

@@ -2,9 +2,10 @@
 
 Reads the archived reviewer artifacts of the QST benchmark paper, and the pilot
 results in ai_pilot/results, from a local checkout of
-SMU-Quantum/quantum-optimization-benchmarks:
+SMU-Quantum/quantum-optimization-benchmarks, and the follow-up results (formulation
+search, IBM run, other problems, fault-tolerant estimates) from a fidelity-wall checkout:
 
-    python3 scripts/build_fidelity_wall_data.py ../../optim/quantum-optimization-benchmarks
+    python3 scripts/build_fidelity_wall_data.py ../../optim/quantum-optimization-benchmarks ../../optim/fidelity-wall
 """
 import csv
 import json
@@ -13,6 +14,7 @@ import sys
 from pathlib import Path
 
 repo = Path(sys.argv[1] if len(sys.argv) > 1 else "../../optim/quantum-optimization-benchmarks")
+follow = Path(sys.argv[2] if len(sys.argv) > 2 else "../../optim/fidelity-wall")
 extra = repo / "additional_experiment"
 pilot_dir = repo / "ai_pilot/results"
 out = Path(__file__).resolve().parent.parent / "assets/data/fidelity-wall/fidelity-wall.json"
@@ -102,6 +104,40 @@ for r in csv.DictReader(open(pilot_dir / "vqe_sim/controls_runs.csv")):
     train.setdefault((r["circuit"], r["optimizer"]), []).append(float(r["p_feasible"]))
 training = {f"{c}_{o}": round(mean(v), 3) for (c, o), v in train.items()}
 
+# Formulation search: mean best-of-5 gap (infeasible = 100%) and infeasible count per split, and on the tight 10-constraint group.
+rows = list(csv.DictReader(open(follow / "search/results/final_test.csv")))
+METHODS = {"retuned": "incumbent_5", "greedy": "greedy", "evolved": "control_5", "agent": "agent_5"}
+def score(sel):
+    return {"n": len(sel), **{k: {"gap": round(mean([float(r[c]) for r in sel]), 2), "bad": sum(float(r[c]) >= 100 for r in sel)} for k, c in METHODS.items()}}
+test = [r for r in rows if r["split"] == "test"]
+search = {"test": score(test), "tight": score([r for r in test if r["m"] == "10" and r["tight"] == "0.25"]), "real": score([r for r in rows if r["split"] == "real"])}
+
+# IBM run: mirror-test returns, and the gap of trained circuits on hardware (mean over the 5 training seeds).
+hw = json.load(open(follow / "hardware/results/analysis.json"))
+by = lambda a, b: [r for r in hw if r["label"].split("|")[:2] == [a, b]]
+hardware = {
+    "shots": 2000,
+    "mirror": {c: {"circuit": by("mirror", c)[0]["zeros"], "readout": by("zeros", c)[0]["zeros"], "flip": round(by("mirror", c)[0]["mean_bit_flip"], 3)} for c in ("slack116", "noslack20")},
+    "samplers": {i: {"uniform": round(by(i, "su2_budget")[0]["best_gap_uniform"], 2),
+                     **{k: round(mean([r["best_gap_hw"] for r in by(i, c)]), 2) for k, c in (("g57", "su2_budget"), ("g19", "cz_budget"), ("g0", "prod_budget"))}} for i in ("pb5", "pet4")},
+}
+
+# Assignment with every shot decoded to a permutation: gap of the best of 1,000 final shots, mean over runs, per instance.
+qap = {}
+for r in csv.DictReader(open(follow / "problems/results/test_runs.csv")):
+    if r["enc"] == "lehmer_s":
+        q = qap.setdefault(r["instance"], {"uniform": []})
+        q.setdefault(r["circuit"], []).append(float(r["final_best"]))
+        q["uniform"].append(float(r["ctrl_best_1000"]))
+assignment = [{"i": i, "cz": round(mean(q["cz"]), 1), "product": round(mean(q["product"]), 1), "uniform": round(mean(q["uniform"]), 1)} for i, q in qap.items()]
+
+# Error-corrected cost of 3-layer QAOA, with and without slack qubits, at two physical error rates.
+ft = {}
+for r in csv.DictReader(open(follow / "fault_tolerant/results/estimates.csv")):
+    if r["instance"] in {b["i"] for b in blind} and r["layers"] == "3":
+        ft.setdefault(r["instance"], {})["slack" if r["formulation"].startswith("slack") else "none"] = {
+            "t": int(r["t_gates"]), "e3": [int(r["physical_qubits_1e-3"]), float(r["seconds_per_shot_1e-3"])], "e4": [int(r["physical_qubits_1e-4"]), float(r["seconds_per_shot_1e-4"])]}
+
 data = {
     "source": "SMU-Quantum/quantum-optimization-benchmarks, additional_experiment (figure 4 data and QAOA compilation counterfactuals)",
     "wall": {"gates": WALL_GATES, "fidelity": 0.1},
@@ -113,6 +149,10 @@ data = {
     "blind": blind,
     "samplers": {"uniform": uniform, "rows": samplers},
     "training": training,
+    "search": search,
+    "hardware": hardware,
+    "assignment": assignment,
+    "ft": [{"i": i, **v} for i, v in ft.items()],
 }
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(data, separators=(",", ":")) + "\n")
