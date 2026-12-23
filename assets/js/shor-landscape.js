@@ -11,6 +11,8 @@
   const yearOut = root.querySelector('[data-landscape-year-out]');
   const play = root.querySelector('[data-landscape-play]');
   const allOurs = root.querySelector('[data-landscape-all-ours]');
+  const scOursBox = root.querySelector('[data-landscape-shor-cuts]');
+  const scLegend = root.querySelector('[data-landscape-sc-legend]');
   const variantsBox = root.querySelector('[data-landscape-variants]');
   const seriesOf = id => data.series.find(x => x.id === id);
   const chips = root.querySelector('[data-landscape-families]');
@@ -71,6 +73,10 @@
   }));
   yearInput.addEventListener('input', () => { stop(); year = Number(yearInput.value); draw(); });
   allOurs.addEventListener('change', draw);
+  if (scOursBox) scOursBox.addEventListener('change', () => {
+    if (scLegend) scLegend.hidden = !scOursBox.checked;
+    draw();
+  });
   variantsBox.addEventListener('change', draw);
   const stop = () => { clearInterval(timer); timer = null; play.textContent = 'Play ▸'; play.setAttribute('aria-pressed', 'false'); };
   play.addEventListener('click', () => {
@@ -98,9 +104,10 @@
       inspector.innerHTML = `<p class="shor-detail-kicker">How to read it</p><h4>Lower and further left is cheaper</h4><p>Each dot is one published estimate. Lines join operating points from the same paper under the same assumptions. ▽ marks a runtime budget (“at most”). Each blue star is one of our projections, with an arrow from its comparison point. Click any mark for its assumptions and source.</p>`;
       return;
     }
-    const ours = item.kind === 'ours';
+    const ours = item.kind === 'ours' || item.kind === 'sc_ours';
+    const isSC = item.kind === 'sc_ours';
     inspector.innerHTML = `
-      <p class="shor-detail-kicker">${ours ? 'This work · conditional scenario' : `${esc(famName(item.family))} · ${item.year}${item.series ? ` · ${esc(seriesOf(item.series).note)}` : ''}`}</p>
+      <p class="shor-detail-kicker${isSC ? ' is-sc-kicker' : ''}">${isSC ? 'Dec 2026 + Shor Cuts · conditional scenario' : ours ? 'This work · conditional scenario' : `${esc(famName(item.family))} · ${item.year}${item.series ? ` · ${esc(seriesOf(item.series).note)}` : ''}`}</p>
       <h4>${esc(item.name)}</h4>
       ${ours ? `<p class="ls-circuit">${esc(item.circuit)}</p>` : ''}
       <dl>
@@ -162,6 +169,7 @@
     }
     const showOurs = year >= 2026;
     const ours = showOurs ? data.ours.filter(o => !hidden.has(o.family) && (allOurs.checked || o.headline) && inside(o.qubits, o.days)) : [];
+    const scOurs = (showOurs && scOursBox?.checked && data.shor_cuts_ours) ? data.shor_cuts_ours.filter(o => !hidden.has(o.family) && inside(o.qubits, o.days)) : [];
 
     // Trade-off lines: one per paper, through its operating points in qubit order.
     for (const sr of data.series) {
@@ -173,6 +181,9 @@
     const marker = el('marker', { id: 'ls-arrow', viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
     marker.append(el('path', { d: 'M0 0L8 4L0 8Z', class: 'ls-arrowhead' }));
     defs.append(marker);
+    const markerSC = el('marker', { id: 'ls-arrow-sc', viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
+    markerSC.append(el('path', { d: 'M0 0L8 4L0 8Z', class: 'ls-arrowhead-sc' }));
+    defs.append(markerSC);
     for (const o of ours) {
       const active = pinned?.id === o.id;
       const [ax, ay, bx, by] = [px(o.ref_qubits), py(o.ref_days), px(o.qubits), py(o.days)];
@@ -182,6 +193,14 @@
       plot.append(el('circle', { cx: ax, cy: ay, r: 3.5, class: `ls-refmark${active ? ' is-active' : ''}`, 'data-key': o.id }));
       if (len > 14) plot.append(el('line', { x1: ax, y1: ay, x2: ex, y2: ey, class: `ls-pair${active ? ' is-active' : ''}`, 'marker-end': 'url(#ls-arrow)', 'data-key': o.id }));
     }
+    for (const o of scOurs) {
+      const active = pinned?.id === o.id;
+      const [ax, ay, bx, by] = [px(o.ref_qubits), py(o.ref_days), px(o.qubits), py(o.days)];
+      const len = Math.hypot(bx - ax, by - ay) || 1;
+      const ex = bx - (bx - ax) / len * 10, ey = by - (by - ay) / len * 10;
+      plot.append(el('circle', { cx: ax, cy: ay, r: 3.2, class: `ls-refmark-sc${active ? ' is-active' : ''}`, 'data-key': o.id }));
+      if (len > 12) plot.append(el('line', { x1: ax, y1: ay, x2: ex, y2: ey, class: `ls-pair ls-pair-sc${active ? ' is-active' : ''}`, 'marker-end': 'url(#ls-arrow-sc)', 'data-key': o.id }));
+    }
 
     const placed = []; // label boxes and mark boxes for collision checks
     const marks = [];
@@ -190,7 +209,7 @@
       node.setAttribute('role', 'button');
       node.setAttribute('aria-label', `${item.name}: ${qfull(item.qubits)} physical qubits, ${item.time}`);
       node.classList.toggle('is-pinned', pinned?.id === item.id);
-      const html = () => item.kind === 'ours'
+      const html = () => (item.kind === 'ours' || item.kind === 'sc_ours')
         ? `<strong>${esc(item.name)}</strong><br>${qfull(item.qubits)} qubits · ${esc(item.time)}<br><span>vs. ${esc(item.ref_label)}</span>`
         : `<strong>${esc(item.name)} (${item.year})</strong><br>${qfull(item.qubits)} qubits · ${esc(item.time)}<br><span>${esc(item.assumptions)}</span>`;
       const key = item.series || item.id;
@@ -223,12 +242,22 @@
       addMark(it, g);
       items.push(it);
     }
+    for (const o of scOurs) {
+      const it = { ...o, kind: 'sc_ours', x: px(o.qubits), y: py(o.days) };
+      const g = el('g', { class: 'ls-mark ls-ours ls-sc-ours', transform: `translate(${it.x} ${it.y})` });
+      g.append(el('circle', { r: 14, class: 'ls-hit' }));
+      const star = [];
+      for (let k = 0; k < 10; k++) { const r = k % 2 ? 3.8 : 9, a = -Math.PI / 2 + k * Math.PI / 5; star.push(`${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`); }
+      g.append(el('path', { d: `M${star.join('L')}Z`, class: 'ls-star ls-star-sc' }));
+      addMark(it, g);
+      items.push(it);
+    }
 
     // Greedy label placement: try eight positions around each labelled mark.
     const fontW = narrow ? 5.6 : 6.4;
     const seriesLabelled = new Set();
     const wanted = items.filter(it => {
-      if (it.kind === 'ours') return it.headline;
+      if (it.kind === 'ours' || it.kind === 'sc_ours') return it.headline;
       if (it.series) {
         if (seriesLabelled.has(it.series)) return false;
         const pts = items.filter(i => i.series === it.series).sort((a, b) => b.days - a.days);
@@ -246,7 +275,7 @@
     const overlaps = b => [...placed, ...marks].some(o => b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y);
     const within = b => b.x >= m.l + 2 && b.x + b.w <= W - m.r - 2 && b.y >= m.t && b.y + b.h <= H - m.b - 2;
     for (const it of wanted) {
-      let line1 = it.kind === 'ours' ? `Ours · ${it.name.replace('Our ', '').replace(' scenario', '')}` : `${it.name} ’${String(it.year).slice(2)}`;
+      let line1 = it.kind === 'sc_ours' ? it.name.replace('+ Shor Cuts · ', '+SC · ') : it.kind === 'ours' ? `Ours · ${it.name.replace('Our ', '').replace(' scenario', '')}` : `${it.name} ’${String(it.year).slice(2)}`;
       let line2 = `${qfmt(it.qubits)} · ${it.time.replace(/ \(.*\)/, '')}`;
       if (it.series && it.id !== pinned?.id) {
         const pts = items.filter(i => i.series === it.series).sort((a, b) => a.qubits - b.qubits);

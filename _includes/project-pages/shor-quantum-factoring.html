@@ -12,8 +12,20 @@
     <div class="shor-cover-copy">
       <h1>Fewer gates for <span>Shor’s algorithm.</span></h1>
       <p class="shor-intro">Most of Shor’s algorithm is arithmetic. We make that arithmetic cheaper by sharing table lookups and keeping useful intermediate results.</p>
-      <p class="shor-cover-finding">Our RSA-2048 circuits use fewer Toffoli gates per factoring than a serial reference retuned at each logical-qubit budget.</p>
-      <dl class="shor-cover-stats">
+      <p class="shor-cover-finding" data-cover-finding="shor-cuts">Combining our shared-lookup circuits with <em>Shor Cuts</em> (Dec 2026) pushes RSA-2048 below <strong>0.6B Toffolis</strong>, cuts the &lt;1M-qubit Surface Code runtime to <strong>1.44 days</strong>, and drops the first sub-billion circuit by 466 qubits.</p>
+      <p class="shor-cover-finding" data-cover-finding="paper" hidden>Our RSA-2048 circuits use fewer Toffoli gates per factoring than a serial reference retuned at each logical-qubit budget.</p>
+      <div class="shor-cover-toggle-row">
+        <div class="shor-segmented" role="group" aria-label="Headline results view" data-cover-mode>
+          <button type="button" data-mode="shor-cuts" aria-pressed="true">+ Shor Cuts (Dec 2026)</button>
+          <button type="button" data-mode="paper" aria-pressed="false">Paper only (Nov 2026)</button>
+        </div>
+      </div>
+      <dl class="shor-cover-stats is-sc" data-cover-stats="shor-cuts">
+        <div><dt>1,455 qubits · &lt;1M phys Q</dt><dd>2.24B</dd><dd class="shor-stat-note">1.44 days SC · s = 8, k = 3</dd></div>
+        <div><dt>1,892 qubits · first &lt;1B</dt><dd>0.99B</dd><dd class="shor-stat-note">466 fewer Q · s = 5, k = 11</dd></div>
+        <div><dt>2,965 qubits · sub-0.6B</dt><dd>0.58B</dd><dd class="shor-stat-note">11.1 h SC · s = 3, k = 37</dd></div>
+      </dl>
+      <dl class="shor-cover-stats" data-cover-stats="paper" hidden>
         {% assign cover_rows = shor_results.equal_budget | where: 'cover', true %}
         {% for row in cover_rows %}
         <div><dt>{{ row.qubits | slice: 0, 1 }},{{ row.qubits | slice: 1, 3 }} qubits</dt><dd>{{ row.change_best | abs }}%</dd><dd class="shor-stat-note">{{ row.tfact | divided_by: 1000000000.0 | round: 4 }}B Toffolis · s = {{ row.s }}</dd></div>
@@ -45,13 +57,13 @@
     </figure>
   </div>
   <div class="shor-paper-record">
-    <p><cite>{{ shor_paper.title | escape }}</cite> · Results revised 27 November 2026</p>
+    <p><cite>{{ shor_paper.title | escape }}</cite> · Paper revised 27 November 2026 · <a class="shor-link" href="#shor-cuts">+ Shor Cuts follow-up (23 December 2026)</a></p>
     <div class="shor-paper-links">
       <a class="shor-link" href="{{ shor_pdf.url | escape }}" target="_blank" rel="noopener">Read the arXiv preprint (PDF) ↗</a>
       <a class="shor-link" href="{{ shor_blog.url | escape }}" target="_blank" rel="noopener">Read the blog ↗</a>
     </div>
   </div>
-  <nav class="shor-contents" aria-label="On this page"><a href="#arithmetic">The circuit</a><a href="#equal-budget">Same budget</a><a href="#construction-path">Step by step</a><a href="#landscape">The landscape</a><a href="#hardware-estimates">Hardware</a></nav>
+  <nav class="shor-contents" aria-label="On this page"><a href="#arithmetic">The circuit</a><a href="#equal-budget">Same budget</a><a href="#construction-path">Step by step</a><a href="#landscape">The landscape</a><a href="#hardware-estimates">Hardware</a><a href="#shor-cuts">+ Shor Cuts (Dec 2026)</a></nav>
 </header>
 
 <section class="shor-section" id="arithmetic" aria-labelledby="shor-arithmetic-title">
@@ -90,6 +102,7 @@
 </section>
 
 <script type="application/json" data-shor-results>{{ shor_results | jsonify }}</script>
+<script type="application/json" data-shor-cuts>{{ site.data.shor_cuts | jsonify }}</script>
 
 <section class="shor-section" id="equal-budget" aria-labelledby="shor-budget-title">
   <div class="shor-section-heading"><span class="shor-section-index">02</span><h2 id="shor-budget-title">What changes at the same qubit budget?</h2></div>
@@ -98,16 +111,25 @@
   <figure class="shor-viz" data-budget-chart>
     <div class="shor-viz-toolbar">
       <div class="shor-segmented" role="group" aria-label="Compare against" data-comparator></div>
-      <label class="shor-viz-check"><input type="checkbox" data-show-path> Show every scored circuit</label>
+      <div class="shor-viz-checks">
+        <label class="shor-viz-check"><input type="checkbox" data-show-path> Show every scored circuit</label>
+        <label class="shor-viz-check is-sc-check"><input type="checkbox" data-show-shor-cuts checked> Overlay + Shor Cuts (Dec 2026)</label>
+        <div class="shor-segmented shor-sc-mini" role="group" aria-label="Shor Cuts key regime" data-sc-regime>
+          <button type="button" data-regime="fips" aria-pressed="true">FIPS m = 1016</button>
+          <button type="button" data-regime="general" aria-pressed="false">General m = 1024</button>
+        </div>
+      </div>
     </div>
     <div class="shor-viz-body">
       <div class="shor-viz-stage">
         <svg role="img" aria-label="Projected Toffoli gates per RSA-2048 factoring at each logical-qubit budget, with a logarithmic gate-count axis."></svg>
         <div class="shor-viz-legend" aria-hidden="true">
-          <span><i class="lg-ours"></i>This work (benchmark counts)</span>
+          <span><i class="lg-ours"></i>This work (Nov 2026)</span>
           <span><i class="lg-ablation"></i>Single-prime circuit</span>
           <span><i class="lg-ref"></i>Selected comparator</span>
           <span><i class="lg-published"></i>Published configuration</span>
+          <span class="lg-sc-item" data-sc-legend><i class="lg-sc"></i>+ Shor Cuts combined (Dec 2026)</span>
+          <span class="lg-sc-item" data-sc-legend><i class="lg-sc-standalone"></i>Shor Cuts standalone</span>
         </div>
       </div>
       <div class="shor-viz-detail" data-budget-detail aria-live="polite"></div>
@@ -196,6 +218,7 @@
       <div class="ls-toggles">
         <label class="shor-viz-check"><input type="checkbox" data-landscape-variants> Alternative operating points</label>
         <label class="shor-viz-check"><input type="checkbox" data-landscape-all-ours> All eight of our scenarios</label>
+        <label class="shor-viz-check is-sc-check"><input type="checkbox" data-landscape-shor-cuts checked> Dec 2026 + Shor Cuts scenarios</label>
       </div>
     </div>
     <div class="shor-viz-body">
@@ -205,7 +228,8 @@
           <span><i class="lg-ls-dot"></i>Published estimate</span>
           <span><i class="lg-ls-line"></i>One paper’s trade-off</span>
           <span><i class="lg-ls-bound"></i>Runtime budget (“at most”)</span>
-          <span><i class="lg-ls-star">★</i>This work (conditional)</span>
+          <span><i class="lg-ls-star">★</i>This work (Nov 2026)</span>
+          <span data-landscape-sc-legend><i class="lg-ls-star-sc">★</i>+ Shor Cuts (Dec 2026)</span>
           <span><i class="lg-ls-ref"></i>→ from its reference</span>
           <span data-landscape-count></span>
         </div>
@@ -272,7 +296,13 @@
   <figure class="shor-viz shor-arch" data-arch-chart>
     <div class="shor-viz-toolbar">
       <div class="shor-segmented" role="group" aria-label="Architecture" data-arch-choice></div>
-      <label class="shor-viz-check"><input type="checkbox" data-arch-sort> Fastest first</label>
+      <div class="shor-viz-checks">
+        <div class="shor-segmented shor-sc-mini" role="group" aria-label="Circuit set" data-arch-era>
+          <button type="button" data-era="shor-cuts" aria-pressed="true">+ Shor Cuts (Dec 2026)</button>
+          <button type="button" data-era="paper" aria-pressed="false">Paper only (Nov 2026)</button>
+        </div>
+        <label class="shor-viz-check"><input type="checkbox" data-arch-sort> Fastest first</label>
+      </div>
     </div>
     <p class="shor-arch-summary" data-arch-summary aria-live="polite"></p>
     <div class="shor-arch-head" aria-hidden="true"><span>Circuit</span><span>Runtime ÷ tuned reference (line = 1×)</span><span>Per factoring</span></div>
@@ -286,8 +316,8 @@
   </figure>
 
   <div class="shor-runtime-summary">
-    <div><h3>Surface code · 16.2 hours at 3.18M qubits</h3><p>The 1,450-logical-qubit circuit takes <strong>2.66 days</strong> on 997,192 physical qubits versus 3.10 days for the reconstructed reference. The 2,925-logical-qubit circuit takes <strong>16.2 hours</strong> with a larger processor. The smallest projected spacetime is 1.84 million qubit-days at 1,861 logical qubits.</p></div>
-    <div><h3>Neutral atoms · two processor trade-offs</h3><p>Within the published 1,480-logical-qubit memory, the best balanced-processor candidate takes <strong>29.3 years</strong> versus 25.4 for its tuned reference. The best space-efficient candidate takes <strong>91.7 years</strong> versus 109.5.</p></div>
+    <div><h3>Surface code · 11.1 hours (1.44 days under 1M Q)</h3><p>With <em>Shor Cuts</em> + re-optimized <em>k = 3</em>, the 1,455-logical-qubit circuit takes <strong>1.44 days</strong> on 999,552 physical qubits (down from 2.66 days in our Nov paper and 3.10 days for the reference). At 2,892 logical qubits, runtime drops to <strong>11.1 hours</strong> (down from 16.2 hours).</p></div>
+    <div><h3>Neutral atoms · now 46% faster within LP24</h3><p>In our Nov paper, the best LP24-fitting balanced neutral-atom circuit took 29.3 years (+15% vs. the 25.4-year tuned reference). Re-investing freed qubits into <em>k = 3</em> (1,455 Q) drops balanced runtime to <strong>13.67 years</strong> (−46% vs. reference) and space-efficient runtime to <strong>76.1 years</strong> (down from 91.7).</p></div>
   </div>
 
   <div class="shor-comparison-wrap shor-transfers">
@@ -301,9 +331,121 @@
   </div>
 
   <p class="shor-chart-intro">These are hardware projections. <a class="shor-link" href="#landscape">See every scenario beside the published estimates ↑</a></p>
+</section>
+
+<section class="shor-section shor-sc-section" id="shor-cuts" aria-labelledby="shor-cuts-title">
+  <div class="shor-section-heading"><span class="shor-section-index">06</span><h2 id="shor-cuts-title">Combining with <em>Shor Cuts</em> <span class="shor-sc-tag">December 2026 follow-up</span></h2></div>
+  <p class="shor-section-lede">Our paper lowers the cost of <strong>each quantum run</strong>. In December 2026, Alice &amp; Bob’s <a class="shor-link" href="https://arxiv.org/abs/2612.28634" target="_blank" rel="noopener"><em>Shor Cuts</em> (Chailloux et al.) ↗</a> introduced three complementary techniques: an 18-qubit phase-gradient output register, smarter classical post-processing (<em>multilog</em>) that cuts expected runs from roughly <em>s + 1</em> to nearly <em>s</em>, and an 8-bit pre-processing shortcut for FIPS 186-5 keys. Appendix B of their paper tested 6 of our low-qubit circuits (below 1,500 Q). We extended the combination across our <strong>entire 42-circuit frontier</strong> and built <strong>7 newly re-optimized circuits</strong> (84 verified RSA-2048 evaluations in total).</p>
+
+  <div class="shor-sc-pillars">
+    <div>
+      <span class="shor-figure-number">01 · Unexplored regime</span>
+      <h3>Biggest shot savings were at s = 3, 4, 5</h3>
+      <p>Saving one run out of 15 only trims ~6%. Saving one run out of 4 in our sub-billion circuits cuts expected Toffolis by <strong>25%</strong>—even with zero FIPS key assumptions.</p>
+    </div>
+    <div>
+      <span class="shor-figure-number">02 · Re-investing freed qubits</span>
+      <h3>7 new higher-k circuits</h3>
+      <p>Replacing the 33–37 bit accumulator with an 18-qubit phase register frees 25–35 qubits. Spending them on wider lookup sharing (<em>k = 2 → 3</em>, <em>10 → 11</em>, <em>37 → 39</em>) pushes runtimes and thresholds much further.</p>
+    </div>
+    <div>
+      <span class="shor-figure-number">03 · Two regimes kept separate</span>
+      <h3>General RSA-2048 vs. FIPS 186-5</h3>
+      <p>We evaluate both general RSA-2048 (<em>m = 1024</em>, no key-format assumption) and deployed FIPS 186-5 keys (<em>m = 1016</em>). Almost all of the speedup holds in both.</p>
+    </div>
+  </div>
+
+  <div class="shor-sc-waterfall" data-sc-waterfall>
+    <div class="shor-sc-table-head">
+      <div class="shor-figure-heading">
+        <h3>How the gate count drops, step by step</h3>
+        <p>From Gidney 2025 to our November paper to the December combined frontier.</p>
+      </div>
+      <div class="shor-segmented" role="group" aria-label="Waterfall operating point" data-wf-choice>
+        <button type="button" data-wf="sub1m" aria-pressed="true">&lt;1M phys Q (~1,450 Q)</button>
+        <button type="button" data-wf="sub1b" aria-pressed="false">Sub-1B (~1,900 Q)</button>
+        <button type="button" data-wf="minT" aria-pressed="false">Minimum gates (~3,000 Q)</button>
+      </div>
+    </div>
+    <div class="shor-wf-bars" data-wf-bars></div>
+  </div>
+
+  <div class="shor-sc-shots">
+    <div class="shor-figure-heading">
+      <h3>Why the sub-billion regime gained the most</h3>
+      <p>Expected shot reduction from multilog post-processing (<em>s + 1</em> → simulated mean shots, 2³⁰ classical ops).</p>
+    </div>
+    <div class="shor-shots-chart" data-shot-savings-chart role="list" aria-label="Multilog shot savings by s"></div>
+    <p class="shor-ablation-note">Highlighted rows (<strong>s = 3, 4, 5</strong>) were not simulated in Chailloux et al. Table 1. Our Monte Carlo simulations match all six tested published points within ~1 SE and show <strong>25.0%, 20.0% and 16.6%</strong> shot savings in our high-<em>k</em> regime.</p>
+  </div>
+
+  <div class="shor-sc-table-head">
+    <div class="shor-figure-heading">
+      <h3>Combined RSA-2048 milestones</h3>
+      <p>Verified under unmodified <code>rsabench v2.4</code> accounting (<code>N_PHI = 18</code>). Switch between FIPS 186-5 and general RSA-2048.</p>
+    </div>
+    <div class="shor-segmented" role="group" aria-label="Milestone table regime" data-sc-table-regime>
+      <button type="button" data-regime="fips" aria-pressed="true">Deployed FIPS 186-5 (m = 1016)</button>
+      <button type="button" data-regime="general" aria-pressed="false">General RSA-2048 (m = 1024)</button>
+    </div>
+  </div>
+
+  <div class="shor-comparison-wrap">
+    <table class="shor-comparison shor-sc-table" data-sc-milestones>
+      <caption>Comparison of key RSA-2048 operating points. Asterisk (*) on s = 20 denotes a lower bound (≥ 20.94 shots) where 26.6% of trials exceed s + 1 shots under the 2³⁰ budget; s = 18 uses Chailloux et al.’s exact 18.475 shots.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Milestone</th>
+          <th scope="col">Previous benchmark</th>
+          <th scope="col">Combined circuit</th>
+          <th scope="col">Toffolis / factoring</th>
+          <th scope="col">Surface Code</th>
+          <th scope="col">LDPC-Cat / Pinnacle</th>
+        </tr>
+      </thead>
+      <tbody data-sc-milestones-body></tbody>
+    </table>
+  </div>
+
+  <div class="shor-runtime-summary">
+    <div>
+      <h3>Under 1 million physical qubits · 1.44 days</h3>
+      <p>Re-investing the qubits freed at <em>s = 8</em> into <em>k = 3</em> (<code>1,455 Q</code>, <strong>999,552 physical qubits</strong>) cuts Surface Code runtime from <strong>2.66 days → 1.44 days</strong> (1.44 megaqubit-days, −52.6% vs. Gidney 2025). On Cain et al.’s balanced neutral-atom processor (LP24 memory), runtime drops from 29.3 years to <strong>13.67 years</strong>—now 46% faster than the tuned reference.</p>
+    </div>
+    <div>
+      <h3>Sub-1B threshold drops 466 qubits · sub-0.6B floor</h3>
+      <p>The first circuit below 1 billion Toffolis drops from 2,358 Q to <strong>1,892 Q</strong> (<code>0.9925B</code> FIPS; <code>1,933 Q / 0.9850B</code> general). At the top end, <code>s = 3</code> reaches <strong>0.5794B</strong> at 2,965 Q (<code>0.5887B</code> general) and <strong>0.5747B</strong> at 3,017 Q, projecting <strong>11.1 hours</strong> on Surface Code and <strong>9.4 hours</strong> on LDPC-Cat.</p>
+    </div>
+  </div>
+
+  <details class="technical-record shor-sources">
+    <summary>Full December 2026 figures, caveats, and dataset <span aria-hidden="true">+</span></summary>
+    <div class="technical-content">
+      <div class="shor-sc-fig-grid">
+        <figure class="project-media shor-paper-figure">
+          <a class="media-link" href="{{ shor_assets | append: 'shor-cuts-fig1.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ shor_assets | append: 'shor-cuts-fig1.png' | relative_url }}" loading="lazy" decoding="async" alt="Combined RSA-2048 factoring frontier from 1,201 to 3,017 logical qubits combining Shared Lookups and Lazy Residues with Shor Cuts."></a>
+          <figcaption><p><strong>Fig. 1.</strong> Combined logical frontier (1,201–3,017 Q) for FIPS 186-5 and General RSA-2048 vs. our Nov 2026 frontier and Shor Cuts standalone.</p></figcaption>
+        </figure>
+        <figure class="project-media shor-paper-figure">
+          <a class="media-link" href="{{ shor_assets | append: 'shor-cuts-fig2.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ shor_assets | append: 'shor-cuts-fig2.png' | relative_url }}" loading="lazy" decoding="async" alt="Cross-architecture hardware landscape showing physical qubits vs. runtime before and after combining with Shor Cuts."></a>
+          <figcaption><p><strong>Fig. 2.</strong> Five-architecture hardware projections (Surface Code, LDPC-Cat, Pinnacle 1.0, Cain Balanced &amp; Space-Efficient) before and after Shor Cuts.</p></figcaption>
+        </figure>
+        <figure class="project-media shor-paper-figure">
+          <a class="media-link" href="{{ shor_assets | append: 'shor-cuts-fig3.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ shor_assets | append: 'shor-cuts-fig3.png' | relative_url }}" loading="lazy" decoding="async" alt="Multilog post-processing shot counts and relative Toffoli savings across s = 3 to 18."></a>
+          <figcaption><p><strong>Fig. 3.</strong> Multilog post-processing validation against Chailloux et al. Table 1 and extension to <em>s = 3, 4, 5</em>.</p></figcaption>
+        </figure>
+        <figure class="project-media shor-paper-figure">
+          <a class="media-link" href="{{ shor_assets | append: 'shor-cuts-fig4.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ shor_assets | append: 'shor-cuts-fig4.png' | relative_url }}" loading="lazy" decoding="async" alt="Stage-by-stage ablation waterfall across four milestone footprints."></a>
+          <figcaption><p><strong>Fig. 4.</strong> Stage-by-stage Toffoli reduction from Gidney 2025 through Shared Lookups &amp; Lazy Residues to the combined Shor Cuts frontier.</p></figcaption>
+        </figure>
+      </div>
+      <p><strong>Scope &amp; caveats.</strong> Preparing the 18-qubit phase-gradient state once per shot is uncosted (~tens of Toffolis vs. &gt;1.4 × 10⁸ Toffolis/shot, &lt;10⁻⁶ relative). Multilog post-processing assumes up to 2³⁰ classical operations per factoring attempt. All 36 unique circuit files passed phase-kickback verification on 32-bit and 330-bit instances and ≤ 1% extrapolation cross-checks. Full JSON dataset, scripts, and 84 raw evaluation logs are archived in the <a class="shor-link" href="https://github.com/MonitSharma/shor-algorithm-hardware-benchmark/tree/main/studies/2026-rsa-modexp-autoresearch/followups/2026-12-23_shor_cuts_combination" target="_blank" rel="noopener">GitHub follow-up folder ↗</a>.</p>
+    </div>
+  </details>
+
   <div class="shor-implication">
     <h3>What the work adds to Shor</h3>
-    <p>Shared lookups, retained inputs and a fused final accumulator update lower the estimated cost of Shor’s residue arithmetic. The surface-code model selects three different circuits depending on whether the objective is gate count, spacetime or runtime. The estimates use a sampled arithmetic benchmark and published hardware models. Compiling each design for its target architecture would test the effects of movement and scheduling.</p>
+    <p>Shared lookups, retained inputs and a fused final accumulator update lower the estimated cost of Shor’s residue arithmetic—and combine cleanly with Shor Cuts’ phase-gradient oracle and multilog post-processing to push RSA-2048 below 0.6 billion Toffolis and 1.44 days under one million physical qubits. Compiling each design for its target architecture remains the key test of movement and scheduling overhead.</p>
     <a class="shor-link" href="{{ project.source_url }}" target="_blank" rel="noopener">{{ project.source_label | escape }} ↗</a>
   </div>
 </section>
