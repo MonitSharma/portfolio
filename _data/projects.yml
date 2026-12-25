@@ -2,12 +2,12 @@
 ---
 - title: Quantum Optimization Past the Fidelity Wall
   slug: fidelity-wall
-  updated_at: "2026-12-25T12:00:00+08:00"
+  updated_at: "2026-12-25T14:50:00+08:00"
   page: /work/fidelity-wall/
   category: Quantum optimization · Circuit reduction
   type: research
-  summary: Dropping slack qubits cut two knapsack circuits by 92–93%. On IBM hardware
-    the smaller circuit kept part of its signal on two days. No quantum advantage found.
+  summary: Dropping slack qubits cut two knapsack circuits by 92–93%. On two IBM chips
+    the smaller circuit kept part of its signal. No quantum advantage found.
   metric: 847 → 57 two-qubit gates
   metric_label: knapsack pb5, compiled for IBM Heron at the same VQE depth
   source_url: https://doi.org/10.1088/2058-9565/ae94a4
