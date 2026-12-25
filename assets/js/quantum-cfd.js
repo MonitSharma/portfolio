@@ -310,7 +310,7 @@
     view.onRest = () => { const from = come; stir(); tween(900, t => { come = from * (1 - ease(t)); lean = [0, 0]; pose(); view.request(); }); };
     set(at);
     if (calm) { play.textContent = 'Replay'; stir(); }
-    else { let started = false; onSight(box, seen => { view.play(seen); if (seen && !started) { started = true; run(); } }); }
+    else { let started = false; onSight(box, seen => { view.play(seen); if (seen && !started) { started = true; if (!stop) run(); } }); }
   }
 
   /* 01: the published imbalance, or one cell */
@@ -684,7 +684,14 @@
   }
 
   for (const figure of [calls, errors, sixtyfour, loop, brackets]) figure();
+  /* the page itself keeps the clicks that come before a figure works (script at its top): make them now */
+  const ready = names => {
+    const boxes = names.map(name => $(`[data-cf-${name}]`));
+    boxes.forEach(box => box.setAttribute('data-ready', ''));
+    window.cfEarly?.filter(button => boxes.some(box => box.contains(button))).forEach(button => button.click());
+  };
+  ready(['errors', 'sixtyfour', 'loop']);
   fetch(home.dataset.cfFields).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(F => { for (const figure of [cover, response, pin, spectrum, walk, run]) figure(F); })
+    .then(F => { for (const figure of [cover, response, pin, spectrum, walk, run]) figure(F); ready(['cover', 'response', 'pin', 'walk', 'run']); })
     .catch(e => { console.error('Quantum CFD figures:', e); document.documentElement.classList.add('cf-offline'); });
 })();

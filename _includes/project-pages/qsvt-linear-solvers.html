@@ -1,4 +1,15 @@
 <link rel="stylesheet" href="{{ '/assets/css/quantum-cfd.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="preload" as="fetch" crossorigin href="{{ '/assets/data/quantum-cfd/quantum-cfd.json' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script>
+  /* a click made before a figure works is kept here; quantum-cfd.js makes it again as soon as the figure can answer */
+  window.cfEarly = [];
+  document.addEventListener('click', e => {
+    const button = e.target.closest('button'), box = button?.closest('[data-cf-cover],[data-cf-response],[data-cf-pin],[data-cf-walk],[data-cf-run],[data-cf-errors],[data-cf-sixtyfour],[data-cf-loop]');
+    if (!box || box.hasAttribute('data-ready')) return;
+    window.cfEarly.push(button);
+    if (button.hasAttribute('aria-pressed')) for (const other of button.parentElement.children) other.setAttribute('aria-pressed', String(other === button));
+  });
+</script>
 {% assign cfd = site.data.quantum_cfd %}
 <header class="cf-cover" id="overview">
   <div class="cf-masthead">
