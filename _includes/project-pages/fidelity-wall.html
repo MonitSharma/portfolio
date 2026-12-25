@@ -247,7 +247,15 @@
     </figure>
   </div>
   <p class="fw-verdict"><b>Correction, 25 December: the 116-qubit failure is not evidence about gate count.</b> On both days that circuit was compiled across two connections IBM reported at an error of 1.0, and a qubit with 20% readout error. Its qubits also sat idle long enough to predict no signal on their own. We have not yet tested a 116-qubit circuit on a clean layout.</p>
-  <p class="fw-verdict"><b>The wall still looks closer than 770 gates.</b> For the 57-gate circuit, the estimate used on this page predicts a fidelity of 0.84. The undo test implies about 0.60, and 0.59 on the second day, after correcting for readout. The second run added 24 undo circuits on 20 to 80 qubits. Counting idle time as well as gates, they put the wall near 480 gates (400–570) for our 20-qubit circuits. This is provisional: the fit is poor for wide circuits.</p>
+  <p class="fw-verdict"><b>The estimate is too optimistic, but where the wall sits is still open.</b> For the 57-gate circuit, the estimate used on this page predicts a fidelity of 0.84. The undo test implies about 0.60, and 0.59 on the second day, after correcting for readout. The second run added 24 undo circuits on 20 to 80 qubits, and we fitted two models to them.</p>
+  <div class="fw-table-wrap"><table class="fw-table" style="min-width:0">
+    <thead><tr><th>Model</th><th>Wall, 20 qubits</th><th>Wall, 80 qubits</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Gates and idle time</th><td>476 gates (398–574)</td><td>534 (444–647)</td></tr>
+      <tr><th scope="row">Gates, idle time and number of qubits</th><td>722 gates (611–874)</td><td>632 (560–728)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fw-small">The second model fits better, but we added the qubit term after seeing this data, so that is not yet evidence. If it holds, the 20-qubit wall is consistent with 770. An earlier version of this page, on 25 December, gave only the first model’s figure. Both models are now frozen, and the next runs will test them. The walls are extrapolated: the deepest 20-qubit circuit had 266 gates.</p>
   <p class="fw-small">One device, two consecutive days, one job each, 25 and 55 seconds of processor time, no error mitigation. The undo test doubles each circuit’s depth: 696 and 114 two-qubit gates. Circuits were trained in simulation and only sampled on hardware. In the first run, the 19-gate circuits kept 73–93% of their intended pattern, the 57-gate ones 30–65%. The charts show the first run.</p>
 </section>
 
@@ -303,7 +311,7 @@
   <div class="fw-log-grid">
     <ol class="fw-log">
       <li class="is-now"><time>Next</time><h3>Find a case worth a quantum circuit</h3><p>So far, every circuit that beat guessing was matched by one without entanglement. Look for instances where entanglement helps, and repeat the hardware run on a third day and a second device.</p></li>
-      <li><time datetime="2026-12-25">25 Dec 2026</time><h3>116-qubit result corrected</h3><p>The circuit had been compiled across broken couplers in both runs, so its failure does not show that gate count was the cause.</p></li>
+      <li><time datetime="2026-12-25">25 Dec 2026</time><h3>116-qubit result corrected</h3><p>The circuit had been compiled across broken couplers in both runs, so its failure does not show that gate count was the cause. We also withdrew the claim that the wall is closer than 770 gates: it depends on the model used.</p></li>
       <li><time datetime="2026-12-20">20 Dec 2026</time><h3>Hardware run repeated</h3><p>The 20-qubit circuit returned in 30% of shots, against 27% the day before. New undo circuits suggest idle time matters as well as gates.</p></li>
       <li><time datetime="2026-12-19">19 Dec 2026</time><h3>Error-corrected costs estimated</h3><p>Dropping slack cuts the estimated physical qubits by a median factor of 3. Even one layer is still too deep for today’s logical gates.</p></li>
       <li><time datetime="2026-12-19">19 Dec 2026</time><h3>First hardware run</h3><p>42 circuits on <i>ibm_kingston</i>. The 20-qubit pb5 circuit came back from run-and-undo in 27% of shots. The 116-qubit one never did (see the correction above). The fidelity estimate turned out too optimistic.</p></li>
