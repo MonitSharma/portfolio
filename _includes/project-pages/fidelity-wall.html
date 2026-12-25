@@ -2,10 +2,10 @@
 <div class="fw" data-fw-src="{{ '/assets/data/fidelity-wall/fidelity-wall.json' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <header class="fw-cover" id="overview">
-  <p class="fw-mast"><span class="fw-live"><i></i>Research log · first hardware test done</span><span>Started 18 December 2026</span><a href="https://doi.org/10.1088/2058-9565/ae94a4" target="_blank" rel="noopener">Builds on our QST 2026 benchmark ↗</a></p>
+  <p class="fw-mast"><span class="fw-live"><i></i>Research log · hardware test repeated once</span><span>Started 18 December 2026</span><a href="https://doi.org/10.1088/2058-9565/ae94a4" target="_blank" rel="noopener">Builds on our QST 2026 benchmark ↗</a></p>
   <h1>Every two-qubit gate spends a little <em>signal</em>.</h1>
   <div class="fw-cover-row">
-    <p class="fw-intro">Our hardware benchmark measured where quantum optimization circuits run out of it: about <b>770 two-qubit gates</b> on IBM Heron. Past that line, answers look like random guesses. This log follows an attempt to bring circuits back under it. The answer so far: better compilers, learned ones included, trim 6–32%. <b>Rewriting the knapsack problem without slack qubits cuts 92–93%</b>, and on an IBM processor the smaller circuit kept its signal where the original lost all of it. We have found no quantum advantage.</p>
+    <p class="fw-intro">Our hardware benchmark measured where quantum optimization circuits run out of it: about <b>770 two-qubit gates</b> on IBM Heron. Past that line, answers look like random guesses. This log follows an attempt to bring circuits back under it. The answer so far: better compilers, learned ones included, trim 6–32%. <b>Rewriting the knapsack problem without slack qubits cuts 92–93%</b>, and on an IBM processor the smaller circuit kept part of its signal on two consecutive days. We have found no quantum advantage.</p>
     <nav class="fw-toc" aria-label="On this page">
       <a href="#scope"><span>00</span>Signal into noise</a>
       <a href="#runs"><span>01</span>Every run, against the wall</a>
@@ -52,7 +52,7 @@
     <div><dt>Hardware runs archived</dt><dd>252</dd><small>7 methods · 4 problems · 3 Heron chips</small></div>
     <div><dt>Inside the wall</dt><dd>115</dd><small>almost all VQE-family or qubit-efficient</small></div>
     <div><dt>Knapsack pb5, no slack</dt><dd>847 → 57</dd><small>two-qubit gates, compiled, same VQE depth</small></div>
-    <div><dt>Signal kept on hardware</dt><dd>0 → 27%</dd><small>pb5 shots back at zero after run and undo, section 09</small></div>
+    <div><dt>Signal kept on hardware</dt><dd>27–30%</dd><small>20-qubit pb5 shots back at zero after run and undo, two days, section 09</small></div>
   </dl>
 </header>
 
@@ -227,13 +227,13 @@
 </section>
 
 <section class="fw-sec" id="hardware" aria-labelledby="fw-hw-title">
-  <header class="fw-sec-head"><span>09</span><div><h2 id="fw-hw-title">On the hardware</h2><p>On 19 December we ran 42 circuits on <i>ibm_kingston</i>, a Heron processor, with 2,000 shots each. The first question was whether the smaller circuit really keeps its signal.</p></div></header>
+  <header class="fw-sec-head"><span>09</span><div><h2 id="fw-hw-title">On the hardware</h2><p>On 19 December we ran 42 circuits on <i>ibm_kingston</i>, a Heron processor, with 2,000 shots each, and repeated them the next day. The first question was whether the smaller circuit really keeps its signal.</p></div></header>
   <div class="fw-two" id="mirror">
     <figure class="fw-panel" data-fw-mirror>
       <h3>Run it, then undo it</h3>
-      <p>pb5’s circuit followed by its inverse should return every qubit to zero. Share of shots that did.</p>
+      <p>pb5’s circuit followed by its inverse should return every qubit to zero. Share of shots that did, first run.</p>
       <div class="fw-bars" data-mirror-rows></div>
-      <figcaption>“Nothing run” measures the qubits straight away, so it shows readout error alone. After the 116-qubit circuit, 49.4% of bits were flipped. Pure noise would flip 50%.</figcaption>
+      <figcaption>“Nothing run” measures the qubits straight away, so it shows readout error alone. The 116-qubit circuit returned pure noise, but it ran across broken couplers, so this chart does not show that size alone caused it.</figcaption>
     </figure>
     <figure class="fw-panel" data-fw-hw>
       <h3>Do trained circuits beat guessing?</h3>
@@ -246,8 +246,9 @@
       <figcaption>The 57-gate circuit has too many parameters for the benchmark’s training budget, so it samples much like random guessing, as it did in simulation. The 19-gate circuit clearly beats guessing. So does a circuit with no two-qubit gates, which a laptop can sample.</figcaption>
     </figure>
   </div>
-  <p class="fw-verdict"><b>The wall is closer than 770 gates.</b> For the 57-gate circuit, the estimate used on this page predicts a fidelity of 0.84. The undo test implies about 0.60 after correcting for readout. The estimate counts only two-qubit gate errors and leaves out idling, single-qubit gates and readout.</p>
-  <p class="fw-small">One device, one day, one job, 25 seconds of processor time, no error mitigation. The undo test doubles each circuit’s depth: 696 and 114 two-qubit gates. Circuits were trained in simulation and only sampled on hardware. The 19-gate circuits kept 73–93% of their intended pattern, the 57-gate ones 30–65%.</p>
+  <p class="fw-verdict"><b>Correction, 25 December: the 116-qubit failure is not evidence about gate count.</b> On both days that circuit was compiled across two connections IBM reported at an error of 1.0, and a qubit with 20% readout error. Its qubits also sat idle long enough to predict no signal on their own. We have not yet tested a 116-qubit circuit on a clean layout.</p>
+  <p class="fw-verdict"><b>The wall still looks closer than 770 gates.</b> For the 57-gate circuit, the estimate used on this page predicts a fidelity of 0.84. The undo test implies about 0.60, and 0.59 on the second day, after correcting for readout. The second run added 24 undo circuits on 20 to 80 qubits. Counting idle time as well as gates, they put the wall near 480 gates (400–570) for our 20-qubit circuits. This is provisional: the fit is poor for wide circuits.</p>
+  <p class="fw-small">One device, two consecutive days, one job each, 25 and 55 seconds of processor time, no error mitigation. The undo test doubles each circuit’s depth: 696 and 114 two-qubit gates. Circuits were trained in simulation and only sampled on hardware. In the first run, the 19-gate circuits kept 73–93% of their intended pattern, the 57-gate ones 30–65%. The charts show the first run.</p>
 </section>
 
 <section class="fw-sec" id="valid" aria-labelledby="fw-valid-title">
@@ -301,9 +302,11 @@
   <header class="fw-sec-head"><span>12</span><div><h2 id="fw-log-title">Log and sources</h2></div></header>
   <div class="fw-log-grid">
     <ol class="fw-log">
-      <li class="is-now"><time>Next</time><h3>Find a case worth a quantum circuit</h3><p>So far, every circuit that beat guessing was matched by one without entanglement. Look for instances where entanglement helps, and repeat the hardware run on other days and devices.</p></li>
+      <li class="is-now"><time>Next</time><h3>Find a case worth a quantum circuit</h3><p>So far, every circuit that beat guessing was matched by one without entanglement. Look for instances where entanglement helps, and repeat the hardware run on a third day and a second device.</p></li>
+      <li><time datetime="2026-12-25">25 Dec 2026</time><h3>116-qubit result corrected</h3><p>The circuit had been compiled across broken couplers in both runs, so its failure does not show that gate count was the cause.</p></li>
+      <li><time datetime="2026-12-20">20 Dec 2026</time><h3>Hardware run repeated</h3><p>The 20-qubit circuit returned in 30% of shots, against 27% the day before. New undo circuits suggest idle time matters as well as gates.</p></li>
       <li><time datetime="2026-12-19">19 Dec 2026</time><h3>Error-corrected costs estimated</h3><p>Dropping slack cuts the estimated physical qubits by a median factor of 3. Even one layer is still too deep for today’s logical gates.</p></li>
-      <li><time datetime="2026-12-19">19 Dec 2026</time><h3>First hardware run</h3><p>42 circuits on <i>ibm_kingston</i>. The 116-qubit pb5 circuit never came back from run-and-undo; the 20-qubit one did in 27% of shots. The fidelity estimate turned out too optimistic.</p></li>
+      <li><time datetime="2026-12-19">19 Dec 2026</time><h3>First hardware run</h3><p>42 circuits on <i>ibm_kingston</i>. The 20-qubit pb5 circuit came back from run-and-undo in 27% of shots. The 116-qubit one never did (see the correction above). The fidelity estimate turned out too optimistic.</p></li>
       <li><time datetime="2026-12-19">19 Dec 2026</time><h3>Assignment made always valid</h3><p>Decoding bits into permutations took feasible answers from 0 of 65 runs to every shot, with 33 qubits. Entanglement did not help.</p></li>
       <li><time datetime="2026-12-19">19 Dec 2026</time><h3>Formulation search finished</h3><p>Weights built from shadow prices cut the average knapsack gap from 8.4% to 1.4% on 180 unseen instances. A language model proposed them, but evolution alone came close enough that we claim no edge for it.</p></li>
       <li><time datetime="2026-12-18">18 Dec 2026</time><h3>Entanglement tested, and not needed</h3><p>The entangled circuit beat an unentangled one on 21 of 23 held-out instances. Then a classical sampler with correlated bits tied with it from a good start, so we dropped the claim.</p></li>
