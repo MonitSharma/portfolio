@@ -41,11 +41,11 @@
 
 - group: Quantum applications
   items:
-    - title: QSVT Linear Solvers
+    - title: Quantum CFD
       page: /work/qsvt-linear-solvers/
       kind: Research code
       url: https://monitsharma.github.io/qsvt-linear-solvers/
-      note: A quantum linear-system solver built from scratch, tested on IBM and Quantinuum hardware.
+      note: Quantum solvers for the pressure systems of the Rolls-Royce CFD benchmark, built from scratch and compared with classical ones.
     - title: Learn Quantum Machine Learning
       page: /writing/learn-quantum-machine-learning/
       kind: Course notes

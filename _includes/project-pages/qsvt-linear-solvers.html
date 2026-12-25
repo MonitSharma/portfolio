@@ -1,8 +1,253 @@
-<header class="solver-blueprint" id="overview"><div><p class="eyebrow">Quantum CFD / Hardware study</p><h1>A QSVT linear-system solver, tested on real hardware</h1><p>{{ project.summary | escape }}</p><a href="#hardware">Inspect the hardware runs ↓</a></div><div class="solver-equation" aria-label="Ax equals b, approximating the inverse of A with a polynomial"><span class="equation-label">THE COMPUTATIONAL TASK</span><b>A<i>x</i> = b</b><span class="equation-line"></span><p>Block-encode A<br>Approximate A⁻¹<br>Prepare the solution state</p><span class="equation-label">QSVT / POLYNOMIAL INVERSION</span></div></header>
-<section id="hardware" class="project-section"><div class="experience-heading"><div><p class="eyebrow">Same 2 × 2 solve / Two hardware vendors</p><h2>What came back from the hardware</h2></div><span>Ideal P(|1⟩) = 11.9%</span></div><div class="hardware-pair"><article><p class="eyebrow">IBM Kingston</p><strong>11.4<span>%</span></strong><p>95% interval: 9.5–13.6%</p><p class="hardware-status">Consistent with the ideal probability</p></article><article><p class="eyebrow">Quantinuum Helios-1</p><strong>7.9<span>%</span></strong><p>95% interval: 5.8–10.7%</p><p class="hardware-status unresolved">Discrepancy remains undiagnosed</p></article></div>{% assign selected_figure = project.figures[0] %}{% include project-blocks/media.html figure=selected_figure %}{% include project-blocks/table.html %}</section>
-<section class="solver-path project-section"><div><p class="eyebrow">The numerical toolchain</p><h2>Checking every layer against linear algebra</h2><p>{{ project.detail | escape }}</p></div><div>{% for figure in project.figures offset:1 %}{% include project-blocks/media.html figure=figure %}{% endfor %}</div></section>
-<section class="cfd-conclusion"><p class="eyebrow">The engineering constraint</p><h2>Conditioning sets the cost</h2><p>{{ project.explanation[1].text | escape }}</p></section>
-{% include project-blocks/notes.html title='Hardware demonstration & resource estimates' %}
-<details class="technical-record"><summary>Hardware observations & CFD resource findings <span aria-hidden="true">+</span></summary><div class="technical-content">{% for finding in project.findings %}<p>{{ finding | escape }}</p>{% endfor %}</div></details>
-{% include project-blocks/technical.html title='Block-encoding, polynomial approximation & hardware protocol' %}
-{% include project-blocks/resources.html label='Inspect the experiment' title='Hardware evidence & CFD analysis' %}
+<link rel="stylesheet" href="{{ '/assets/css/quantum-cfd.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% assign cfd = site.data.quantum_cfd %}
+<header class="cf-cover" id="overview">
+  <div class="cf-masthead">
+    <span>Computational fluid dynamics <span aria-hidden="true">/</span> <b>Rolls-Royce open benchmark</b></span>
+    {% if project.code_url %}<a class="cf-link" href="{{ project.code_url }}" target="_blank" rel="noopener">Source code ↗</a>{% endif %}
+  </div>
+  <figure class="cf-hero cf-stage" data-cf-cover data-cf-fields="{{ '/assets/data/quantum-cfd/quantum-cfd.json' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <canvas tabindex="0" role="img" aria-label="Three-dimensional surface of the pressure correction on a 64 by 64 mesh. It rises from a flat sheet as the circuit makes more matrix calls. Use the arrow keys to turn it."></canvas>
+    <div class="cf-hero-copy">
+      <h1><span>A CFD pressure</span> <span>solve on a</span> <span>quantum computer</span></h1>
+      <p class="cf-intro">Flow simulations spend most of their time solving for pressure. I ran a 16&#8209;cell pressure solve from Rolls-Royce’s open benchmark on an IBM machine, and simulated the same method up to a million cells. It is not faster than an ordinary solver.</p>
+    </div>
+    <div class="cf-relief"></div>
+    <svg class="cf-overlay" aria-hidden="true"></svg>
+    <div class="cf-hero-bar">
+      <button type="button" class="cf-play" data-play>Play</button>
+      <label class="cf-scrub"><span class="cf-hidden">Matrix calls made so far</span><svg aria-hidden="true" preserveAspectRatio="none"></svg><input type="range" min="0" max="75" value="75" data-frame></label>
+      <dl>
+        <div><dt>Matrix calls</dt><dd data-calls>150</dd></div>
+        <div><dt>Pressure error</dt><dd data-error>0.78%</dd></div>
+        <div><dt>Qubits</dt><dd>14</dd></div>
+      </dl>
+      <div class="cf-segmented" role="group" aria-label="View"><button type="button" data-view="surface" aria-pressed="true">Surface</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
+    </div>
+  </figure>
+  <p class="cf-figure-note">The pressure correction in Rolls-Royce’s 64 × 64 cavity, a closed box with a sliding lid. Your browser applies the circuit’s own polynomial to the published matrix, so this is the answer of the 14-qubit circuit without noise. <span data-turn>The sparks follow the fluid that this pressure pushes from high to low; their speed is not to scale. Drag to turn the surface.</span></p>
+  <noscript><p class="cf-figure-note">The figures on this page need JavaScript. Their numbers are in the tables at the end.</p></noscript>
+  <dl class="cf-facts">
+    <div><dt>16 cells on an IBM machine</dt><dd>0.78%</dd><dd class="cf-fact-note">final pressure error. The same loop without the quantum step reaches 1.6%, and conjugate gradients 0.02%.</dd></div>
+    <div><dt>Matrix calls for a million cells</dt><dd>2,440</dd><dd class="cf-fact-note">simulated. The matrix as published needs 19 to 298 million by calculation. Conjugate gradients needs 1,794.</dd></div>
+    <div><dt>Largest simulated circuit</dt><dd>22 qubits</dd><dd class="cf-fact-note">1,048,576 cells, 0.87% error, no noise.</dd></div>
+    <div><dt>Speedup</dt><dd>None</dd><dd class="cf-fact-note">Every call has to load the whole matrix, and conjugate gradients never needs more calls.</dd></div>
+  </dl>
+  <nav class="cf-contents" aria-label="On this page"><a href="#problem">The pressure solve</a><a href="#pin">One pinned cell</a><a href="#walk">A walk on the mesh</a><a href="#calls">Circuit length</a><a href="#hardware">On IBM hardware</a><a href="#compression">64 cells</a><a href="#other-tests">Two other tests</a><a href="#corrections">What I got wrong</a><a href="#limits">Limits</a></nav>
+</header>
+
+<script type="application/json" data-cf-results>{{ cfd | jsonify }}</script>
+
+<section class="cf-section" id="problem" aria-labelledby="problem-title">
+  <div class="cf-heading"><span>01</span><h2 id="problem-title">Every flow step ends in a pressure solve</h2></div>
+  <div class="cf-columns">
+    <p>A flow solver first guesses the velocities. Some cells then take in more fluid than they let out, which cannot happen in water or slow air. A <strong>pressure correction</strong> repairs that, and finding it means solving one equation per cell, all at the same time.</p>
+    <p>All at the same time, because pressure is global: add fluid in one cell and the pressure changes in every other cell. The solver repeats this step a hundred times or more before the flow settles. It is the part of the job tested here on a quantum computer.</p>
+  </div>
+  <figure class="cf-stage cf-response" data-cf-response>
+    <div class="cf-stage-top">
+      <p data-status><b>The published system</b>, 64 × 64 cells, iteration 100</p>
+      <div class="cf-segmented" role="group" aria-label="Right-hand side"><button type="button" data-source="published" aria-pressed="true">Published system</button><button type="button" data-source="cell" aria-pressed="false">One cell only</button></div>
+    </div>
+    <div class="cf-response-grid">
+      <div class="cf-map"><h3>In: the mass imbalance</h3><div class="cf-map-frame is-target"><canvas data-in role="img" aria-label="Map of the mass imbalance in 64 by 64 cells. Select a cell to add fluid there."></canvas><i data-cross hidden></i></div><p>Orange cells have too much fluid, blue cells too little. <b>Select any cell</b> to add fluid only there.</p></div>
+      <div class="cf-arrow" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M0 12H60M50 4L61 12L50 20"/></svg><span><b>4,096</b> equations, solved together</span></div>
+      <div class="cf-map"><h3>Out: the pressure correction</h3><div class="cf-map-frame"><canvas data-out role="img" aria-label="Map of the pressure correction that repairs the imbalance"></canvas></div><p>Orange means the pressure goes up, blue that it goes down. Each line joins cells of equal pressure.</p></div>
+    </div>
+    <figcaption>Both maps come from the published matrix and are computed in your browser. In the one-cell test, the added fluid leaves evenly through all cells, because a closed box cannot gain any.</figcaption>
+  </figure>
+</section>
+
+<section class="cf-section" id="pin" aria-labelledby="pin-title">
+  <div class="cf-heading"><span>02</span><h2 id="pin-title">One pinned cell causes most of the difficulty</h2></div>
+  <div class="cf-split">
+    <div class="cf-copy">
+      <p>In a closed box, pressure has no absolute level: raise it by the same amount everywhere and nothing moves. The usual remedy is to fix its value in one cell. The benchmark does this too, and says so in its documentation.</p>
+      <p>For a quantum solver, that one cell is expensive. Picture the pressure as a sheet <strong>nailed down at one corner</strong>. The rest of the sheet can still drift up and down almost freely, and the solver has to resolve that slow drift. The effect is known: Bochev and Lehoucq proved it in 2005.</p>
+      <p>So I put the missing equation back. The level of the sheet is then completely free, and because we know that motion exactly, the circuit can leave it out. Pressure differences and velocities stay the same.</p>
+    </div>
+    <figure class="cf-stage cf-pin" data-cf-pin>
+      <canvas tabindex="0" role="img" aria-label="The slowest pattern of the matrix, drawn as a moving sheet"></canvas><svg class="cf-overlay" aria-hidden="true"></svg>
+      <div class="cf-stage-top"><div class="cf-segmented" role="group" aria-label="Matrix"><button type="button" data-matrix="pinned" aria-pressed="true">Pinned, as published</button><button type="button" data-matrix="free" aria-pressed="false">Equation restored</button></div></div>
+      <div class="cf-relief"></div>
+      <dl class="cf-pin-stats">
+        <div><dt>Condition number κ</dt><dd data-kappa>25,121</dd></div>
+        <div><dt>Matrix calls</dt><dd data-calls>16,157</dd></div>
+      </dl>
+      <figcaption data-caption>The slowest pattern of the pinned matrix with 1,024 cells. The nail holds one corner and the rest drifts.</figcaption>
+    </figure>
+  </div>
+  <figure class="cf-viz cf-spectrum" data-cf-spectrum>
+    <svg role="img" aria-label="Eigenvalues of the pinned and the restored matrix on a logarithmic axis. The pinned matrix has one isolated eigenvalue, 21 times smaller than the next one."></svg>
+    <figcaption>All eigenvalues of the two matrices, one line each. The further left the first line stands, the longer the circuit. Restoring one equation removes the isolated line and leaves the others almost where they were.</figcaption>
+  </figure>
+</section>
+
+<section class="cf-section" id="walk" aria-labelledby="walk-title">
+  <div class="cf-heading"><span>03</span><h2 id="walk-title">One matrix call is one step on a chessboard</h2></div>
+  <div class="cf-split is-board">
+    <figure class="cf-stage cf-board" data-cf-walk>
+      <svg role="group" aria-label="An 8 by 8 chessboard mesh. The size of each dot is the chance that the walker is in that cell."></svg>
+      <div class="cf-toolbar">
+        <button type="button" class="cf-play" data-step>Next step</button>
+        <button type="button" class="cf-text-button" data-play>Play</button>
+        <button type="button" class="cf-text-button" data-reset>Start again</button>
+      </div>
+      <figcaption aria-live="polite" data-caption></figcaption>
+    </figure>
+    <div class="cf-copy">
+      <p>Without the pinned cell, the matrix describes a <strong>random walk</strong>. From each cell, the walker steps to a neighbour, with probabilities given by the flow coefficients. Add up what it collects on the way and you have the pressure.</p>
+      <p>Two things make this good for a circuit. Probabilities never exceed 1, so the matrix fits into a quantum operation without being scaled down. And every step changes the colour of the square, so the circuit solves for the red cells only and the black ones follow exactly.</p>
+      <p>A polynomial of the walk does the adding-up in about √κ steps instead of κ. Both ideas are published: the quantum walk by Szegedy in 2004, the polynomial by Orsucci and Dunjko in 2021.</p>
+      <p>The board also shows the limit. One call moves information by <strong>one cell</strong>, so the number of calls grows with the width of the mesh. Conjugate gradients, the standard classical method, has the same limit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cf-section" id="calls" aria-labelledby="calls-title">
+  <div class="cf-heading"><span>04</span><h2 id="calls-title">How long the circuit gets</h2></div>
+  <p class="cf-lede">Matrix calls for one pressure solve at 1% accuracy, on the published cavity matrices. The calls run one after the other, so this number sets the length of the circuit.</p>
+  <figure class="cf-viz" data-cf-calls>
+    <div class="cf-toolbar"><label class="cf-range"><span>Mesh</span><input type="range" min="0" max="8" value="8" step="1" data-size><output data-mesh>1,024 × 1,024</output></label></div>
+    <div class="cf-viz-body">
+      <div class="cf-plot"><div class="cf-legend" data-legend></div><svg role="img" aria-label="Matrix calls against the number of cells, from 16 to 1,048,576. The numbers are in the table at the end of the page."></svg></div>
+      <div class="cf-detail" data-detail aria-live="polite"></div>
+    </div>
+    <figcaption>Calculated from the eigenvalues of each matrix, at iteration 10. The walk circuit was also simulated in full at every size, without noise. The three upper lines use polynomials for 1/x, the usual way to invert a matrix on a quantum computer. “Built around it” means that the polynomial also knows about the isolated eigenvalue.</figcaption>
+  </figure>
+  <div class="cf-columns is-context">
+    <p>Two results by others put this in context. Xanadu, Rolls-Royce and AMD showed in November 2026 how to <a class="cf-link" href="https://pennylane.ai/blog/2026/11/throttling-up-aerospace-applications-with-rolls-royce-amd-and-pennylane-on-lux" target="_blank" rel="noopener">load such matrices with far fewer gates</a>. That makes one call cheaper, while the walk reduces the number of calls. I have not tested the two together.</p>
+    <p>And the walk is not the last word on large meshes. A <a class="cf-link" href="https://arxiv.org/abs/2403.19512" target="_blank" rel="noopener">multilevel method by Deiml and Peterseim</a> needs a number of steps that hardly grows with the mesh. The walk is simpler, and its circuits are short enough to try on today’s machines.</p>
+  </div>
+</section>
+
+<section class="cf-section" id="hardware" aria-labelledby="hardware-title">
+  <div class="cf-heading"><span>05</span><h2 id="hardware-title">Sixteen cells on an IBM quantum computer</h2></div>
+  <div class="cf-columns">
+    <p>On 25 December 2026 the 16-cell system ran on <strong>ibm_kingston</strong>. The machine is noisy, so it is never asked for the final answer. The classical computer works out what is still wrong, the circuit suggests a direction, and the classical computer decides how far to go.</p>
+    <p>Then the loop repeats with whatever error is left. Mistakes made in one round are repaired in the next. The plan, fixed before the run, was four corrections of 16,000 shots each. They took 28 seconds of machine time.</p>
+  </div>
+  <figure class="cf-stage cf-run" data-cf-run>
+    <div class="cf-stage-top">
+      <p data-status></p>
+      <div class="cf-run-controls"><button type="button" class="cf-play" data-play>Play the run</button><div class="cf-segmented" role="group" aria-label="Correction" data-steps><button type="button" data-step="0" aria-pressed="false" aria-label="Correction 1">1</button><button type="button" data-step="1" aria-pressed="false" aria-label="Correction 2">2</button><button type="button" data-step="2" aria-pressed="false" aria-label="Correction 3">3</button><button type="button" data-step="3" aria-pressed="true" aria-label="Correction 4">4</button></div></div>
+    </div>
+    <div class="cf-run-grid">
+      <div><h3>Run the circuit</h3><svg data-chip role="img" aria-label="Layout of the 156-qubit processor with the six qubits that were used"></svg><p>Six of 156 qubits. Each circuit has 251 two-qubit gates.</p></div>
+      <div><h3>Keep the good shots</h3><svg data-shots role="img" aria-label="Counts of the 64 outcomes of the first circuit"></svg><p data-shots-note></p></div>
+      <div><h3>Correct the pressure</h3><div class="cf-run-maps"><svg data-field role="img" aria-label="Pressure after this correction in 4 by 4 cells"></svg><svg data-exact role="img" aria-label="Exact pressure in 4 by 4 cells"></svg></div><p data-field-note></p></div>
+    </div>
+    <figcaption>Raw counts from the machine, replayed. Each dot is one outcome of the first of four circuits, and its area is the number of shots. Outcomes outside the top row failed the circuit’s own check and are thrown away.</figcaption>
+  </figure>
+
+  <figure class="cf-viz" data-cf-errors>
+    <div class="cf-toolbar"><div class="cf-segmented" role="group" aria-label="Machine"><button type="button" data-machine="ibm" aria-pressed="true">IBM hardware</button><button type="button" data-machine="helios" aria-pressed="false">Quantinuum noise, emulated</button></div></div>
+    <div class="cf-viz-body">
+      <div class="cf-plot"><p class="cf-plot-title">Pressure error after each correction</p><div class="cf-legend" data-legend></div><svg role="img" aria-label="Pressure error after each correction, for the quantum loop and two classical controls. Use the left and right arrow keys to read each correction."></svg></div>
+      <div class="cf-detail" data-detail aria-live="polite"></div>
+    </div>
+    <figcaption data-caption></figcaption>
+  </figure>
+</section>
+
+<section class="cf-section" id="compression" aria-labelledby="compression-title">
+  <div class="cf-heading"><span>06</span><h2 id="compression-title">Sixty-four cells need a shorter circuit</h2></div>
+  <div class="cf-split">
+    <div class="cf-copy">
+      <p>At the next size, noise wins. Almost all gates in a call load the step probabilities, and doing that exactly takes 243 two-qubit gates. After eight corrections the noisy circuit is hardly better than no quantum step at all.</p>
+      <p>But away from the walls, the walker goes in all four directions with nearly the same chance. A short circuit can load <strong>almost</strong> the right numbers. The loop does not mind, because the classical computer checks every correction against the exact matrix.</p>
+      <p>With 91 gates per call, the emulated error falls from 6.3% to 0.8%. Conjugate gradients still ends lower, at 0.5%. None of this has run on hardware yet.</p>
+    </div>
+    <figure class="cf-gates" data-cf-gates aria-label="Two-qubit gates per matrix call">
+      <p class="cf-plot-title">Two-qubit gates per matrix call, 64 cells</p>
+      <dl>
+        <div style="--w:100%"><dt>Exact probabilities</dt><dd>243</dd></div>
+        <div style="--w:100%"><dt>Group similar cells, standard loader<span>saves nothing: the loader still visits every cell</span></dt><dd>243</dd></div>
+        <div style="--w:52.3%"><dt>One set of values per wall type</dt><dd>127</dd></div>
+        <div style="--w:37.4%" class="is-short"><dt>Keep the largest Walsh terms</dt><dd>91</dd></div>
+      </dl>
+    </figure>
+  </div>
+  <figure class="cf-viz" data-cf-sixtyfour>
+    <div class="cf-toolbar"><div class="cf-segmented" role="group" aria-label="Noise model"><button type="button" data-noise="helios_1e_fit" aria-pressed="true">Quantinuum-like noise</button><button type="button" data-noise="heron_proxy" aria-pressed="false">Harsher noise</button></div></div>
+    <div class="cf-viz-body">
+      <div class="cf-plot"><p class="cf-plot-title">Pressure error after each correction, 64 cells, emulated</p><div class="cf-legend" data-legend></div><svg role="img" aria-label="Pressure error after each correction at 64 cells, for three loading circuits and two classical controls. Use the left and right arrow keys to read each correction."></svg></div>
+      <div class="cf-detail" data-detail aria-live="polite"></div>
+    </div>
+    <figcaption>Median of 10 emulated runs, six circuits of 4,000 shots per correction. The first noise model is fitted to Quantinuum’s Helios-1E-lite emulator. The second is an assumed model with IBM-like error rates.</figcaption>
+  </figure>
+</section>
+
+<section class="cf-section" id="other-tests" aria-labelledby="other-title">
+  <div class="cf-heading"><span>07</span><h2 id="other-title">Two other tests</h2></div>
+  <div class="cf-pair">
+    <article>
+      <h3>Inside a complete flow solver</h3>
+      <p>The noisy circuit replaced the pressure solve in a small flow solver, with 4 × 4 cells and emulated noise. The flow converged to the same result as with a direct solve.</p>
+      <p>It also converged with <strong>no quantum step at all</strong>. So this test shows that the outer loop forgives a rough pressure solve. It does not show that the quantum step helps.</p>
+      <figure data-cf-loop>
+        <div class="cf-toolbar"><span>Corrections per flow step</span><div class="cf-segmented" role="group" aria-label="Pressure corrections per flow step"><button type="button" data-inner="1" aria-pressed="true">1</button><button type="button" data-inner="2" aria-pressed="false">2</button><button type="button" data-inner="3" aria-pressed="false">3</button></div></div>
+        <div class="cf-legend is-fixed" data-legend></div>
+        <svg role="img" aria-label="Mass imbalance over 40 flow steps, with and without the quantum step"></svg>
+        <figcaption>Mass imbalance left after each flow step. Reynolds number 100, median of the emulated runs.</figcaption>
+      </figure>
+    </article>
+    <article>
+      <h3>One number instead of the whole field</h3>
+      <p>Reading out a whole field takes many shots. A second method measures a few averages of the walk and turns them into one quantity, <i>b</i>ᵀ<i>A</i>⁻¹<i>b</i>, with an interval that is guaranteed to contain it when the measured averages are right.</p>
+      <p>The first version gave wide intervals and estimates 15 to 22% too low. The walk version uses shorter circuits, and it lands 2% low with a tight interval.</p>
+      <figure data-cf-brackets>
+        <div class="cf-legend is-fixed"><span class="is-pin">first version, Quantinuum’s emulator</span><span class="is-walk">walk version, emulated here</span></div>
+        <svg role="img" aria-label="Eight estimates with their intervals, compared with the exact value"></svg>
+        <figcaption>Each row is one estimate with its interval, divided by the exact value. 16 cells. Neither version has run on hardware.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="cf-section" id="corrections" aria-labelledby="corrections-title">
+  <div class="cf-heading"><span>08</span><h2 id="corrections-title">What I got wrong</h2></div>
+  <p class="cf-lede">Three numbers from earlier versions of this project were wrong or unfair. The first made the method look far worse than it is, and the other two made it look better.</p>
+  <ol class="cf-wrong">
+    <li><div><s>18,111</s><b>591</b><span>calls for 16 cells, with the same encoding</span></div><p>The library routine I used to build the polynomial returned one 24 to 73 times longer than needed. For months I believed that this kind of solver was out of reach.</p></li>
+    <li><div><s>298 million</s><b>19 million</b><span>calls on the published matrix, a million cells</span></div><p>I first compared the walk with a polynomial that knows only κ. A polynomial that knows about the pinned cell is more than 15 times shorter, so the fair baseline is much stronger.</p></li>
+    <li><div><s>1.0</s><b>1.41</b><span>strength of the emulated noise</span></div><p>My noise model was too kind. I fitted it to 44 circuits on Quantinuum’s emulator and repeated every emulation with stronger noise.</p></li>
+  </ol>
+</section>
+
+<section class="cf-section" id="limits" aria-labelledby="limits-title">
+  <div class="cf-heading"><span>09</span><h2 id="limits-title">What this does not show</h2></div>
+  <div class="cf-limits">
+    <div><h3>A speedup</h3><p>Conjugate gradients needs the same number of matrix calls or fewer at every size, and its calls are cheap. A quantum call has to load every coefficient: for a million cells that is about 3 million two-qubit gates by calculation, or 8 billion for the whole solve.</p></div>
+    <div><h3>A useful size on hardware</h3><p>One run, on one machine, with 16 cells. Others were there first: Ahn and co-workers solved 16 and 64 cells on IBM and IonQ machines in 2026 with trained circuits. The 64-cell results here are emulated.</p></div>
+    <div><h3>A way to read large answers</h3><p>Only some shots pass the circuit’s check. Without any noise, the share is 3.5% at 16 cells and 0.008% at a million. Methods that raise it make the circuit longer.</p></div>
+    <div><h3>Real geometries</h3><p>The walk is built for closed, rectangular, two-dimensional boxes with a power of two cells on each side. An engine part has none of these properties.</p></div>
+  </div>
+
+  <details class="technical-record cf-record"><summary>Numbers behind the charts <span aria-hidden="true">+</span></summary><div class="technical-content">
+    <div class="cf-table-wrap" tabindex="0" role="region" aria-label="Matrix calls by mesh size"><table class="cf-table"><caption><span>Matrix calls at 1% accuracy, calculated. Gates per call are calculated above 256 cells. Error and kept shares are from the simulated circuit without noise.</span></caption>
+      <thead><tr>{% for h in cfd.tables.scaling.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in cfd.tables.scaling.rows %}<tr>{% for v in row %}{% if forloop.first %}<th scope="row">{{ v }}</th>{% else %}<td>{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    <div class="cf-table-wrap" tabindex="0" role="region" aria-label="Errors of the hardware run"><table class="cf-table"><caption><span>The run on ibm_kingston: pressure error after each correction.</span></caption>
+      <thead><tr>{% for h in cfd.tables.ibm.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in cfd.tables.ibm.rows %}<tr>{% for v in row %}{% if forloop.first %}<th scope="row">{{ v }}</th>{% else %}<td>{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    <div class="cf-table-wrap" tabindex="0" role="region" aria-label="Errors at 64 cells"><table class="cf-table"><caption><span>64 cells, emulated: median pressure error after eight corrections, and the runs that end below the loop without a quantum step.</span></caption>
+      <thead><tr>{% for h in cfd.tables.compression.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in cfd.tables.compression.rows %}<tr>{% for v in row %}{% if forloop.first %}<th scope="row">{{ v }}</th>{% else %}<td>{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    <div class="cf-table-wrap" tabindex="0" role="region" aria-label="The 2 × 2 test circuit"><table class="cf-table"><caption><span>An earlier 2 × 2 test circuit: chance of reading 1. The ideal value is {{ cfd.hardware.ideal | times: 100 | round: 1 }}%. The Helios-1 result is 3.2 standard errors off, and I do not know why.</span></caption>
+      <thead><tr>{% for h in cfd.tables.test.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in cfd.tables.test.rows %}<tr>{% for v in row %}{% if forloop.first %}<th scope="row">{{ v }}</th>{% else %}<td>{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+  </div></details>
+  <details class="technical-record cf-record"><summary>Published work this builds on <span aria-hidden="true">+</span></summary><div class="technical-content"><ul>
+    <li><a href="https://github.com/rolls-royce/qc-cfd" target="_blank" rel="noopener">Rolls-Royce, qc-cfd</a>: the open cavity matrices, and Lapworth and Sünderhauf, <a href="https://arxiv.org/abs/2502.20908" target="_blank" rel="noopener">Preconditioned block encodings (2025)</a>, the closest earlier study of them.</li>
+    <li>Bochev and Lehoucq, <a href="https://epubs.siam.org/doi/10.1137/S0036144503426074" target="_blank" rel="noopener">SIAM Review 47 (2005)</a>: what fixing one value does to the condition number.</li>
+    <li>Szegedy, <a href="https://doi.org/10.1109/FOCS.2004.53" target="_blank" rel="noopener">FOCS 2004</a>: the quantum walk of a random walk. Wang, <a href="https://arxiv.org/abs/1311.1851" target="_blank" rel="noopener">Large sparse electrical networks (2017)</a>: walks on graph Laplacians.</li>
+    <li>Orsucci and Dunjko, <a href="https://arxiv.org/abs/2101.11868" target="_blank" rel="noopener">Quantum 5, 573 (2021)</a>: the polynomial that needs √κ calls. Sato and Kondo, <a href="https://arxiv.org/abs/2611.18100" target="_blank" rel="noopener">arXiv:2611.18100</a>: the same polynomial for solid mechanics.</li>
+    <li>Ahn, Park, Myong and Klein, <a href="https://arxiv.org/abs/2610.24342" target="_blank" rel="noopener">arXiv:2610.24342</a>: the correction loop and sign readout, and pressure solves on IBM and IonQ hardware.</li>
+    <li>Deiml and Peterseim, <a href="https://arxiv.org/abs/2403.19512" target="_blank" rel="noopener">arXiv:2403.19512</a>: a multilevel quantum solver with better scaling than the walk.</li>
+  </ul></div></details>
+</section>
+
+{% include project-blocks/resources.html label='Code, results and data' title='Check it yourself' %}
+<p class="small-print cf-disclaimer">Independent work on open data. It is not affiliated with or endorsed by Rolls-Royce, IBM or Quantinuum. “Emulated” always means a noise model on an ordinary computer, never a quantum machine.</p>
+<script src="{{ '/assets/js/quantum-cfd-relief.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/quantum-cfd.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

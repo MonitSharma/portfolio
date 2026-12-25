@@ -126,15 +126,16 @@
       def: A phase shared by the entire state. It has no observable effect.
 
 - slug: qsvt-linear-solvers
-  tldr: Testing whether a well-known quantum approach to solving equations is practical for engineering simulations — on real IBM and Quantinuum hardware.
-  problem: Solving large systems of linear equations sits at the heart of engineering simulations such as computational fluid dynamics (CFD). Quantum algorithms built on QSVT promise to help in theory. This project builds such a solver from basic pieces, checks every layer against ordinary maths, runs a small version on two quantum computers, and asks what realistic problems would require.
-  why: It separates what works today — a correct toolchain, validated on hardware — from what still blocks practical use, namely circuit depth and poorly conditioned matrices.
-  metric_plain: The same small solve was validated on hardware from two different vendors, IBM and Quantinuum, and compared with classical solvers on the same matrix families.
+  tldr: A quantum solver for the pressure step of a flow simulation, tested on Rolls-Royce’s open benchmark. It ran on an IBM quantum computer with 16 cells, and in simulation with up to a million. It is not faster than a classical solver.
+  problem: A fluid-dynamics code spends most of its time on one large system of equations, the pressure correction. Rolls-Royce published real examples and asked whether a quantum computer could solve them. This project builds a solver for them from basic pieces and checks every layer against ordinary maths.
+  why: It shows what limits a quantum pressure solve today. The number of steps in the circuit is no longer the main problem. The cost of loading the matrix in every step is.
+  metric_plain: The smallest benchmark case, 16 cells, ran on an IBM machine. After four rounds of correction the pressure was 0.78% off. The same loop without the quantum step was 1.6% off, and a standard classical method 0.02%.
   takeaways:
-    - On IBM hardware the measured result matched the noiseless prediction within statistical uncertainty (11.4% against 11.9%).
-    - On Quantinuum Helios-1 the result (7.9%) differed by more than sampling noise explains — a discrepancy that is still undiagnosed.
-    - For realistic fluid-dynamics matrices the required polynomial degree runs into the thousands, while classical solvers finish in under 1.4 ms.
-  stack: [IBM Kingston, Quantinuum Helios-1, NumPy, Sparse LU]
+    - One fixed cell in the published matrices causes most of their difficulty for a quantum solver. Restoring its equation changes no pressure difference.
+    - The IBM machine was behind the same loop without the quantum step for three rounds, and ahead only at the fourth. It is one run.
+    - At 64 cells the circuit has to be shortened to survive today’s noise. That works in emulation and has not run on hardware.
+    - Classical solvers are still faster.
+  stack: [IBM Kingston, Quantinuum Helios emulators, Qiskit, TKET, NumPy]
   glossary:
     - term: Linear system
       def: A set of equations written Ax = b. Solving it means finding x.

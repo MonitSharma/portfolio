@@ -793,50 +793,63 @@
       form part of the optimization, followed by exhaustive verification of the completed
       circuit.'
 - slug: qsvt-linear-solvers
-  updated_at: "2026-10-03T08:19:38+08:00"
+  updated_at: "2026-12-25T21:45:00+08:00"
   page: "/work/qsvt-linear-solvers/"
   title: Quantum CFD
   category: Quantum scientific computing
   type: research
-  summary: A quantum linear-system solver built from primitives, tested on IBM and
-    Quantinuum hardware, and compared with classical solvers.
-  metric: 2 vendors
-  metric_label: hardware validation · explicit classical baselines
-  code_url: https://github.com/MonitSharma/qsvt-linear-solvers
-  source_url: https://github.com/MonitSharma/qsvt-linear-solvers/blob/main/README.md
+  summary: >-
+    A quantum solver for the pressure step of a flow simulation, on Rolls-Royce’s open benchmark. The
+    16-cell case ran on an IBM quantum computer, and circuits for up to a million cells were
+    simulated. It is not faster than a classical solver.
+  metric: 16 cells on IBM hardware
+  metric_label: 0.78% pressure error · 1.6% without the quantum step · 0.02% with conjugate gradients
+  code_url: https://github.com/MonitSharma/quantum-cfd
+  source_url: https://github.com/MonitSharma/quantum-cfd/blob/development/README.md
   source_label: Read the findings
-  question: What actually limits a quantum linear solver on the matrices used inside
-    computational fluid dynamics?
-  detail: QSVT approximates matrix inversion with a bounded polynomial applied to
-    a block-encoding. This project checks each layer against ordinary linear algebra,
-    runs a small solve on two hardware platforms, and measures the classical baseline
-    on the same matrix families.
+  question: Can a quantum circuit solve a real CFD pressure system, and what limits it?
+  detail: >-
+    The published matrices contain one pinned cell that fixes the pressure constant. That is standard
+    practice, and it causes most of the condition number. The project restores the equation of that
+    cell, encodes the matrix as a random walk on the mesh with no loss of normalisation, and lets a
+    classical computer correct the noisy result.
   findings:
-  - For the 2×2 hardware solve, IBM Kingston measured 11.4% solution probability against
-    an 11.9% noiseless ideal; its 95% interval includes the ideal.
-  - Quantinuum Helios-1 measured 7.9%, with a 95% interval of 5.8–10.7%. The 3.2σ
-    discrepancy is not explained by shot noise alone.
-  - On the CFD benchmark, even the smallest 16×16 matrix requires polynomial degree
-    11,357 under the reported cost model. All four classical systems solve in under
-    1.4 ms.
+  - >-
+    At 1% accuracy the walk needs 6 matrix calls for 16 cells and 2,440 for 1,048,576 cells. On the
+    published matrix, the standard polynomial needs 587 and 298 million, and one that is built around
+    the pinned cell needs 157 and 19 million. These counts are calculated. The complete circuit is
+    simulated without noise up to 22 qubits, with a pressure error below 1%.
+  - >-
+    On ibm_kingston, four corrections bring the 16-cell pressure error to 0.78%. The same loop without
+    the quantum step ends at 1.6%, and conjugate gradients at 0.02%. The machine is behind the first of
+    the two for three corrections and ahead only at the fourth. This is one run.
+  - >-
+    At 64 cells, an approximate loading circuit cuts one matrix call from 243 to 91 two-qubit gates. In
+    emulation with noise fitted to Quantinuum’s Helios-1E-lite emulator, the error after eight
+    corrections falls from 6.3% to 0.80%, against 7.2% and 0.48% for the two classical controls. With an
+    assumed harsher noise, only the shortest circuit stays below the first control.
+  - >-
+    Inside a flow solver with 4×4 cells and emulated noise, the loop converges to the same result as a
+    direct solve. It also converges with no quantum step at all.
   method:
-  - Build block-encoding and polynomial approximation from primitives, checking simulated
-    solutions against NumPy.
-  - Report hardware probabilities with 95% Wilson confidence intervals, including
-    post-selection counts.
-  - Reproduce the open Rolls-Royce CFD matrix spectra, estimate polynomial and gate
-    costs, and measure sparse-LU baselines.
-  boundary: This is a correctness and toolchain demonstration, not a quantum advantage
-    result. Circuit depth and conditioning remain the binding constraints. CFD resource
-    counts are estimates rather than executed hardware runs; the Helios discrepancy
-    remains undiagnosed.
+  - Restore the finite-volume equation of the pinned cell. Pressure differences and velocities do not change.
+  - Colour the mesh like a chessboard, eliminate the black cells exactly, and encode one step of a random walk as the matrix call.
+  - Apply a Chebyshev polynomial for 1/(1 − y), so the number of calls grows with the square root of the condition number.
+  - Compare every quantum loop with the same classical work without a quantum solve. Report hardware probabilities with 95% Wilson intervals.
+  boundary: >-
+    No speedup is claimed. Conjugate gradients needs the same number of matrix calls or fewer at every
+    size, and each quantum call has to load every coefficient of the matrix. A published multilevel
+    method scales better on large meshes. The solver covers closed, rectangular, two-dimensional
+    domains only, and each part of the method is known from the literature.
   resources:
-  - label: Findings & limitations
-    url: https://github.com/MonitSharma/qsvt-linear-solvers/blob/main/LIMITATIONS.md
+  - label: Findings
+    url: https://github.com/MonitSharma/quantum-cfd/tree/development/docs/findings
+  - label: Limitations
+    url: https://github.com/MonitSharma/quantum-cfd/blob/development/LIMITATIONS.md
   - label: Hardware evidence
-    url: https://github.com/MonitSharma/qsvt-linear-solvers/tree/main/hardware
-  - label: CFD analysis script
-    url: https://github.com/MonitSharma/qsvt-linear-solvers/blob/main/docs/cfd_analysis.py
+    url: https://github.com/MonitSharma/quantum-cfd/tree/development/hardware
+  - label: Rolls-Royce benchmark matrices
+    url: https://github.com/rolls-royce/qc-cfd
   table:
     caption: 2×2 QSVT solve · probabilities conditional on post-selection
     columns:
@@ -861,45 +874,20 @@
       - 100 / 98
       - 17.3%
       - 11.1–26.0%
-  figures:
-  - src: assets/imgs/qsvt/hardware_solution.png
-    caption: Hardware solution probabilities and confidence intervals
-    alt: Hardware solution probabilities and confidence intervals
-    width: 1918
-    height: 1101
-    insight: Confidence intervals distinguish shot uncertainty from disagreement with
-      the noiseless prediction. IBM’s interval includes the ideal probability; the
-      Helios-1 interval does not.
-  - src: assets/imgs/qsvt/qsvt_polynomial.png
-    caption: Polynomial approximation to the matrix inverse
-    alt: Polynomial approximation to the matrix inverse
-    width: 1745
-    height: 1062
-    insight: The polynomial must approximate the reciprocal on the permitted spectral
-      interval while remaining bounded. Conditioning controls how demanding that approximation
-      becomes.
-  - src: assets/imgs/qsvt/solver_convergence.png
-    caption: Simulated solver convergence against classical linear algebra
-    alt: Simulated solver convergence against classical linear algebra
-    width: 2305
-    height: 893
-    insight: The simulated convergence study tests the solver against classical linear
-      algebra. These checks establish numerical behavior of the toolchain, separate
-      from the hardware measurements.
+  figures: []
   explanation:
-  - title: Turning inversion into polynomial approximation
-    text: QSVT acts on a block-encoding of a matrix and applies a polynomial to its
-      singular values. Approximating the reciprocal implements the core of a linear
-      solve without reading out each eigenvalue. The project checks this chain against
-      ordinary linear algebra before using a small hardware experiment to test the
-      compiled toolchain.
-  - title: Why the CFD comparison changes the question
-    text: Pressure-correction solves appear repeatedly inside computational fluid
-      dynamics. Their matrices can be sparse yet poorly conditioned, and the polynomial
-      degree grows with the condition number. A modest qubit count therefore does
-      not imply an executable circuit. The measured classical baselines and resource
-      estimates point toward conditioning and usable preconditioners as the research
-      bottleneck.
+  - title: One matrix call is one step of a walk
+    text: >-
+      Each call moves information from a cell to its neighbours, with probabilities set by the
+      coefficients of the faces. The pressure in a closed box depends on every cell, so the number of
+      calls has to grow with the side of the mesh. Conjugate gradients has the same limit, which is why
+      the two counts are close.
+  - title: What limits it now
+    text: >-
+      Not the number of calls, but the size of each one. A call loads every coefficient of the matrix. At
+      64 cells the exact circuit is already too noisy in emulation, while an approximate one is short
+      enough. Recent work by Xanadu, Rolls-Royce and AMD makes one call cheaper. This project makes the
+      number of calls smaller. Whether the two combine is untested.
 - slug: quantum-hpc
   updated_at: "2026-10-12T21:54:24+08:00"
   page: "/work/quantum-hpc/"
