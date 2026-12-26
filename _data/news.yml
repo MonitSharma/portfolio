@@ -1,7 +1,7 @@
 # Newest first. `new: true` adds a “New” tag on the home page.
 - date: "2026-12"
   new: true
-  content: "Released our 13-page preprint **[Ground States and Spin Dynamics of [2Fe–2S], N₂, and [4Fe–4S]](https://github.com/MonitSharma/quantum_chemistry/blob/main/docs/manuscript/paper.pdf)** (CC BY 4.0) alongside the updated **[project page](/portfolio/work/quantum-chemistry/)** and **[4Fe–4S QAT submission packet](https://github.com/MonitSharma/quantum_chemistry/blob/main/docs/submissions/4fe4s_qat_packet.md)** (26 December 2026)."
+  content: "Published our 13-page preprint **[Ground States and Spin Dynamics of [2Fe–2S], N₂, and [4Fe–4S]](https://zenodo.org/records/25650255)** on **Zenodo** (`10.5281/zenodo.25650255`) alongside the updated **[project page](/portfolio/work/quantum-chemistry/)** and **[4Fe–4S QAT submission packet](https://github.com/MonitSharma/quantum_chemistry/blob/main/docs/submissions/4fe4s_qat_packet.md)** (26 December 2026)."
 
 - date: "2026-12"
   new: true
