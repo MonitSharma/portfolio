@@ -16,6 +16,21 @@
   function fmt(x, d) { var s = Math.abs(x).toFixed(d); return (x < 0 ? '−' : '') + s; }
   function sgn(x, d) { return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d); }
   function size(svg) { var r = svg.getBoundingClientRect(); return { w: Math.max(300, r.width), h: Math.max(240, r.height) }; }
+  /* Draw at the plot's real size, and again whenever that size changes for any reason (late layout,
+     a hidden tab or pane being shown, zoom), not only when the window resizes. Text would otherwise be
+     scaled up with the viewBox. `widthOnly` is for plots whose drawing sets their own height. */
+  function fit(svg, draw, widthOnly) {
+    var w = -1, h = -1;
+    function check() {
+      var r = svg.getBoundingClientRect();
+      if (!r.width || (Math.abs(r.width - w) < 0.5 && (widthOnly || Math.abs(r.height - h) < 0.5))) return;
+      w = r.width; h = r.height; draw();
+    }
+    check(); if (w < 0) draw();
+    if ('ResizeObserver' in window) new ResizeObserver(check).observe(svg);
+    window.addEventListener('resize', check);
+    window.addEventListener('pageshow', check);
+  }
   function linear(d0, d1, r0, r1) { return function (v) { return r0 + (v - d0) / (d1 - d0) * (r1 - r0); }; }
   function logScale(d0, d1, r0, r1) { var a = Math.log10(d0), b = Math.log10(d1); return function (v) { return r0 + (Math.log10(v) - a) / (b - a) * (r1 - r0); }; }
   function segmented(box, items, current, onPick) {
@@ -103,8 +118,7 @@
       state.sys = k; state.sel = null; geo.hidden = k !== 'n2'; draw(); show();
     });
     geoIn.addEventListener('input', function () { state.g = +geoIn.value; geoOut.textContent = D.n2.R[state.g].toFixed(2) + ' Å'; draw(); show(); });
-    geo.hidden = true; draw(); show();
-    window.addEventListener('resize', draw);
+    geo.hidden = true; fit(svg, draw, true); show();
   })();
 
   /* 2. N2 dissociation curve */
@@ -164,7 +178,7 @@
       ], 'DMRG bond dimension ' + n.M[i].toLocaleString('en') + '. The last increase in bond dimension lowered the energy by ' + Math.abs(n.step[i]).toFixed(1) + ' µEh, so this is an upper bound that is still converging.');
     }
     segmented(tabs, [{ key: 'diff', label: 'Difference from the tracker' }, { key: 'abs', label: 'Full energy curve' }], state.view, function (k) { state.view = k; draw(); });
-    draw(); show(); window.addEventListener('resize', draw);
+    fit(svg, draw); show();
   })();
 
   /* 3. 4Fe-4S: energy against bond dimension */
@@ -244,7 +258,7 @@
       }
     }
     box.addEventListener('change', draw);
-    draw(); show(); window.addEventListener('resize', draw);
+    fit(svg, draw); show();
   })();
 
   /* 4. Do hardware samples help? */
@@ -291,7 +305,7 @@
         ['Shuffled − hardware', sgn(c, 1) + ' <small>mEh</small>']
       ], (c >= 0 ? 'Random noise did at least as well as the real hardware samples at this size.' : 'Hardware beat shuffled noise here by ' + Math.abs(c).toFixed(1) + ' mEh.') + ' Picking determinants from the Hamiltonian alone gained ' + (a.h[i] - a.rec[i]).toFixed(1) + ' mEh more than the hardware samples.');
     }
-    draw(); show(); window.addEventListener('resize', draw);
+    fit(svg, draw); show();
   })();
 
   /* 0. Cover: a rotatable 3D model of each benchmark molecule. Coordinates in ångström. */
