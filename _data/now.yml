@@ -1,4 +1,4 @@
 # The "Now" line on the home page. Update the date whenever the text changes.
-date: November 2026
-text: Running the 4Fe–4S iron–sulfur cluster at DMRG bond dimension 20,000–30,000 on GPUs, aiming to pass the best published energy.
-url: /work/quantum-chemistry/#fe4s4
+date: December 2026
+text: Released the 13-page preprint and 4Fe–4S QAT submission packet covering classical DMRG, 72q Helios-1 SPSCI, 40q phase interference, and spin-quench dynamics across [2Fe–2S], N₂, and [4Fe–4S].
+url: /work/quantum-chemistry/

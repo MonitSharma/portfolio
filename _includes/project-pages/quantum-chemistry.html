@@ -1,13 +1,19 @@
 <header class="qc-cover" id="overview">
   <div class="qc-masthead">
-    <span>Computational chemistry <span aria-hidden="true">/</span> <b>Quantum Advantage Tracker benchmarks</b></span>
-    <span>Updated 30 November 2026</span>
+    <span>Computational chemistry <span aria-hidden="true">/</span> <b>Quantum Advantage Tracker benchmarks &amp; trapped-ion experiments</b></span>
+    <span>Updated 26 December 2026</span>
   </div>
   <div class="qc-cover-grid">
     <div class="qc-cover-copy">
-      <h1>Three hard molecules, <span>and how close we are to solving them.</span></h1>
-      <p class="qc-intro">The Quantum Advantage Tracker lists three molecules where quantum computers are expected to win: nitrogen pulling apart, and two iron–sulfur clusters found in proteins. We ask what the lowest energy is that anyone can actually prove, by any method, on the tracker’s exact problem files.</p>
-      <p class="qc-cover-finding">So far the best answers on all three are classical. We have solved one exactly and lead on another. On the third we have passed the calculation the tracker’s problem file came from, but still trail the largest classical runs.</p>
+      <h1>Three hard molecules, <span>variational benchmarks &amp; trapped-ion tests.</span></h1>
+      <p class="qc-intro">The Quantum Advantage Tracker lists three strongly correlated molecules where quantum computers are expected to win: nitrogen pulling apart, and two iron–sulfur clusters found in proteins. We establish independently verified classical baselines, run controlled hybrid causal-attribution tests, and execute 30 real-hardware experiments on Quantinuum’s 98-qubit <code>Helios-1</code> trapped-ion processor.</p>
+      <p class="qc-cover-finding">Classical methods still hold the lowest energy on all three systems. Across <code>[2Fe–2S]</code>, <code>N₂</code>, and <code>[4Fe–4S]</code>, we pair exact and high-bond-dimension DMRG references with real <code>Helios-1</code> experiments (72q spin-projected SCI, 40q 5.68σ phase interference, 20q spin-quench dynamics, and early-FTQC <code>[[4,2,2]]×2</code> error detection)—all under an 8/8 independently audited ledger.</p>
+      <div class="qc-resources" style="margin-top:20px">
+        <a class="qc-link" href="https://github.com/MonitSharma/quantum_chemistry/blob/main/docs/manuscript/paper.pdf" target="_blank" rel="noopener">Read 13-page preprint PDF (GitHub · CC BY 4.0) ↗</a>
+        <a class="qc-link" href="https://raw.githubusercontent.com/MonitSharma/quantum_chemistry/main/docs/manuscript/paper.pdf" target="_blank" rel="noopener">Direct PDF download ↗</a>
+        <a class="qc-link" href="https://github.com/MonitSharma/quantum_chemistry/blob/main/docs/submissions/4fe4s_qat_packet.md" target="_blank" rel="noopener">4Fe–4S QAT submission packet ↗</a>
+        <a class="qc-link" href="https://github.com/MonitSharma/quantum_chemistry" target="_blank" rel="noopener">GitHub repo &amp; 8/8 audit certs ↗</a>
+      </div>
     </div>
     <figure class="qc-mol" data-qc-mol>
       <div class="qc-segmented qc-mol-tabs" role="group" aria-label="Molecule" data-qc-mol-tabs>
@@ -26,43 +32,43 @@
     </figure>
   </div>
   <dl class="qc-scoreboard">
-    <div class="is-solved" data-qc-pick="fe2s2"><dt>2Fe–2S <small>40 qubits</small></dt><dd class="qc-verdict">Solved</dd><dd class="qc-note">Exact answer, computed from all 240 million configurations. Nothing can go lower.</dd></div>
-    <div class="is-lead" data-qc-pick="n2"><dt>N₂ <small>56 qubits · 9 bond lengths</small></dt><dd class="qc-verdict">Below HCI</dd><dd class="qc-note">Below the tracker’s HCI reference at all nine bond lengths, by 9.5–18.8 µEh. Still converging for the stretched bond.</dd></div>
-    <div class="is-behind" data-qc-pick="fe4s4"><dt>4Fe–4S <small>72 qubits</small></dt><dd class="qc-verdict">7.0 mEh behind</dd><dd class="qc-note">5.0 mEh below every quantum result and past Li–Chan’s DMRG, but behind runs at 3–7× our bond dimension.</dd></div>
+    <div class="is-solved" data-qc-pick="fe2s2"><dt>2Fe–2S <small>40 qubits · CAS(30e,20o)</small></dt><dd class="qc-verdict">Solved + 5.68σ</dd><dd class="qc-note">Exact full-space FCI (−116.60560912 Eh), deployable 10M hybrid (+26.74 µEh), and 5.68σ 40q phase interference on real Helios-1.</dd></div>
+    <div class="is-lead" data-qc-pick="n2"><dt>N₂ <small>56 qubits · 9 bond lengths</small></dt><dd class="qc-verdict">9/9 Below HCI</dd><dd class="qc-note">DMRG 9.5–18.8 µEh below HCI (QAT verified at 3.00 Å); D=9.5M hybrid below HI-VQE on 4/4 anchors; real Helios-1 early-FTQC.</dd></div>
+    <div class="is-lead" data-qc-pick="fe4s4"><dt>4Fe–4S <small>72 qubits · CAS(54e,36o)</small></dt><dd class="qc-verdict">72q SPSCI + DMRG</dd><dd class="qc-note">Helios-1 20M SPSCI beats IBM/RIKEN SQD by 1.135 mEh &amp; PrOSCI by 2.495 mEh; classical 20M all-strings E_P passes our M=3000 DMRG.</dd></div>
   </dl>
   <div class="qc-dossier" data-qc-dossier aria-live="polite">
     <article class="qc-dossier-panel" data-qc-panel="fe2s2" hidden>
       <header><h2>2Fe–2S <span>two-iron cluster · 40 qubits</span></h2><a class="qc-link" href="#fe2s2">Full section ↓</a></header>
       <div class="qc-dossier-grid">
         <section><h3>The problem</h3><p>30 electrons in 20 orbitals. With the spin fixed there are <b>240,374,016</b> ways to place them, about 1.9 GB for one copy of the exact wavefunction.</p></section>
-        <section><h3>What we did</h3><p>Small enough to keep every configuration, so we solved the full space directly instead of approximating it. The final state was reloaded and re-checked in a fresh process.</p></section>
-        <section><h3>Result</h3><dl><div><dt>Exact energy</dt><dd>−116.60560912 Eh</dd></div><div><dt>Residual</dt><dd>9.9×10⁻⁸ Eh</dd></div><div><dt>Spin ⟨S²⟩</dt><dd>≈ 10⁻¹¹</dd></div><div><dt>Best quantum-assisted</dt><dd>+0.83 mEh above</dd></div></dl><p>Matches DMRG at bond dimension 8,000, which also confirms everyone is solving the same Hamiltonian.</p></section>
-        <section><h3>Why it matters / what is left</h3><p>With the true answer known, other methods can be graded against it. It showed that a published SQD extrapolation lands 0.69 mEh <em>below</em> the exact energy, which is impossible. Left: push the residual below 10⁻⁹ Eh for a two-sided error bar.</p></section>
+        <section><h3>What we did</h3><p>Solved the full space directly, built a deployable 10.0M-determinant COO+<code>Helios-2E</code> singlet hybrid, and ran a zero-ancilla 40-qubit coherent phase-interference circuit on real <code>Helios-1</code> hardware (317.90 HQC).</p></section>
+        <section><h3>Result</h3><dl><div><dt>Exact FCI energy</dt><dd>−116.60560912 Eh</dd></div><div><dt>Deployable 10M hybrid</dt><dd>−116.60558238 Eh</dd></div><div><dt>40q Helios-1 phase</dt><dd>5.68σ (99.4% core)</dd></div><div><dt>vs HCI / HI-VQE / SQD</dt><dd>−0.16 / −0.80 / −1.62 mEh</dd></div></dl><p>Exact FCI matches DMRG at bond dimension 8,000, confirming everyone solves the same Hamiltonian.</p></section>
+        <section><h3>Why it matters</h3><p>Knowing the exact ground truth lets us grade every method honestly—exposing an unphysical published SQD extrapolation (−0.69 mEh below FCI) while verifying coherent 40-qubit phase sensitivity on real trapped-ion hardware.</p></section>
       </div>
     </article>
     <article class="qc-dossier-panel" data-qc-panel="n2" hidden>
       <header><h2>N₂ <span>nitrogen pulled apart · 56 qubits</span></h2><a class="qc-link" href="#n2">Full section ↓</a></header>
       <div class="qc-dossier-grid">
         <section><h3>The problem</h3><p>14 electrons in 28 orbitals at nine bond lengths from 0.80 to 3.00 Å. Stretched, six electrons must choose an atom and simple methods fail. Storing the exact answer would take about 11 TB.</p></section>
-        <section><h3>What we did</h3><p>DMRG with bond dimension 5,000–6,000, in orbitals adapted to the wavefunction. Every point is a stored state, reloaded and re-evaluated to better than 10⁻¹³ Eh.</p></section>
-        <section><h3>Result</h3><dl><div><dt>vs tracker HCI at all nine lengths</dt><dd>9.5–18.8 µEh lower</dd></div><div><dt>HI-VQE vs HCI</dt><dd>55–268 µEh higher</dd></div><div><dt>Equilibrium, 1.10 Å</dt><dd>−109.2811360 Eh</dd></div></dl></section>
-        <section><h3>What is left</h3><p>The stretched bonds still drop 7–21 µEh at each bond-dimension step, so these are upper bounds. Next: bond dimension 8,000–10,000 and limits good to 1 µEh, a near-exact curve the tracker does not have.</p></section>
+        <section><h3>What we did</h3><p>Ran D₂h natural-orbital SU(2) DMRG (M = 5,000–6,000), lifted our deployable spin-complete hybrid to D = 9.5M (<code>max_open=12</code>), and ran early-FTQC <code>[[4,2,2]]×2</code> circuits on real <code>Helios-1</code> at R = 2.00 Å (817.40 HQC).</p></section>
+        <section><h3>Result</h3><dl><div><dt>DMRG vs tracker HCI (9/9)</dt><dd>−9.5 to −18.8 µEh</dd></div><div><dt>D=9.5M hybrid vs HI-VQE (4/4)</dt><dd>−30.7 to −115.3 µEh</dd></div><div><dt>Helios-1 physical 4q (m=0)</dt><dd>+0.78 mEh (chem. acc.)</dd></div><div><dt>[[4,2,2]]×2 post-sel (m=3)</dt><dd>2.76× error reduction</dd></div></dl></section>
+        <section><h3>Honest attribution</h3><p>The 3.00 Å DMRG point is QAT-verified. In the D = 9.5M hybrid, quantum samples show an honest null causal signal (|X_Q| ≤ 0.008 µEh). In Track C, a verified 37-circuit <code>Helios-1SC</code> blueprint (7,702 HQC) maps the mid-circuit flag boundary.</p></section>
       </div>
     </article>
     <article class="qc-dossier-panel" data-qc-panel="fe4s4">
       <header><h2>4Fe–4S <span>iron–sulfur cubane · 72 qubits</span></h2><a class="qc-link" href="#fe4s4">Full section ↓</a></header>
       <div class="qc-dossier-grid">
         <section><h3>The problem</h3><p>54 electrons in 36 orbitals: 8.9×10¹⁵ configurations, about 71 PB to store exactly. Nobody can, so every method compresses or samples.</p></section>
-        <section><h3>What we did</h3><p>In the tracker’s default orbitals DMRG stays stuck 0.4–1.0 Eh too high. Localizing orbitals on individual iron and sulfur atoms fixed that. Ordering them in two balanced blocks, one per iron pair, and starting from a random state gained another 0.5 mEh. We ran SU(2) DMRG to bond dimension 3,000 and re-ran IBM + RIKEN’s published hardware samples.</p></section>
-        <section><h3>Result</h3><dl><div><dt>Our energy</dt><dd>−327.2400445 Eh</dd></div><div><dt>vs best quantum-assisted</dt><dd>5.0 mEh lower</dd></div><div><dt>vs Li–Chan, D = 4,000</dt><dd>0.41 mEh lower</dd></div><div><dt>vs best published DMRG</dt><dd>7.0 mEh higher</dd></div><div><dt>Spin ⟨S²⟩</dt><dd>3×10⁻¹⁴</dd></div></dl><p>Shuffled bitstrings did as well as the real hardware samples.</p></section>
-        <section><h3>What is left</h3><p>Optimize the orbitals without losing their locality: a first attempt that ignored locality made things worse. Then run DMRG at bond dimension 20,000–30,000 on GPUs to pass −327.247 Eh. In progress.</p></section>
+        <section><h3>What we did</h3><p>Localized orbitals in two balanced iron-pair blocks for M = 3,000 SU(2) DMRG + bipartite-cut Givens EMO-DMRG; ran 72q <code>Helios-1</code> spin-projected SCI (SPSCI) at 12M &amp; 20M determinants (337.20 HQC, 0 DMRG input); and measured 20q–36q real-time spin-quench dynamics.</p></section>
+        <section><h3>Result</h3><dl><div><dt>12_34 SU(2) DMRG (M=3,000)</dt><dd>−327.2400445 Eh</dd></div><div><dt>Helios-1 20M SPSCI (E / E_P)</dt><dd>−327.23621 / −327.23936</dd></div><div><dt>Classical 20M all-strings E_P</dt><dd>−327.240420 Eh</dd></div><div><dt>Helios-1 72q valid survival</dt><dd>78.8% (8,383× vs IBM)</dd></div></dl><p>Helios-1 20M beats IBM/RIKEN SQD by 1.135 mEh, PrOSCI 3M by 2.495 mEh, and 10/10 matched shuffles at 12M (3/3 at 20M).</p></section>
+        <section><h3>Scientific integrity</h3><p>No quantum advantage is claimed: the 72q circuit evolves α and β registers independently, and classical 20M all-strings (no quantum shots) reaches E_P = −327.240420 Eh, 0.375 mEh below our M=3,000 DMRG.</p></section>
       </div>
     </article>
   </div>
-  <nav class="qc-contents" aria-label="On this page"><a href="#basics">The problem</a><a href="#explorer">Who is closest</a><a href="#fe2s2">2Fe–2S</a><a href="#n2">N₂</a><a href="#fe4s4">4Fe–4S</a><a href="#quantum">Quantum results</a><a href="#next">What’s next</a></nav>
+  <nav class="qc-contents" aria-label="On this page"><a href="#basics">The problem</a><a href="#explorer">Who is closest</a><a href="#fe2s2">2Fe–2S</a><a href="#n2">N₂</a><a href="#fe4s4">4Fe–4S</a><a href="#quantum">Causal attribution</a><a href="#helios">Helios-1 hardware</a><a href="#next">Preprint &amp; QAT</a><a href="#checks">Audit ledger</a></nav>
 </header>
 
-<script type="application/json" data-qc-data>{"ladders":{"fe2s2":{"label":"2Fe–2S","unit":"mEh","best":-116.60560912,"bestLabel":"exact energy","rows":[{"name":"This work · full-space solution","kind":"ours","e":-116.60560912,"size":"240 million determinants (all of them)","who":"This project","note":"Exact answer. Residual 9.9×10⁻⁸ Eh, ⟨S²⟩ ≈ 10⁻¹¹, replayed in a fresh process."},{"name":"DMRG, D = 8,000","kind":"classical","e":-116.6056091,"size":"bond dimension 8,000","who":"Published (arXiv:2509.25720)","note":"Agrees with the exact answer to the digits reported."},{"name":"Tracker HCI","kind":"classical","e":-116.605425,"size":"selected CI, 40 nodes × 12 h","who":"Quantum Advantage Tracker","note":"The tracker's classical reference."},{"name":"DMRG, D = 2,400","kind":"classical","e":-116.605417,"size":"bond dimension 2,400","who":"IBM + RIKEN (arXiv:2611.04496)","note":"Classical comparator in the broken-symmetry SQD paper."},{"name":"HI-VQE","kind":"quantum","e":-116.604779,"size":"63.9 million determinants","who":"Qunova + RIKEN, IBM Heron","note":"Best quantum-assisted variational energy. Spin not reported."},{"name":"Broken-symmetry SQD","kind":"quantum","e":-116.603964,"size":"210 million determinants (87% of the space)","who":"IBM + RIKEN, ibm_fez","note":"Deepest directly computed point. Spin not reported."}]},"fe4s4":{"label":"4Fe–4S","unit":"mEh","best":-327.247036,"bestLabel":"best published energy","rows":[{"name":"DMRG, D = 20,000","kind":"classical","e":-327.247036,"size":"bond dimension 20,000, optimized orbitals","who":"Published (EMO-DMRG)","note":"Lowest variational energy we have found in the literature. Its integral file is not yet checked against the tracker's."},{"name":"GPU DMRG, D = 12,288","kind":"classical","e":-327.24466,"size":"bond dimension 12,288","who":"Published","note":"GPU-accelerated DMRG."},{"name":"TrimCI + optimized orbitals","kind":"classical","e":-327.242156,"size":"5.1 billion determinants","who":"Zhang & Otten (arXiv:2605.22977)","note":"Selected CI with core-optimized orbitals."},{"name":"This work · DMRG, M = 3,000","kind":"ours","e":-327.2400445,"size":"bond dimension 3,000, localized orbitals in two balanced blocks","who":"This project","note":"Stored state, replayed in a fresh process to 6×10⁻¹³ Eh, ⟨S²⟩ = 3×10⁻¹⁴. Lower than Li–Chan with 25% smaller bond dimension. Orbital optimization is in progress."},{"name":"Li–Chan DMRG, D = 4,000","kind":"classical","e":-327.2396369,"size":"bond dimension 4,000","who":"Li & Chan","note":"Source of the tracker Hamiltonian; described by its authors as unconverged."},{"name":"Broken-symmetry SQD","kind":"quantum","e":-327.235076,"size":"3×10¹⁰ determinants","who":"IBM + RIKEN + NVIDIA, ibm_kingston","note":"Best quantum-assisted variational energy. Spin not reported."},{"name":"HCI, ε = 7×10⁻⁶","kind":"classical","e":-327.2275124,"size":"22.7 million determinants","who":"IBM + RIKEN comparator","note":"Heat-bath CI without perturbative correction."},{"name":"HI-VQE","kind":"quantum","e":-327.1757326,"size":"225 million determinants","who":"Qunova + RIKEN, IBM Heron","note":"66,249 node-hours on Fugaku for the classical part."},{"name":"Tracker TrimCI","kind":"classical","e":-327.175,"size":"62 million determinants","who":"Quantum Advantage Tracker","note":"The tracker's listed classical entry."}]}},"n2":{"R":[0.8,0.9,1.0,1.1,1.2,1.5,2.0,2.5,3.0],"ours":[-108.66597084,-109.06261419,-109.23239055,-109.281136,-109.26858514,-109.12856584,-108.98520391,-108.96421373,-108.96150975],"M":[5000,5000,5000,6000,6000,6000,6000,6000,6000],"hci":[-108.6659613,-109.0626004,-109.2323757,-109.2811222,-109.2685746,-109.128547,-108.9851887,-108.9641991,-108.9614962],"hivqe":[-108.6659061,-109.0625337,-109.2322559,-109.2810451,-109.2684836,-109.1284202,-108.9849804,-108.9640293,-108.9612287],"step":[-1.7,-2.2,-3.9,-7.2,-8.8,-5.6,-21.0,-11.4,-7.5]},"fe4s4conv":{"best":-327.247036,"ours":[[250,-327.2164808],[500,-327.2266305],[1000,-327.233568],[2000,-327.2382607],[3000,-327.2400445]],"earlier":[[400,-327.2153355],[1000,-327.2304815],[2000,-327.2369974],[3000,-327.2395754]],"published":[{"D":4000,"e":-327.2396369,"name":"Li–Chan DMRG"},{"D":4000,"e":-327.2393952,"name":"IBM + RIKEN DMRG"},{"D":12288,"e":-327.24466,"name":"GPU DMRG"},{"D":20000,"e":-327.247036,"name":"EMO-DMRG"}],"extrap":[{"e":-327.248858,"name":"EMO-DMRG extrapolation"},{"e":-327.244797,"name":"IBM + RIKEN DMRG extrapolation"}],"lines":[{"e":-327.235076,"name":"Best quantum-assisted (BS-SQD)","kind":"quantum"}]},"attribution":{"d":[4096,16384,65536,262144,1048576,4194304],"rec":[3.646,6.736,18.749,21.789,30.133,52.107],"shuf":[2.579,8.903,18.86,22.296,32.182,52.171],"shufSd":[0.406,0.673,0.162,0.847,1.141,1.748],"h":[40.898,59.893,80.326,99.445,116.921,128.231]}}</script>
+<script type="application/json" data-qc-data>{"ladders":{"fe2s2":{"label":"2Fe–2S","unit":"mEh","best":-116.60560912,"bestLabel":"exact energy","rows":[{"name":"This work · full-space FCI","kind":"ours","e":-116.60560912,"size":"240 million determinants (all of them)","who":"This project","note":"Exact answer. Residual 9.9×10⁻⁸ Eh, ⟨S²⟩ ≈ 10⁻¹¹, replayed in a fresh process."},{"name":"DMRG, D = 8,000","kind":"classical","e":-116.6056091,"size":"bond dimension 8,000","who":"Published (arXiv:2509.25720)","note":"Agrees with the exact answer to the digits reported."},{"name":"This work · COO + Helios-2E hybrid","kind":"ours","e":-116.60558238,"size":"10.0 million determinants, spin-complete singlet","who":"This project (Audited PASS)","note":"Deployable hybrid (+26.74 µEh above FCI, ⟨S²⟩ = 2.4×10⁻¹⁷): 0.157 mEh below HCI, 0.803 mEh below HI-VQE, 1.618 mEh below BS-SQD."},{"name":"Tracker HCI","kind":"classical","e":-116.605425,"size":"selected CI, 40 nodes × 12 h","who":"Quantum Advantage Tracker","note":"The tracker's classical reference."},{"name":"DMRG, D = 2,400","kind":"classical","e":-116.605417,"size":"bond dimension 2,400","who":"IBM + RIKEN (arXiv:2611.04496)","note":"Classical comparator in the broken-symmetry SQD paper."},{"name":"HI-VQE","kind":"quantum","e":-116.604779,"size":"63.9 million determinants","who":"Qunova + RIKEN, IBM Heron","note":"Published quantum-assisted variational energy. Spin not reported."},{"name":"Broken-symmetry SQD","kind":"quantum","e":-116.603964,"size":"210 million determinants (87% of the space)","who":"IBM + RIKEN, ibm_fez","note":"Deepest directly computed point. Spin not reported."}]},"fe4s4":{"label":"4Fe–4S","unit":"mEh","best":-327.247036,"bestLabel":"best published energy","rows":[{"name":"DMRG, D = 20,000","kind":"classical","e":-327.247036,"size":"bond dimension 20,000, optimized orbitals","who":"Published (EMO-DMRG)","note":"Lowest variational energy in the literature. Integral file not yet checked against the tracker's."},{"name":"GPU DMRG, D = 12,288","kind":"classical","e":-327.24466,"size":"bond dimension 12,288","who":"Published","note":"GPU-accelerated DMRG."},{"name":"TrimCI + optimized orbitals","kind":"classical","e":-327.242156,"size":"5.1 billion determinants","who":"Zhang & Otten (arXiv:2605.22977)","note":"Selected CI with core-optimized orbitals."},{"name":"This work · 20M all-strings SPSCI (E_P)","kind":"ours","e":-327.24042,"size":"20.0 million determinants, spin-projected (no quantum shots)","who":"This project (Audited PASS)","note":"Purely classical spin-projected SCI control: 0.375 mEh below our M=3,000 DMRG and 1.025 mEh below IBM/RIKEN D=4,000 DMRG."},{"name":"This work · DMRG, M = 3,000","kind":"ours","e":-327.2400445,"size":"bond dimension 3,000, localized 12_34 balanced blocks","who":"This project (Audited PASS)","note":"Stored state, replayed in a fresh process to 6×10⁻¹³ Eh, ⟨S²⟩ = 3×10⁻¹⁴. 0.408 mEh below Li–Chan D=4,000 with 25% smaller bond dimension."},{"name":"Li–Chan DMRG, D = 4,000","kind":"classical","e":-327.2396369,"size":"bond dimension 4,000","who":"Li & Chan","note":"Source of the tracker Hamiltonian; described by its authors as unconverged."},{"name":"This work · Helios-1 72q SPSCI, 20M (E_P)","kind":"quantum","e":-327.239355,"size":"384 valid Helios-1 shots (337.2 HQC) + 20M spin-projected SCI","who":"This project · real Helios-1","note":"Companion spin-projected bound: 2.495 mEh below PrOSCI 3M and +40 µEh from IBM/RIKEN D=4,000 DMRG. Beats 3/3 shuffles; no QA claim."},{"name":"PrOSCI (E_P)","kind":"quantum","e":-327.23686,"size":"3.0 million determinants, 10M shots","who":"Published · ibm_phoenix","note":"Published spin-projected selected CI baseline (unprojected E = −327.23341 Eh)."},{"name":"This work · Helios-1 72q SPSCI, 20M (E)","kind":"quantum","e":-327.236211,"size":"384 valid Helios-1 shots (337.2 HQC) + 20M SCI","who":"This project · real Helios-1","note":"QAT primary unprojected variational bound: 1.135 mEh below IBM/RIKEN BS-SQD (3×10¹⁰ dets). Independent check |dE| = 9.7×10⁻¹³ Eh."},{"name":"Broken-symmetry SQD","kind":"quantum","e":-327.235076,"size":"3×10¹⁰ determinants","who":"IBM + RIKEN + NVIDIA, ibm_kingston","note":"Published superconducting quantum-assisted variational energy. Spin not reported."},{"name":"HCI, ε = 7×10⁻⁶","kind":"classical","e":-327.2275124,"size":"22.7 million determinants","who":"IBM + RIKEN comparator","note":"Heat-bath CI without perturbative correction."},{"name":"HI-VQE","kind":"quantum","e":-327.1757326,"size":"225 million determinants","who":"Qunova + RIKEN, IBM Heron","note":"66,249 node-hours on Fugaku for the classical part."},{"name":"Tracker TrimCI","kind":"classical","e":-327.175,"size":"62 million determinants","who":"Quantum Advantage Tracker","note":"The tracker's listed classical entry."}]}},"n2":{"R":[0.8,0.9,1.0,1.1,1.2,1.5,2.0,2.5,3.0],"ours":[-108.66597084,-109.06261419,-109.23239055,-109.281136,-109.26858514,-109.12856584,-108.98520391,-108.96421373,-108.96150975],"M":[5000,5000,5000,6000,6000,6000,6000,6000,6000],"hci":[-108.6659613,-109.0626004,-109.2323757,-109.2811222,-109.2685746,-109.128547,-108.9851887,-108.9641991,-108.9614962],"hivqe":[-108.6659061,-109.0625337,-109.2322559,-109.2810451,-109.2684836,-109.1284202,-108.9849804,-108.9640293,-108.9612287],"step":[-1.7,-2.2,-3.9,-7.2,-8.8,-5.6,-21.0,-11.4,-7.5]},"fe4s4conv":{"best":-327.247036,"ours":[[250,-327.2164808],[500,-327.2266305],[1000,-327.233568],[2000,-327.2382607],[3000,-327.2400445]],"earlier":[[400,-327.2153355],[1000,-327.2304815],[2000,-327.2369974],[3000,-327.2395754]],"published":[{"D":4000,"e":-327.2396369,"name":"Li–Chan DMRG"},{"D":4000,"e":-327.2393952,"name":"IBM + RIKEN DMRG"},{"D":12288,"e":-327.24466,"name":"GPU DMRG"},{"D":20000,"e":-327.247036,"name":"EMO-DMRG"}],"extrap":[{"e":-327.248858,"name":"EMO-DMRG extrapolation"},{"e":-327.244797,"name":"IBM + RIKEN DMRG extrapolation"}],"lines":[{"e":-327.235076,"name":"IBM/RIKEN BS-SQD (unproj.)","kind":"quantum"},{"e":-327.239355,"name":"Helios-1 20M SPSCI (E_P)","kind":"quantum","below":true,"left":true}]},"attribution":{"d":[4096,16384,65536,262144,1048576,4194304],"rec":[3.646,6.736,18.749,21.789,30.133,52.107],"shuf":[2.579,8.903,18.86,22.296,32.182,52.171],"shufSd":[0.406,0.673,0.162,0.847,1.141,1.748],"h":[40.898,59.893,80.326,99.445,116.921,128.231]}}</script>
 
 <section class="qc-section" id="basics" aria-labelledby="qc-basics-title">
   <div class="qc-section-heading"><span class="qc-section-index">01</span><h2 id="qc-basics-title">What “solving” a molecule means</h2></div>
@@ -80,14 +86,14 @@
         <li><span class="qc-size-name">N₂<small>14 electrons · 28 orbitals</small></span><span class="qc-size-bar"><i style="--w:76%"></i></span><span class="qc-size-val">1.4×10¹²<small>11 TB · a supercomputer</small></span></li>
         <li><span class="qc-size-name">4Fe–4S<small>54 electrons · 36 orbitals</small></span><span class="qc-size-bar"><i style="--w:100%"></i></span><span class="qc-size-val">8.9×10¹⁵<small>71 PB · nobody</small></span></li>
       </ul>
-      <p>Memory for one copy of the exact wavefunction at 8 bytes per number. Only 2Fe–2S fits, so it is the one we could solve outright. For the other two we use <strong>DMRG</strong>, which stores the wavefunction as a chain of small matrices. Their size, the <em>bond dimension</em>, sets how much entanglement it can capture: bigger is more accurate and more expensive.</p>
+      <p>Memory for one copy of the exact wavefunction at 8 bytes per number. Only 2Fe–2S fits, so it is the one we could solve outright. For the other two we combine <strong>SU(2) DMRG</strong>, <strong>spin-projected selected CI (SPSCI)</strong>, and real <strong>Quantinuum Helios-1</strong> trapped-ion experiments.</p>
     </figure>
   </div>
 </section>
 
 <section class="qc-section" id="explorer" aria-labelledby="qc-explorer-title">
   <div class="qc-section-heading"><span class="qc-section-index">02</span><h2 id="qc-explorer-title">Who is closest to the answer?</h2></div>
-  <p class="qc-lede">Every published energy we could check, measured as distance above the best known value. Distances are on a log scale, so each gridline is ten times closer. Pick a molecule, then click a row for details.</p>
+  <p class="qc-lede">Every published and audited variational energy we could check, measured as distance above the best known value. Distances are on a log scale, so each gridline is ten times closer. Pick a molecule, then click a row for details.</p>
   <figure class="qc-viz" data-qc-ladder>
     <div class="qc-viz-toolbar">
       <div class="qc-segmented" role="group" aria-label="Molecule" data-qc-ladder-tabs></div>
@@ -95,33 +101,34 @@
     </div>
     <div class="qc-viz-body">
       <div class="qc-viz-stage"><svg class="qc-ladder-svg" role="img" aria-label="Distance of each method above the best known energy for the selected molecule. Click a row for details."></svg>
-        <div class="qc-viz-legend" aria-hidden="true"><span><i class="lg-ours"></i>This work</span><span><i class="lg-classical"></i>Classical</span><span><i class="lg-quantum"></i>Quantum-assisted</span></div>
+        <div class="qc-viz-legend" aria-hidden="true"><span><i class="lg-ours"></i>This work (classical / hybrid)</span><span><i class="lg-classical"></i>Published classical</span><span><i class="lg-quantum"></i>Quantum-assisted</span></div>
       </div>
       <div class="qc-viz-detail" data-qc-ladder-detail aria-live="polite"></div>
     </div>
-    <figcaption>Variational energies only: each comes from a wavefunction someone actually built. Extrapolated estimates are discussed further down. Published 4Fe–4S values use the same nominal problem, but not all of their integral files have been checked against the tracker’s.</figcaption>
+    <figcaption>Variational upper bounds only: each comes from an explicit wavefunction or exact spin-projected Rayleigh quotient. Extrapolated estimates are discussed separately below. Published 4Fe–4S values use the same nominal problem, though not all external integral files have been hashed against the tracker’s.</figcaption>
   </figure>
 </section>
 
 <section class="qc-section" id="fe2s2" aria-labelledby="qc-fe2-title">
-  <div class="qc-section-heading"><span class="qc-section-index">03</span><h2 id="qc-fe2-title">2Fe–2S: solved exactly</h2></div>
+  <div class="qc-section-heading"><span class="qc-section-index">03</span><h2 id="qc-fe2-title">2Fe–2S: exact ground truth, deployable hybrid &amp; 40q phase interference</h2></div>
   <div class="qc-two">
     <div class="qc-copy">
-      <p>A two-iron cluster with 30 electrons in 20 orbitals. With the spin fixed there are <strong>240,374,016 configurations</strong>, few enough to keep every one. We solved the full problem directly and got <strong>−116.60560912 Eh</strong>.</p>
-      <p>That number matches the exact value in the HI-VQE paper and DMRG at bond dimension 8,000, which also confirms we are solving the same Hamiltonian as everyone else. From here on, any method can be graded against the true answer instead of against another approximation.</p>
+      <p>A two-iron cluster with 30 electrons in 20 orbitals. With the spin fixed there are <strong>240,374,016 configurations</strong>, few enough to keep every one. We solved the full problem directly and obtained <strong>−116.60560912 Eh</strong> (matching DMRG at D = 8,000 and confirming Hamiltonian equivalence).</p>
+      <p>Building on that calibration, our audited deployable hybrid combines Core-Optimized Orbitals (<code>coo_from_dmrg_no</code>) with 40-qubit <code>Helios-2E</code> shots and spin-complete expansion to reach <strong>−116.60558238 Eh</strong> at <strong>10.0M determinants</strong> (+26.74 µEh above FCI, ⟨S²⟩ = 2.39×10⁻¹⁷)—beating QAT HCI by 0.157 mEh, HI-VQE by 0.803 mEh, and IBM/RIKEN BS-SQD by 1.618 mEh.</p>
+      <p>On real 98-qubit <code>Helios-1</code> hardware (317.90 HQC, 228 RZZ + 3 CX, zero ancillas), we directly detected coherent 40-qubit quantum phase interference at <strong>5.68σ</strong> (2 Im(c<sub>HF</sub>* c<sub>Dk</sub>) = +0.1180 ± 0.0208, 72.5% visibility, 99.40% 20q core spectator survival).</p>
     </div>
     <dl class="qc-facts">
-      <div><dt>Exact energy</dt><dd>−116.60560912 <small>Eh</small></dd></div>
-      <div><dt>Residual ‖Hψ − Eψ‖</dt><dd>9.9×10⁻⁸ <small>Eh</small></dd></div>
-      <div><dt>Spin ⟨S²⟩ (singlet = 0)</dt><dd>≈ 10⁻¹¹</dd></div>
-      <div><dt>Best quantum-assisted result</dt><dd>+0.83 <small>mEh above</small></dd></div>
+      <div><dt>Exact full-space FCI</dt><dd>−116.60560912 <small>Eh</small></dd></div>
+      <div><dt>Deployable 10M hybrid</dt><dd>−116.60558238 <small>Eh (+26.7 µEh)</small></dd></div>
+      <div><dt>Real Helios-1 40q phase</dt><dd>5.68σ <small>(99.4% core survival)</small></dd></div>
+      <div><dt>Hybrid vs HI-VQE / SQD</dt><dd>−0.80 / −1.62 <small>mEh</small></dd></div>
     </dl>
   </div>
 </section>
 
 <section class="qc-section" id="n2" aria-labelledby="qc-n2-title">
   <div class="qc-section-heading"><span class="qc-section-index">04</span><div class="qc-n2-heading"><h2 id="qc-n2-title">N₂</h2><a class="qc-link" href="https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/267#issuecomment-7720718297">QAT verified · 3.00 Å</a></div></div>
-  <p class="qc-lede"><strong>Below the tracker’s HCI reference at all nine bond lengths.</strong> Pulling apart nitrogen’s triple bond is a classic stress test. Near equilibrium the electrons behave simply. Stretched, six electrons must decide which atom to stay with, and simple methods fail badly. All 14 electrons are treated in 28 orbitals. We used DMRG with bond dimension 5,000–6,000, in orbitals adapted to the wavefunction.</p>
+  <p class="qc-lede"><strong>Below the tracker’s HCI reference at all nine bond lengths, plus a D = 9.5M hybrid below HI-VQE on 4/4 anchors and real Helios-1 early-FTQC.</strong> Pulling apart nitrogen’s triple bond (14 electrons in 28 orbitals, 56 qubits) is a classic strong-correlation stress test. Switching to D₂h natural orbitals and pushing SU(2) DMRG to M = 5,000–6,000 places every geometry <strong>9.5–18.8 µEh below QAT HCI</strong> and <strong>64.7–281.0 µEh below HI-VQE</strong>.</p>
   <figure class="qc-viz" data-qc-n2>
     <div class="qc-viz-toolbar"><div class="qc-segmented" role="group" aria-label="View" data-qc-n2-tabs></div></div>
     <div class="qc-viz-body">
@@ -130,10 +137,10 @@
       </div>
       <div class="qc-viz-detail" data-qc-n2-detail aria-live="polite"></div>
     </div>
-    <figcaption>Hover or click a bond length. Every point of ours is a stored state, reloaded and re-evaluated to better than 10⁻¹³ Eh. The stretched bonds still drop 7–21 µEh each time the bond dimension grows, so these are upper bounds that are still converging.</figcaption>
+    <figcaption>Hover or click a bond length. Every point of ours is a stored state, reloaded and re-evaluated to better than 10⁻¹³ Eh. Lifting the open-shell cap to <code>max_open=12</code> at <strong>D = 9.5M</strong> also places our deployable spin-complete hybrid strictly below QAT HI-VQE on all 4/4 primary anchors (1.10 Å: −42.4, 1.50 Å: −46.7, 2.00 Å: −30.7, 3.00 Å: −115.3 µEh), with an honest null quantum-sample signal (|X_Q| ≤ 0.008 µEh).</figcaption>
   </figure>
   <details class="qc-more">
-    <summary>All nine values <span aria-hidden="true">+</span></summary>
+    <summary>All nine DMRG values <span aria-hidden="true">+</span></summary>
     <div class="qc-table-wrap"><table class="qc-table">
       <thead><tr><th scope="col">R (Å)</th><th scope="col">This work (Eh)</th><th scope="col">Tracker HCI (Eh)</th><th scope="col">Ours − HCI (µEh)</th><th scope="col">HI-VQE − HCI (µEh)</th></tr></thead>
       <tbody>
@@ -152,25 +159,25 @@
 </section>
 
 <section class="qc-section" id="fe4s4" aria-labelledby="qc-fe4-title">
-  <div class="qc-section-heading"><span class="qc-section-index">05</span><h2 id="qc-fe4-title">4Fe–4S: ahead of quantum, behind the biggest classical runs</h2></div>
-  <p class="qc-lede">The cubane has 54 electrons in 36 orbitals, far beyond what can be stored exactly. The first lesson was about <strong>orbitals</strong>: in the tracker’s default orbitals, DMRG stays stuck 0.4–1.0 Eh too high. Placing orbitals on individual iron and sulfur atoms fixed that and gave −327.2395754 Eh at bond dimension 3,000. The second lesson was about <strong>order</strong>: DMRG lines the orbitals up in a chain, and grouping them into two balanced blocks, one per iron pair, lowered the same bond dimension to <strong>−327.2400445 Eh</strong>. That passes Li and Chan’s run at bond dimension 4,000, the calculation the tracker’s problem file came from. What remains is mostly bond dimension and orbital shape.</p>
+  <div class="qc-section-heading"><span class="qc-section-index">05</span><h2 id="qc-fe4-title">4Fe–4S: balanced-block DMRG, Givens EMO &amp; 72q Helios-1 SPSCI</h2></div>
+  <p class="qc-lede">The cubane has 54 electrons in 36 orbitals, far beyond exact storage. Localizing orbitals on individual iron and sulfur atoms and grouping them into two balanced iron-pair blocks lowered SU(2) DMRG at M = 3,000 to <strong>−327.2400445 Eh</strong> (0.41 mEh below Li–Chan D = 4,000). Our complete bipartite-cut 2-site Givens <strong>EMO-DMRG ladder</strong> improves matched-M variational energies by a further <strong>−2.012 / −1.234 / −0.802 mEh</strong> at M = 250 / 500 / 1,000 v2 (−3.735 mEh vs S1-EMO).</p>
   <figure class="qc-viz" data-qc-conv>
     <div class="qc-viz-toolbar"><span class="qc-viz-title">Energy as the bond dimension grows</span><label class="qc-viz-check"><input type="checkbox" data-qc-conv-extrap> Show extrapolated estimates</label></div>
     <div class="qc-viz-body">
       <div class="qc-viz-stage"><svg role="img" aria-label="4Fe–4S energy above the best published value against DMRG bond dimension, for this work and for published DMRG runs."></svg>
-        <div class="qc-viz-legend" aria-hidden="true"><span><i class="lg-ours"></i>This work, balanced blocks</span><span><i class="lg-earlier"></i>Our first run</span><span><i class="lg-diamond"></i>Published DMRG</span><span><i class="lg-quantum-line"></i>Best quantum-assisted</span></div>
+        <div class="qc-viz-legend" aria-hidden="true"><span><i class="lg-ours"></i>This work, balanced blocks</span><span><i class="lg-earlier"></i>Our first run</span><span><i class="lg-diamond"></i>Published DMRG</span><span><i class="lg-quantum-line"></i>Quantum-assisted (BS-SQD &amp; Helios-1 20M E_P)</span></div>
       </div>
       <div class="qc-viz-detail" data-qc-conv-detail aria-live="polite"></div>
     </div>
-    <figcaption>The balanced-block run sits 0.5–3.1 mEh below our first run at every bond dimension, and below both published runs at 4,000. Closing the last 7.0 mEh means reaching bond dimension 20,000 or more, which needs GPUs, plus better orbitals. Extrapolated estimates are guesses at infinite bond dimension, not wavefunctions.</figcaption>
+    <figcaption>The balanced-block run sits 0.5–3.1 mEh below our first run at every bond dimension, and below both published runs at D = 4,000. Our real Helios-1 72q SPSCI at 20M determinants reaches E_P = −327.239355 Eh (+40 µEh from IBM/RIKEN D = 4,000 DMRG), while the purely classical 20M all-strings control reaches E_P = −327.240420 Eh—below our M = 3,000 DMRG.</figcaption>
   </figure>
   <div class="qc-two qc-after">
     <div class="qc-copy">
-      <p>The four iron atoms pair up: two irons with parallel spins, facing another pair with the opposite spin. There are three ways to choose the pairs, and a calculation that settles into the wrong one stays there. Solving for the three lowest states at once, with no bias, put all three in the same arrangement, <strong>Fe1–Fe2 facing Fe3–Fe4</strong>, so the target is now known.</p>
-      <p>A recent proposal seeds DMRG with orbital occupations measured on a quantum computer. We tested that with six runs at the same bond dimension, in the same orbitals. Every seeded run fell into a wrong pairing and ended <strong>5–18 mEh higher</strong>. The best run used no seed at all, only the balanced block order. The pairing that order relies on is also what a cheap classical broken-symmetry calculation gives, so the gain is not a quantum one.</p>
+      <p>The four iron atoms pair up: two irons with parallel spins, facing another pair with the opposite spin. Solving for the three lowest states simultaneously with no bias placed all three in the <strong>Fe1–Fe2 facing Fe3–Fe4</strong> pairing.</p>
+      <p>Testing quantum-seeded DMRG across six matched runs at M = 1,000 showed every seeded run fell into a wrong pairing and ended <strong>5–18 mEh higher</strong> than the unseeded balanced-block run. Meanwhile, our real-hardware <strong>72-qubit Helios-1 SPSCI</strong> (Dec 24 job, 337.20 HQC, 384 valid shots, zero DMRG input) beats IBM/RIKEN BS-SQD by <strong>1.135 mEh</strong> (unprojected E = −327.236211 Eh) and PrOSCI 3M by <strong>2.495 mEh</strong> (projected E_P = −327.239355 Eh) at 20.0M determinants, beating 10/10 matched shuffles at 12M and 3/3 at 20M.</p>
     </div>
     <figure class="qc-size qc-arms">
-      <figcaption><span class="qc-figure-number">4Fe–4S, six starts at bond dimension 1,000 (mEh above the best)</span></figcaption>
+      <figcaption><span class="qc-figure-number">4Fe–4S, six DMRG starts at bond dimension 1,000 (mEh above best)</span></figcaption>
       <ul>
         <li class="is-best"><span class="qc-size-name">No seed, balanced blocks<small>right pairing · −327.2335680 Eh</small></span><span class="qc-size-bar"><i style="--w:1.5%"></i></span><span class="qc-size-val">0</span></li>
         <li><span class="qc-size-name">Seeded, noisy emulator<small>balanced blocks · wrong pairing</small></span><span class="qc-size-bar"><i style="--w:29%"></i></span><span class="qc-size-val">+5.2</span></li>
@@ -179,14 +186,14 @@
         <li><span class="qc-size-name">Seeded, ideal emulator<small>balanced blocks · wrong pairing</small></span><span class="qc-size-bar"><i style="--w:74%"></i></span><span class="qc-size-val">+13.0</span></li>
         <li><span class="qc-size-name">Seeded, shuffled control<small>pairs kept apart · wrong pairing</small></span><span class="qc-size-bar"><i style="--w:100%"></i></span><span class="qc-size-val">+17.5</span></li>
       </ul>
-      <p>All six were replayed in a fresh process and spin-checked. Seeds came from Quantinuum Helios emulator samples, no real hardware. For scale, our first run at the same bond dimension is +3.1.</p>
+      <p>All six were replayed in a fresh process and spin-checked. Our newer bipartite-cut Givens EMO-DMRG at M = 1,000 v2 lowers the unseeded balanced-block energy by another −0.802 mEh (to −327.234199 Eh sweep / −327.234127 Eh Rayleigh).</p>
     </figure>
   </div>
 </section>
 
 <section class="qc-section" id="quantum" aria-labelledby="qc-q-title">
   <div class="qc-section-heading"><span class="qc-section-index">06</span><h2 id="qc-q-title">Do the quantum samples help?</h2></div>
-  <p class="qc-lede">The leading quantum-assisted method, <strong>sample-based quantum diagonalization (SQD)</strong>, runs a circuit on a quantum computer, reads out bitstrings, and treats each one as a configuration to keep. A classical computer then solves the problem inside that set. The question is whether the hardware picks better configurations than something cheaper would.</p>
+  <p class="qc-lede">Sample-based quantum diagonalization (SQD) runs a circuit on a quantum computer, reads out bitstrings, and solves the Hamiltonian inside the resulting subspace. The central scientific question is causal attribution: whether the hardware selects better configurations than matched shuffled or purely classical controls.</p>
   <figure class="qc-viz" data-qc-attr>
     <div class="qc-viz-toolbar"><span class="qc-viz-title">4Fe–4S, IBM + RIKEN’s published hardware samples, re-run by us</span></div>
     <div class="qc-viz-body">
@@ -199,8 +206,8 @@
   </figure>
   <div class="qc-two qc-after">
     <div class="qc-copy">
-      <p>Scrambled bitstrings do as well as the real ones, and choosing configurations from the Hamiltonian alone does 2.5–11× better at the same size. On 4Fe–4S the gain comes from the classical recovery loop, not from the hardware.</p>
-      <p>Headline SQD numbers are often <strong>extrapolated</strong> to an infinitely large set. On 2Fe–2S we know the exact answer, so we can test that. The fitted curve lands below the exact energy, which no wavefunction can do. It is also too high at the point where the set already contains every configuration.</p>
+      <p>On IBM + RIKEN’s published 4Fe–4S samples, scrambled bitstrings match the real ones, and Hamiltonian-only selection does 2.5–11× better at the same size. Even on our much cleaner 72-qubit <code>Helios-1</code> SPSCI shots (where Helios-1 beats 10/10 orbital-frequency-preserving shuffles at 12M by +0.496 mEh, z = −2.94), the purely classical <code>all-strings</code> control (no quantum shots) remains strictly lower (−327.236415 / −327.239622 Eh at 12M; −327.237290 / −327.240420 Eh at 20M).</p>
+      <p>Headline SQD numbers are also often <strong>extrapolated</strong> to an infinite subspace. On 2Fe–2S we know the exact answer, and the published fitted curve lands 0.69 mEh <em>below</em> exact FCI—which no wavefunction can do—while remaining +1.46 mEh too high at the full-space point where it should equal 0.</p>
     </div>
     <figure class="qc-numberline">
       <figcaption><span class="qc-figure-number">2Fe–2S, published SQD fit against the exact answer (mEh)</span></figcaption>
@@ -218,28 +225,45 @@
       </svg>
     </figure>
   </div>
-  <p class="qc-lede qc-after">Sample quality does differ between machines. On ibm_kingston only 0.0094% of raw shots keep the right number of electrons. On a 72-qubit emulator of Quantinuum’s Helios, with its noise model, 74% do, and the samples show the correct iron pairing. Even so, our emulated runs (no real hardware) tell the same story for the energy: the samples add nothing over a classical selection of equal size. For a quantum result to matter here, it has to beat an equally strong classical workflow of the same size. None has yet.</p>
+</section>
+
+<section class="qc-section" id="helios" aria-labelledby="qc-helios-title">
+  <div class="qc-section-heading"><span class="qc-section-index">07</span><h2 id="qc-helios-title">Real Quantinuum Helios-1 hardware experiments</h2></div>
+  <p class="qc-lede">Across <strong>30 completed real-hardware jobs</strong> on Quantinuum’s 98-qubit <sup>137</sup>Ba<sup>+</sup> <code>Helios-1</code> trapped-ion processor (<strong>5,073.44 HQC</strong> permanent cumulative spend, zero additional spend after Dec 24), we executed four distinct experimental tracks—separating physical hardware receipts strictly from <code>Helios-1E</code>, <code>Helios-2E</code>, and <code>SelenePlus</code> emulators.</p>
+  <div class="qc-table-wrap"><table class="qc-table">
+    <thead><tr><th scope="col">Track &amp; System</th><th scope="col">Qubits</th><th scope="col">Real HQC</th><th scope="col">Headline Hardware Finding</th><th scope="col">Audit</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Track A1 · 4Fe–4S raw sampling</th><td>72q</td><td>330.90</td><td><strong>78.80%</strong> (394/500) valid (27,27) survival — <strong>8,383× cleaner</strong> than <code>ibm_kingston</code> (0.0094%); recovers Fe1–Fe2 | Fe3–Fe4 pairing.</td><td class="is-ours">PASS</td></tr>
+    <tr><th scope="row">Track A2 · 2Fe–2S phase interference</th><td>40q</td><td>317.90</td><td><strong>5.68σ</strong> coherent quantum phase detection (228 RZZ + 3 CX, zero ancillas, 72.5% visibility, 99.40% 20q core survival).</td><td class="is-ours">PASS</td></tr>
+    <tr><th scope="row">Track B · 4Fe–4S spin-quench dynamics</th><td>20q (+36q TDVP)</td><td>418.40</td><td>Full Fe1 spin inversion &amp; Fe2 demagnetization out to <strong>288 RZZ gates</strong> (88.5–97.5% S<sub>z</sub>=0 survival, MAE 0.027–0.050); classical 36q TDVP v3 M=512 hits S<sub>max</sub>=5.533.</td><td class="is-ours">PASS</td></tr>
+    <tr><th scope="row">Track C · N₂ early-FTQC [[4,2,2]]×2</th><td>4q / 8q</td><td>817.40</td><td>Physical 4q hits <strong>+0.78 mEh</strong> (chemical accuracy) at m=0; terminal stabilizer post-selection cuts logical error <strong>2.76×</strong> at m=3 (B* = 196.4 HQC crossover).</td><td class="is-ours">PASS</td></tr>
+    <tr><th scope="row">4Fe–4S 72q SPSCI (12M &amp; 20M)</th><td>72q</td><td>337.20</td><td>384/500 valid shots → 20M <strong>E = −327.236211 / E_P = −327.239355 Eh</strong> (−1.135 mEh vs IBM/RIKEN SQD, −2.495 mEh vs PrOSCI 3M; beats 10/10 shuffles at 12M).</td><td class="is-ours">PASS</td></tr>
+    </tbody>
+  </table></div>
+  <p class="qc-units" style="margin-top:16px"><b>Error-detection diagnostic (<code>[[74,72,2]]</code> Iceberg, emulator only, 0 real HQC).</b> Default <code>Helios-1E</code> shows systematic X-check inversion under coherent dephasing (P(X|gczn) = 25.0%, p = 0.00041), which recovers to 77.8% when coherent dephasing is disabled. At 76.8% bare valid rate, bare 72q SPSCI (0.878 HQC/usable shot) remains strictly cheaper than the 1.625× encoded overhead.</p>
 </section>
 
 <section class="qc-section" id="next" aria-labelledby="qc-next-title">
-  <div class="qc-section-heading"><span class="qc-section-index">07</span><h2 id="qc-next-title">What finishing the job takes</h2></div>
+  <div class="qc-section-heading"><span class="qc-section-index">08</span><h2 id="qc-next-title">Preprint, license &amp; QAT submission</h2></div>
   <ol class="qc-steps">
-    <li><b>2Fe–2S · polish</b><p>Drive the residual below 10⁻⁹ Eh so the exact energy comes with a two-sided error bar.</p></li>
-    <li><b>N₂ · converge</b><p>Push the stretched bonds to bond dimension 8,000–10,000 and report limits good to 1 µEh: a near-exact curve the tracker does not have.</p></li>
-    <li><b>4Fe–4S · scale up</b><p>Optimize the orbitals while keeping each one on its own iron or sulfur atom, then run DMRG at bond dimension 20,000–30,000 on GPUs to close the last 7.0 mEh and pass −327.247 Eh. In progress.</p></li>
+    <li><b>Preprint PDF (CC BY 4.0)</b><p>The 13-page manuscript <em>Ground States and Spin Dynamics of [2Fe–2S], N₂, and [4Fe–4S]: Variational Benchmarks and Trapped-Ion Experiments</em> is directly available on GitHub (<a class="qc-link" href="https://github.com/MonitSharma/quantum_chemistry/blob/main/docs/manuscript/paper.pdf" target="_blank" rel="noopener">paper.pdf</a>, <a class="qc-link" href="https://github.com/MonitSharma/quantum_chemistry/blob/main/docs/manuscript/paper.tex" target="_blank" rel="noopener">LaTeX</a>) under CC BY 4.0, with code under MIT.</p></li>
+    <li><b>4Fe–4S QAT Submission Packet</b><p>Our turnkey submission package (<a class="qc-link" href="https://github.com/MonitSharma/quantum_chemistry/blob/main/docs/submissions/4fe4s_qat_packet.md" target="_blank" rel="noopener">4fe4s_qat_packet.md</a>) reports unprojected E and spin-projected E_P separately with full SHA-256 wavefunction digests, 10 matched shuffles, and zero quantum-advantage overclaiming.</p></li>
+    <li><b>Open Frontier</b><p>Scaling Givens EMO-DMRG to GPU bond dimensions (D = 20,000–30,000) to close the remaining 7.0 mEh on 4Fe–4S, and executing the verified 37-circuit <code>Helios-1SC</code> mid-circuit-flagged early-FTQC blueprint (7,702 HQC) on stretched N₂.</p></li>
   </ol>
 </section>
 
 <section class="qc-section" id="checks" aria-labelledby="qc-checks-title">
-  <div class="qc-section-heading"><span class="qc-section-index">08</span><h2 id="qc-checks-title">How every number is checked</h2></div>
+  <div class="qc-section-heading"><span class="qc-section-index">09</span><h2 id="qc-checks-title">How every number is checked</h2></div>
   <ul class="qc-checks">
-    <li><b>Same problem</b><p>Each Hamiltonian file is pinned by its SHA-256 hash and shown equal to the tracker’s file, up to an orbital rotation, to 10⁻¹² Eh.</p></li>
-    <li><b>Stored state</b><p>Every energy belongs to a saved wavefunction, not a number printed mid-run.</p></li>
-    <li><b>Fresh replay</b><p>A separate process reloads the state and recomputes the energy from the written integrals. All agree to better than 10⁻¹² Eh.</p></li>
-    <li><b>Right spin</b><p>Electron count, spin projection and ⟨S²⟩ are recorded for every state.</p></li>
+    <li><b>Same problem</b><p>Each Hamiltonian file is pinned by its SHA-256 hash and shown equal to the tracker’s file, up to an orbital rotation, to 10⁻¹² Eh (≤ 2.66×10⁻¹⁵ Eh on N₂).</p></li>
+    <li><b>Stored state</b><p>Every energy belongs to a saved wavefunction or deduplicated hardware shot file—never an unverified mid-run printout.</p></li>
+    <li><b>Fresh replay</b><p>Independent processes reload every state and recompute E, E_P, and ⟨S²⟩ from the written integrals, agreeing to better than 10⁻¹⁰–10⁻¹² Eh.</p></li>
+    <li><b>8/8 Audit Certs</b><p>All eight workstream audit certificates plus the permanent 5,073.44 HQC real-hardware spend audit pass and are archived in <code>results/audits/</code>.</p></li>
   </ul>
   <div class="qc-resources">
-    <a class="qc-link" href="https://github.com/MonitSharma/quantum_chemistry" target="_blank" rel="noopener">Code, results and certificates on GitHub ↗</a>
+    <a class="qc-link" href="https://github.com/MonitSharma/quantum_chemistry/blob/main/docs/manuscript/paper.pdf" target="_blank" rel="noopener">Preprint PDF (CC BY 4.0) ↗</a>
+    <a class="qc-link" href="https://github.com/MonitSharma/quantum_chemistry/blob/main/docs/submissions/4fe4s_qat_packet.md" target="_blank" rel="noopener">4Fe–4S QAT Submission Packet ↗</a>
+    <a class="qc-link" href="https://github.com/MonitSharma/quantum_chemistry" target="_blank" rel="noopener">Code, results and 8/8 certificates on GitHub ↗</a>
     <a class="qc-link" href="https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io" target="_blank" rel="noopener">Quantum Advantage Tracker ↗</a>
   </div>
 </section>

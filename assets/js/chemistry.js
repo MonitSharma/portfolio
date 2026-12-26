@@ -188,7 +188,7 @@
       el('text', { x: 12, y: (T + B) / 2, transform: 'rotate(-90 12 ' + (T + B) / 2 + ')', 'text-anchor': 'middle', class: 'qc-axis-title' }, svg, 'mEh above the best published energy');
       c.lines.forEach(function (l) {
         el('line', { x1: L, x2: R, y1: y(gap(l.e)), y2: y(gap(l.e)), class: 'qc-refline is-' + l.kind }, svg);
-        el('text', { x: R, y: y(gap(l.e)) - 6, 'text-anchor': 'end', class: 'qc-ref-label is-' + l.kind }, svg, l.name + ' · +' + gap(l.e).toFixed(1));
+        el('text', { x: l.left ? L + 6 : R, y: y(gap(l.e)) + (l.below ? 14 : -6), 'text-anchor': l.left ? 'start' : 'end', class: 'qc-ref-label is-' + l.kind }, svg, l.name + ' · +' + gap(l.e).toFixed(1));
       });
       if (box.checked) c.extrap.forEach(function (l, i) {
         el('line', { x1: x(8000), x2: R, y1: y(gap(l.e)), y2: y(gap(l.e)), class: 'qc-refline is-extrap' }, svg);

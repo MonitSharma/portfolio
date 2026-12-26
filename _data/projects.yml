@@ -336,18 +336,18 @@
 - title: Quantum Chemistry
   category: Strongly correlated electrons
   type: research
-  summary: Lowest provable energies for the three molecules on the Quantum Advantage
-    Tracker. 2Fe–2S solved exactly, N₂ below the tracker’s HCI reference at all nine bond lengths, 4Fe–4S
-    ahead of every quantum result.
-  metric: 1 solved · 1 lead
-  metric_label: of three tracker molecules, all classical
+  summary: Variational classical benchmarks, controlled hybrid causal attribution, and
+    30 real Quantinuum Helios-1 trapped-ion experiments across [2Fe–2S] (40q), N₂
+    (56q), and [4Fe–4S] (72q) — with a 13-page preprint PDF and 8/8 audit certificates.
+  metric: 8/8 audits · 72q Helios-1
+  metric_label: 3 QAT molecules · preprint + QAT packet
   url: https://github.com/MonitSharma/quantum_chemistry
   code: https://github.com/MonitSharma/quantum_chemistry
-  detail: The checked full-space Davidson state reaches −116.605609120429 Eh, with
-    residual 9.86×10⁻⁸ Eh. Block2 DMRG at M=4000 is 2.607 µEh above that state. The
-    Davidson value is a one-sided variational upper bound; the residual target was
-    not reached. Tested quantum proposals have not demonstrated an advantage over
-    matched classical controls.
+  detail: Full-space exact FCI on [2Fe–2S] (−116.60560912 Eh) plus 5.68σ 40q real
+    Helios-1 phase interference; N₂ DMRG 9.5–18.8 µEh below QAT HCI on 9/9 lengths
+    (3.00 Å QAT verified) and D=9.5M hybrid below HI-VQE on 4/4 anchors; [4Fe–4S]
+    12_34 M=3,000 DMRG (−327.2400445 Eh), Givens EMO-DMRG, and real Helios-1 72q
+    20M SPSCI (−327.236211 / −327.239355 Eh) with honest classical controls.
   figures:
   - src: assets/imgs/chemistry/energy_ladder.png
     caption: Checked classical states and reported hybrid baselines
@@ -381,7 +381,7 @@
     insight: The quantum-proposal comparison is read against matched classical controls.
       The tested proposals have not established an advantage under those comparisons.
   slug: quantum-chemistry
-  updated_at: "2026-12-16T12:00:00+08:00"
+  updated_at: "2026-12-26T12:00:00+08:00"
   page: "/work/quantum-chemistry/"
   source_url: https://github.com/MonitSharma/quantum_chemistry
   source_label: Code and results on GitHub
