@@ -1,6 +1,10 @@
 # Newest first. `new: true` adds a “New” tag on the home page.
 - date: "2026-12"
   new: true
+  content: "We posted a **[supplement to our Shor paper](https://zenodo.org/records/25658681)** on **Zenodo**. Building on the recent Shor Cuts techniques of Chailloux et al., it brings the estimated cost of factoring RSA-2048 to about 0.51 billion Toffoli gates within 3,000 logical qubits, from 0.83 billion in our paper, and below 0.4 billion with about 5,100 logical qubits. The **[project page](/portfolio/work/shor-quantum-factoring/#shor-cuts)** has the updated results (26 December 2026)."
+
+- date: "2026-12"
+  new: true
   content: "Published our 13-page preprint **[Ground States and Spin Dynamics of [2Fe–2S], N₂, and [4Fe–4S]](https://zenodo.org/records/25650255)** on **Zenodo** (`10.5281/zenodo.25650255`) alongside the updated **[project page](/portfolio/work/quantum-chemistry/)** and **[4Fe–4S QAT submission packet](https://github.com/MonitSharma/quantum_chemistry/blob/main/docs/submissions/4fe4s_qat_packet.md)** (26 December 2026)."
 
 - date: "2026-12"
