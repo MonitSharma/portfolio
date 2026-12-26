@@ -141,17 +141,18 @@
 
     function describeSC(row) {
       const regLabel = scRegime === 'fips' ? 'FIPS 186-5 (m = 1016)' : 'General RSA-2048 (m = 1024)';
-      const origGain = row.orig_tfact ? pct((row.tfact / row.orig_tfact - 1) * 100) : 'New re-optimized';
+      const kindLabel = row.kind === 'sbl_fast' ? 'Bit-linear + native adders · ' : row.kind === 'sbl_phase' ? 'Bit-linear phase · ' : row.kind === 'reoptimized' ? 'Re-optimized · ' : '';
+      const constrTxt = row.tfact_constr ? `${(row.tfact_constr / 1e9).toFixed(4)}B` : '—';
       detail.innerHTML = `
-        <p class="shor-detail-kicker is-sc-kicker">+ Shor Cuts (Dec 2026) · ${esc(regLabel)}</p>
-        <h4>${esc(row.kind === 'reoptimized' ? 'Re-optimized ' : '')}${row.k}-prime sharing <span>s = ${row.s}, k = ${row.k} · ${row.shots.toFixed(2)} shots</span></h4>
+        <p class="shor-detail-kicker is-sc-kicker">Dec 26 Next Frontier · ${esc(regLabel)}</p>
+        <h4>${esc(kindLabel)}${row.k}-prime sharing <span>s = ${row.s}${row.w1 ? ', w₁ = ' + row.w1 : ''}, k = ${row.k} · ${row.shots.toFixed(2)} shots</span></h4>
         <dl>
           <div><dt>Logical qubits</dt><dd>${int(row.qubits)}</dd></div>
           <div><dt>Toffolis / factoring</dt><dd>${(row.tfact / 1e9).toFixed(4)}B</dd></div>
+          <div><dt>Constructive UB</dt><dd>${esc(constrTxt)}</dd></div>
           <div><dt>Surface Code</dt><dd>${row.sc_days < 1 ? (row.sc_days * 24).toFixed(1) + ' h' : row.sc_days.toFixed(2) + ' d'}</dd></div>
-          <div><dt>vs. Nov paper</dt><dd class="is-sc-better">${esc(origGain)}</dd></div>
         </dl>
-        <p>N_PHI = 18 phase-gradient oracle + multilog post-processing. Surface Code footprint: ${int(row.sc_phys_q)} physical qubits · LDPC-Cat: ${row.cat_days < 1 ? (row.cat_days * 24).toFixed(1) + ' h' : row.cat_days.toFixed(2) + ' d'}.</p>`;
+        <p>Honest n_add = ℓ rounding loss · certified all-primes η. Surface Code: ${int(row.sc_phys_q)} phys Q · LDPC-Cat: ${row.cat_days < 1 ? (row.cat_days * 24).toFixed(1) + ' h' : row.cat_days.toFixed(2) + ' d'} · Cain Bal: ${row.cain_bal_yr ? row.cain_bal_yr.toFixed(2) + ' yr' : '—'}.</p>`;
     }
 
     function describe(row) {
@@ -181,17 +182,20 @@
       const narrow = W < 520;
       const m = { l: narrow ? 39 : 52, r: 18, t: 16, b: 44 };
       const scOn = Boolean(showSC?.checked && scData);
-      const x0 = scOn ? 1170 : 1230, x1 = 3090, y0 = scOn ? 0.50e9 : 0.72e9, y1 = scOn ? 26e9 : 13e9;
+      const x0 = scOn ? 1170 : 1230, x1 = scOn ? 5220 : 3090, y0 = scOn ? 0.32e9 : 0.72e9, y1 = scOn ? 26e9 : 13e9;
       const px = q => m.l + (q - x0) / (x1 - x0) * (W - m.l - m.r);
       const py = t => H - m.b - Math.log(t / y0) / Math.log(y1 / y0) * (H - m.t - m.b);
 
-      const yTicks = scOn ? [0.6, 1, 2, 3, 5, 10, 20] : [0.8, 1, 1.5, 2, 3, 5, 8, 12];
+      const yTicks = scOn ? [0.4, 0.6, 1, 2, 3, 5, 10, 20] : [0.8, 1, 1.5, 2, 3, 5, 8, 12];
       for (const t of yTicks) {
         const y = py(t * 1e9);
         svg.append(el('line', { x1: m.l, x2: W - m.r, y1: y, y2: y, class: 'viz-grid' }));
         svg.append(el('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end', class: 'viz-tick' }, t + 'B'));
       }
-      for (const q of narrow ? [1500, 2000, 2500, 3000] : [1300, 1600, 1900, 2200, 2500, 2800, 3000]) {
+      const xTicks = scOn
+        ? (narrow ? [1500, 2500, 3500, 4500] : [1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000])
+        : (narrow ? [1500, 2000, 2500, 3000] : [1300, 1600, 1900, 2200, 2500, 2800, 3000]);
+      for (const q of xTicks) {
         svg.append(el('text', { x: px(q), y: H - m.b + 18, 'text-anchor': 'middle', class: 'viz-tick' }, int(q)));
       }
       svg.append(el('line', { x1: m.l, x2: W - m.r, y1: py(y0), y2: py(y0), class: 'viz-axis' }));
@@ -266,10 +270,10 @@
         }));
         for (const r of scRows) {
           const x = px(r.qubits), y = py(r.tfact);
-          const isReopt = r.kind === 'reoptimized';
+          const isReopt = r.kind === 'reoptimized' || r.kind === 'sbl_fast';
           const g = el('g', { class: 'viz-row viz-sc-row' + (r === selectedSC ? ' is-selected' : ''), tabindex: 0, role: 'button' });
           marks.push([r, g]);
-          g.append(el('circle', { cx: x, cy: y, r: isReopt ? 5 : 3.8, class: 'viz-sc-dot' + (isReopt ? ' is-reopt' : '') }));
+          g.append(el('circle', { cx: x, cy: y, r: isReopt ? 4.4 : 3.4, class: 'viz-sc-dot' + (isReopt ? ' is-reopt' : '') }));
           g.append(el('circle', { cx: x, cy: y, r: 8, class: 'viz-hit' }));
           const selectSC = () => {
             selectedSC = r;
@@ -278,7 +282,7 @@
           };
           g.addEventListener('click', selectSC);
           g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectSC(); } });
-          hover(g, () => `<strong>+ Shor Cuts (${isReopt ? 're-optimized' : 'drop-in'})</strong><br>${int(r.qubits)} qubits · s = ${r.s}, k = ${r.k} · ${r.shots.toFixed(2)} shots<br><b>${(r.tfact / 1e9).toFixed(4)}B</b> Toffolis · SC ${r.sc_days < 1 ? (r.sc_days * 24).toFixed(1) + ' h' : r.sc_days.toFixed(2) + ' d'}`);
+          hover(g, () => `<strong>Dec 26 Next Frontier (${r.kind === 'sbl_fast' ? 'bit-linear + native adders' : r.kind === 'sbl_phase' ? 'bit-linear phase' : 'Dec 23'})</strong><br>${int(r.qubits)} qubits · s = ${r.s}, k = ${r.k} · ${r.shots.toFixed(2)} shots<br><b>${(r.tfact / 1e9).toFixed(4)}B</b> Toffolis · SC ${r.sc_days < 1 ? (r.sc_days * 24).toFixed(1) + ' h' : r.sc_days.toFixed(2) + ' d'}`);
           svg.append(g);
         }
       }
@@ -394,17 +398,15 @@
     };
 
     const SC_RUNTIMES = [
-      { name: '1,213 qubits · s = 18, k = 1 (re-opt)', fits: true, surface: 6.76, balanced: 69.3, compact: 173.4 },
-      { name: '1,273 qubits · s = 14, k = 1', fits: true, surface: 4.40, balanced: 46.9, compact: 113.2 },
-      { name: '1,425 qubits · s = 8, k = 2', fits: true, surface: 2.17, balanced: 23.8, compact: 83.3 },
-      { name: '1,455 qubits · s = 8, k = 3 (re-opt, <1M Q)', fits: true, surface: 1.44, balanced: 13.7, compact: 81.4 },
-      { name: '1,605 qubits · s = 8, k = 6', fits: false, surface: 1.20, balanced: 12.4, compact: 78.7 },
-      { name: '1,892 qubits · s = 5, k = 11 (re-opt, <1B)', fits: false, surface: 1.28, balanced: 14.9, compact: 35.0 },
-      { name: '1,923 qubits · s = 5, k = 12 (<1B)', fits: false, surface: 0.84, balanced: 8.5, compact: 36.1 },
-      { name: '2,023 qubits · s = 4, k = 12', fits: false, surface: 0.74, balanced: 7.5, compact: 32.5 },
-      { name: '2,523 qubits · s = 4, k = 25', fits: false, surface: 0.72, balanced: 7.6, compact: 11.9 },
-      { name: '2,892 qubits · s = 3, k = 34 (fastest)', fits: false, surface: 0.46, balanced: 4.7, compact: 28.8 },
-      { name: '2,965 qubits · s = 3, k = 37 (0.58B)', fits: false, surface: 0.75, balanced: 8.8, compact: 24.2 },
+      { name: '1,314 qubits · s = 16, k = 1 (lowest Q)', fits: true, surface: 5.26, balanced: 53.9, compact: 163.2 },
+      { name: '1,444 qubits · s = 9, k = 3 (best LP24, Mode B)', fits: true, surface: 1.43, balanced: 12.86, compact: 96.5 },
+      { name: '1,449 qubits · s = 10, k = 4 (<1M SC, Mode B)', fits: true, surface: 1.42, balanced: 13.12, compact: 104.0 },
+      { name: '1,599 qubits · s = 7, k = 4 (sub-day Cat, Mode B)', fits: false, surface: 0.95, balanced: 8.97, compact: 73.4 },
+      { name: '1,819 qubits · s = 5, k = 8 (first <1B, Mode B)', fits: false, surface: 0.67, balanced: 6.42, compact: 48.1 },
+      { name: '2,996 qubits · s = 3, k = 38 (<3,000 Q, Mode B)', fits: false, surface: 0.36, balanced: 3.43, compact: 28.3 },
+      { name: '3,646 qubits · s = 2, k = 50 (fastest CainSE)', fits: false, surface: 0.58, balanced: 6.81, compact: 19.72 },
+      { name: '4,471 qubits · s = 2, k = 72 (fastest Cain Bal)', fits: false, surface: 0.27, balanced: 2.90, compact: 37.8 },
+      { name: '5,086 qubits · s = 2, w₁ = 10, k = 76 (fastest SC)', fits: false, surface: 0.25, balanced: 4.05, compact: 102.2 },
     ];
 
     segmented(arch.querySelector('[data-arch-choice]'), data.architectures.map(a => [a.id, a.name]), current, id => { current = id; render(); });
@@ -456,26 +458,26 @@
           steps: [
             { label: 'Gidney 2025 (published)', sub: '1,435 Q · s = 8 · 3.10 d SC', val: 5.884, kind: 'base' },
             { label: 'Our Nov 2026 paper', sub: '1,450 Q · s = 8, k = 2 · 2.66 d SC', val: 2.990, kind: 'paper', delta: '−49.2%' },
-            { label: '+ Shor Cuts drop-in (App. B)', sub: '1,425 Q · s = 8, k = 2 · 2.17 d SC', val: 2.498, kind: 'sc-mid', delta: '−57.5%' },
-            { label: '+ Re-invested k = 3 (Dec 2026)', sub: '1,455 Q · 999.6k phys Q · 1.44 d SC', val: 2.238, kind: 'sc', delta: '−62.0%' },
+            { label: 'Dec 23 + Shor Cuts (k = 3)', sub: '1,455 Q · 999.6k phys Q · 1.44 d SC', val: 2.238, kind: 'sc-mid', delta: '−62.0%' },
+            { label: 'Dec 26 bit-linear + native adders', sub: '1,449 Q · 969.4k phys Q · 1.42 d SC · 13.1 yr LP24', val: 2.228, kind: 'sc', delta: '−62.1%' },
           ],
         },
         sub1b: {
           max: 6.0,
           steps: [
             { label: 'Gidney 2025 (published)', sub: '1,435 Q · s = 8', val: 5.884, kind: 'base' },
-            { label: 'Serial reference (~1,900 Q)', sub: '1,889 Q · best serial setting', val: 3.014, kind: 'base', delta: '−48.8%' },
-            { label: 'Our Nov 2026 paper', sub: '1,893 Q · s = 5, k = 10', val: 1.303, kind: 'paper', delta: '−77.9%' },
-            { label: '+ Shor Cuts & re-opt k = 11', sub: '1,892 Q · s = 5, 5.00 shots · first <1B', val: 0.9925, kind: 'sc', delta: '−83.1%' },
+            { label: 'Our Nov 2026 paper', sub: '1,893 Q · s = 5, k = 10 (first <1B was 2,358 Q)', val: 1.303, kind: 'paper', delta: '−77.9%' },
+            { label: 'Dec 23 + Shor Cuts', sub: '1,892 Q · s = 5, k = 11 · 1.28 d SC', val: 0.9925, kind: 'sc-mid', delta: '−83.1%' },
+            { label: 'Dec 26 signed bit-linear', sub: '1,819 Q · s = 5, k = 8 · 0.67 d SC (Mode B) · 73 Q lower', val: 0.9850, kind: 'sc', delta: '−83.3%' },
           ],
         },
         minT: {
           max: 6.0,
           steps: [
             { label: 'Gidney 2025 (published)', sub: '1,435 Q · s = 8 · 3.10 d SC', val: 5.884, kind: 'base' },
-            { label: 'Serial reference (~3,000 Q)', sub: '2,932 Q · best serial setting', val: 2.932, kind: 'base', delta: '−50.2%' },
             { label: 'Our Nov 2026 paper', sub: '2,998 Q · s = 3, k = 37 · 4 nominal runs', val: 0.8277, kind: 'paper', delta: '−85.9%' },
-            { label: '+ Shor Cuts multilog (s = 3)', sub: '2,965 Q · 3.0003 shots · 0.5794B (k = 39: 0.5747B)', val: 0.5794, kind: 'sc', delta: '−90.2%' },
+            { label: 'Dec 23 + Shor Cuts / Dec 25 FS', sub: '3,017 Q: 0.5747B · 3,948 Q (s = 2): 0.4596B', val: 0.4596, kind: 'sc-mid', delta: '−92.2%' },
+            { label: 'Dec 26 bit-linear + native adders', sub: '5,081 Q (w₁ = 10, k = 76) · 0.3773B constr. · 6.0 h SC', val: 0.3754, kind: 'sc', delta: '−93.6%' },
           ],
         },
       };
@@ -499,7 +501,7 @@
 
     const shotBox = document.querySelector('[data-shot-savings-chart]');
     if (shotBox) {
-      const maxSave = 26;
+      const maxSave = 35;
       shotBox.replaceChildren(...scData.post_processing.map(r => {
         const row = html('div', { class: `sc-shot-row${r.new_regime ? ' is-new' : ''}`, tabindex: 0 });
         row.innerHTML = `
@@ -517,106 +519,106 @@
       const MILESTONES = {
         fips: [
           {
-            label: 'Near 1,200 Q',
-            sub: 's = 18 / 20 · re-optimized',
-            prev: 'Shor Cuts standalone: 24.02B @ 1,200 Q',
-            circuit: '1,213 Q (s = 18, k = 1)',
-            tfact: '9.420B',
-            note: '1,201 Q: ≥10.47B* · 1,241 Q: 6.625B (−37.9%)',
-            scMain: '6.76 d', scSub: '911k phys Q',
-            otherMain: '4.40 d Cat', otherSub: '18.9 d Pinnacle',
-          },
-          {
-            label: 'Sub-1M physical Q & LP24',
-            sub: 'Re-invested k = 2 → k = 3',
-            prev: 'Nov paper: 2.990B (2.66 d) · App. B: 2.50B',
-            circuit: '1,455 Q (s = 8, k = 3)',
-            tfact: '2.238B',
-            note: '999,552 phys Q · 13.67 yr Cain Bal (LP24)',
-            scMain: '1.44 d', scSub: '999.6k phys Q',
-            otherMain: '1.18 d Cat', otherSub: '4.46 d Pinnacle',
+            label: 'Sub-1M phys Q & best LP24',
+            sub: 's = 10 / 9 · sbl_fast Mode B',
+            prev: 'Dec 23: 1.44 d @ 999.6k Q · 13.67 yr LP24',
+            circuit: '1,449 Q (s = 10, k = 4)',
+            tfact: '2.228B',
+            note: '969.4k SC Q · 1,444 Q (s = 9, k = 3) hits 12.86 yr LP24',
+            scMain: '1.42 d', scSub: '969.4k phys Q',
+            otherMain: '1.24 d Cat', otherSub: '12.86 yr LP24 (1,444 Q)',
           },
           {
             label: 'First < 1B crossing',
-            sub: '466 fewer logical qubits',
-            prev: 'Nov paper: 0.9805B @ 2,358 Q',
-            circuit: '1,892 Q (s = 5, k = 11)',
-            tfact: '0.9925B',
-            note: '1,923 Q (k = 12) hits 0.9748B',
-            scMain: '1.28 d', scSub: '1.66M phys Q',
-            otherMain: '0.67 d Cat', otherSub: '1.98 d Pinnacle',
+            sub: '539 fewer Q than Nov paper',
+            prev: 'Nov: 2,358 Q · Dec 23: 1,892 Q',
+            circuit: '1,819 Q (s = 5, w₁ = 7, k = 8)',
+            tfact: '0.9850B',
+            note: '0.9907B constr. · Mode B cuts SC to 16.0 h & Cain Bal to 6.42 yr',
+            scMain: '16.0 h', scSub: '1.56M phys Q (Mode B)',
+            otherMain: '14.6 h Cat', otherSub: '33.6k Q · 1.95 d Pin',
           },
           {
-            label: 'Sub-0.6B minimum (< 3k Q)',
-            sub: '−30.0% vs. Nov paper',
-            prev: 'Nov paper: 0.8277B @ 2,998 Q',
-            circuit: '2,965 Q (s = 3, k = 37)',
-            tfact: '0.5794B',
-            note: '3,017 Q (k = 39) hits 0.5747B',
-            scMain: '0.75 d', scSub: '3.23M phys Q',
-            otherMain: '0.41 d Cat', otherSub: '1.16 d Pinnacle',
+            label: 'Best < 3,000 Q',
+            sub: '−12.4% vs. Dec 23 · 8.5 h SC',
+            prev: 'Dec 23: 0.5794B @ 2,965 Q',
+            circuit: '2,996 Q (s = 3, w₁ = 8, k = 38)',
+            tfact: '0.5074B',
+            note: '0.5103B constr. · Mode B: 0.5096B, 8.5 h SC, 3.43 yr Cain Bal',
+            scMain: '8.5 h', scSub: '3.27M phys Q (Mode B)',
+            otherMain: '8.5 h Cat', otherSub: '53.0k Q · 1.00 d Pin',
           },
           {
-            label: 'Fastest cross-architecture',
-            sub: 'Sub-12h SC & sub-10h Cat',
-            prev: 'Nov paper: 16.2 h SC · 13.5 h Cat',
-            circuit: '2,892 Q (s = 3, k = 34)',
-            tfact: '0.5888B',
-            note: '4.66 yr Cain Bal · sub-day Cat 0.96 d @ 29.9k Q',
-            scMain: '11.1 h', scSub: '3.13M phys Q',
-            otherMain: '9.4 h Cat', otherSub: '51.1k Q · 1.17 d Pin',
+            label: 'Fastest Cain Balanced & cut = 24',
+            sub: 's = 2, w₁ = 9, k = 72',
+            prev: 'Dec 25: 0.4596B @ 3,948 Q',
+            circuit: '4,471 Q (cut = 0) · 4,447 Q (cut = 24)',
+            tfact: '0.3886B',
+            note: 'cut = 24 fixed w = 1 reaches 0.3835B (0.26 d SC, 2.87 yr Cain Bal)',
+            scMain: '6.4 h', scSub: '5.41M phys Q (Mode B)',
+            otherMain: '6.5 h Cat', otherSub: '2.90 yr Cain Bal',
+          },
+          {
+            label: 'Overall min Toffolis & fastest SC/Cat',
+            sub: 'First sub-0.4B RSA-2048',
+            prev: 'Dec 23: 0.5747B (11.1 h SC) · Dec 25: 0.4596B',
+            circuit: '5,081 Q (sbl) · 5,086 Q (Mode A)',
+            tfact: '0.3754B',
+            note: '0.3773B constructive · −34.7% vs. Dec 23 · −18.3% vs. Dec 25',
+            scMain: '6.0 h', scSub: '6.24M phys Q (Mode A)',
+            otherMain: '6.1 h Cat', otherSub: '89.5k Q · 0.74 d Pin',
           },
         ],
         general: [
           {
-            label: 'Minimum logical qubits',
-            sub: 's = 14 · zero FIPS assumption',
-            prev: 'Nov paper: 11.021B @ 1,271 Q',
-            circuit: '1,255 Q (s = 14, k = 1)',
-            tfact: '7.648B',
-            note: '1,283 Q reaches 5.408B (−9.7%)',
-            scMain: '5.52 d', scSub: '929k phys Q',
-            otherMain: '3.56 d Cat', otherSub: '15.4 d Pinnacle',
-          },
-          {
-            label: 'Near-1M physical Q & LP24',
-            sub: 'Re-invested k = 2 → k = 3',
-            prev: 'Nov paper: 2.990B @ 1,450 Q (2.66 d)',
-            circuit: '1,465 Q (s = 8, k = 3)',
-            tfact: '2.263B',
-            note: '1,435 Q (k = 2) fits <1M Q at 2.527B (2.19 d)',
-            scMain: '1.45 d', scSub: '1.02M phys Q',
-            otherMain: '1.19 d Cat', otherSub: '4.51 d Pinnacle',
+            label: 'LP24 cap (≤ 1,480 Q)',
+            sub: 'Zero FIPS key assumption',
+            prev: 'Nov paper: 2.990B @ 1,450 Q',
+            circuit: '1,480 Q (s = 9, w₁ = 6, k = 4)',
+            tfact: '2.1105B',
+            note: '2.1276B constructive · lowest Q: 1,322 Q (6.639B*)',
+            scMain: '2.27 d', scSub: '1.03M phys Q',
+            otherMain: '1.27 d Cat', otherSub: '4.21 d Pinnacle',
           },
           {
             label: 'First < 1B crossing',
-            sub: '425 fewer logical qubits',
-            prev: 'Nov paper: 0.9805B @ 2,358 Q',
-            circuit: '1,933 Q (s = 5, k = 12)',
-            tfact: '0.9850B',
-            note: '1,902 Q (k = 11) is 1.002B',
-            scMain: '0.85 d', scSub: '1.72M phys Q',
-            otherMain: '0.64 d Cat', otherSub: '1.97 d Pinnacle',
+            sub: '529 fewer Q than Nov paper',
+            prev: 'Nov: 2,358 Q · Dec 23: 1,933 Q',
+            circuit: '1,829 Q (s = 5, w₁ = 7, k = 8)',
+            tfact: '0.9950B',
+            note: '1.0007B constructive · −8.8% vs. Dec 23',
+            scMain: '1.09 d', scSub: '1.58M phys Q',
+            otherMain: '15.6 h Cat', otherSub: '33.8k Q · 1.97 d Pin',
           },
           {
-            label: 'Sub-0.6B minimum (< 3k Q)',
-            sub: '−28.9% vs. Nov paper',
-            prev: 'Nov paper: 0.8277B @ 2,998 Q',
-            circuit: '2,979 Q (s = 3, k = 37)',
-            tfact: '0.5887B',
-            note: '3,031 Q (k = 39) hits 0.5842B',
-            scMain: '0.76 d', scSub: '3.25M phys Q',
-            otherMain: '0.42 d Cat', otherSub: '1.18 d Pinnacle',
+            label: 'Mid-Q frontier (~3,000 Q)',
+            sub: '−12.3% vs. Dec 23',
+            prev: 'Dec 23: 0.5887B @ 2,979 Q',
+            circuit: '3,010 Q (s = 3, w₁ = 8, k = 38)',
+            tfact: '0.5164B',
+            note: '0.5193B constructive · cut = 16 @ 3,024 Q hits 0.5075B',
+            scMain: '0.63 d', scSub: '3.29M phys Q',
+            otherMain: '9.1 h Cat', otherSub: '53.2k Q · 1.02 d Pin',
           },
           {
-            label: 'Fastest cross-architecture',
-            sub: 'Sub-12h SC & sub-10h Cat',
-            prev: 'Nov paper: 16.2 h SC · 13.5 h Cat',
-            circuit: '2,906 Q (s = 3, k = 34)',
-            tfact: '0.5981B',
-            note: '4.73 yr Cain Bal · zero FIPS assumption',
-            scMain: '11.3 h', scSub: '3.15M phys Q',
-            otherMain: '9.6 h Cat', otherSub: '51.4k Q · 1.19 d Pin',
+            label: 'Sub-0.4B with w₁ = 9 & cut = 24',
+            sub: 'Exact 20k-trial FLINT shots',
+            prev: 'Dec 25: 0.4670B @ 3,964 Q',
+            circuit: '4,482 Q (cut = 0) · 4,458 Q (cut = 24)',
+            tfact: '0.3939B',
+            note: 'cut = 24 reaches 0.3855B (0.3875B constr., −24 Q)',
+            scMain: '0.48 d', scSub: '5.43M phys Q',
+            otherMain: '6.9 h Cat', otherSub: '0.78 d Pinnacle',
+          },
+          {
+            label: 'Overall min Toffolis (General)',
+            sub: 'Zero FIPS assumption · −35.1%',
+            prev: 'Dec 23: 0.5842B · Dec 25: 0.4670B',
+            circuit: '5,097 Q (s = 2, w₁ = 10, k = 76)',
+            tfact: '0.3793B',
+            note: '0.3812B constructive · within 1.04% of FIPS 186-5',
+            scMain: '9.8 h', scSub: '6.27M phys Q',
+            otherMain: '6.5 h Cat', otherSub: '89.7k Q · 0.75 d Pin',
           },
         ],
       };

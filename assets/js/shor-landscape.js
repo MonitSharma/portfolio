@@ -31,7 +31,7 @@
   const famName = id => data.families.find(f => f.id === id)?.name ?? id;
 
   const VIEWS = {
-    recent: { x: [8e3, 4e6], y: [0.03, 7e4], label: 'Recent (2021–2026)' },
+    recent: { x: [8e3, 8e6], y: [0.03, 7e4], label: 'Recent (2021–2026)' },
     all: { x: [8e3, 1.5e10], y: [0.03, 7e4], label: 'All since 2009' },
   };
   let view = 'recent';
