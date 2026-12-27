@@ -144,7 +144,7 @@
       const kindLabel = row.kind === 'sbl_fast' ? 'Bit-linear + native adders · ' : row.kind === 'sbl_phase' ? 'Bit-linear phase · ' : row.kind === 'reoptimized' ? 'Re-optimized · ' : '';
       const constrTxt = row.tfact_constr ? `${(row.tfact_constr / 1e9).toFixed(4)}B` : '—';
       detail.innerHTML = `
-        <p class="shor-detail-kicker is-sc-kicker">Dec 26 Next Frontier · ${esc(regLabel)}</p>
+        <p class="shor-detail-kicker is-sc-kicker">Extended Frontier · ${esc(regLabel)}</p>
         <h4>${esc(kindLabel)}${row.k}-prime sharing <span>s = ${row.s}${row.w1 ? ', w₁ = ' + row.w1 : ''}, k = ${row.k} · ${row.shots.toFixed(2)} shots</span></h4>
         <dl>
           <div><dt>Logical qubits</dt><dd>${int(row.qubits)}</dd></div>
@@ -282,7 +282,7 @@
           };
           g.addEventListener('click', selectSC);
           g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectSC(); } });
-          hover(g, () => `<strong>Dec 26 Next Frontier (${r.kind === 'sbl_fast' ? 'bit-linear + native adders' : r.kind === 'sbl_phase' ? 'bit-linear phase' : 'Dec 23'})</strong><br>${int(r.qubits)} qubits · s = ${r.s}, k = ${r.k} · ${r.shots.toFixed(2)} shots<br><b>${(r.tfact / 1e9).toFixed(4)}B</b> Toffolis · SC ${r.sc_days < 1 ? (r.sc_days * 24).toFixed(1) + ' h' : r.sc_days.toFixed(2) + ' d'}`);
+          hover(g, () => `<strong>Extended Frontier (${r.kind === 'sbl_fast' ? 'bit-linear + native adders' : r.kind === 'sbl_phase' ? 'bit-linear phase' : 'direct combination'})</strong><br>${int(r.qubits)} qubits · s = ${r.s}, k = ${r.k} · ${r.shots.toFixed(2)} shots<br><b>${(r.tfact / 1e9).toFixed(4)}B</b> Toffolis · SC ${r.sc_days < 1 ? (r.sc_days * 24).toFixed(1) + ' h' : r.sc_days.toFixed(2) + ' d'}`);
           svg.append(g);
         }
       }
@@ -441,7 +441,7 @@
       const eligible = rows.filter(r => current === 'surface' || r.fits);
       const best = eligible.sort(byRuntime)[0];
       const capacity = current === 'surface' ? '' : ' within the published memory';
-      const eraTag = era === 'shor-cuts' ? ' (+ Shor Cuts, Dec 2026)' : ' (Nov 2026 paper)';
+      const eraTag = era === 'shor-cuts' ? ' (Extended Frontier)' : ' (Primary paper)';
       summary.innerHTML = `<strong>${esc(a.name)}${eraTag}</strong> · ${esc(a.source)}. Tuned reference: ${esc(a.reference_label)}. Fastest shown${capacity}: <em>${esc(best.name)}</em> at ${unitWord(best[current], a.unit)}.`;
     }
     render();
@@ -457,27 +457,27 @@
           max: 6.0,
           steps: [
             { label: 'Gidney 2025 (published)', sub: '1,435 Q · s = 8 · 3.10 d SC', val: 5.884, kind: 'base' },
-            { label: 'Our Nov 2026 paper', sub: '1,450 Q · s = 8, k = 2 · 2.66 d SC', val: 2.990, kind: 'paper', delta: '−49.2%' },
-            { label: 'Dec 23 + Shor Cuts (k = 3)', sub: '1,455 Q · 999.6k phys Q · 1.44 d SC', val: 2.238, kind: 'sc-mid', delta: '−62.0%' },
-            { label: 'Dec 26 bit-linear + native adders', sub: '1,449 Q · 969.4k phys Q · 1.42 d SC · 13.1 yr LP24', val: 2.228, kind: 'sc', delta: '−62.1%' },
+            { label: 'Primary paper (arXiv:2611.08907)', sub: '1,450 Q · s = 8, k = 2 · 2.66 d SC', val: 2.990, kind: 'paper', delta: '−49.2%' },
+            { label: 'Stage I · Direct combination (k = 3)', sub: '1,455 Q · 999.6k phys Q · 1.44 d SC', val: 2.238, kind: 'sc-mid', delta: '−62.0%' },
+            { label: 'Bit-linear + native adders', sub: '1,449 Q · 969.4k phys Q · 1.42 d SC · 13.1 yr LP24', val: 2.228, kind: 'sc', delta: '−62.1%' },
           ],
         },
         sub1b: {
           max: 6.0,
           steps: [
             { label: 'Gidney 2025 (published)', sub: '1,435 Q · s = 8', val: 5.884, kind: 'base' },
-            { label: 'Our Nov 2026 paper', sub: '1,893 Q · s = 5, k = 10 (first <1B was 2,358 Q)', val: 1.303, kind: 'paper', delta: '−77.9%' },
-            { label: 'Dec 23 + Shor Cuts', sub: '1,892 Q · s = 5, k = 11 · 1.28 d SC', val: 0.9925, kind: 'sc-mid', delta: '−83.1%' },
-            { label: 'Dec 26 signed bit-linear', sub: '1,819 Q · s = 5, k = 8 · 0.67 d SC (Mode B) · 73 Q lower', val: 0.9850, kind: 'sc', delta: '−83.3%' },
+            { label: 'Primary paper (arXiv:2611.08907)', sub: '1,893 Q · s = 5, k = 10 (first <1B was 2,358 Q)', val: 1.303, kind: 'paper', delta: '−77.9%' },
+            { label: 'Stage I · Direct combination', sub: '1,892 Q · s = 5, k = 11 · 1.28 d SC', val: 0.9925, kind: 'sc-mid', delta: '−83.1%' },
+            { label: 'Signed bit-linear phase', sub: '1,819 Q · s = 5, k = 8 · 0.67 d SC (Mode B) · 73 Q lower', val: 0.9850, kind: 'sc', delta: '−83.3%' },
           ],
         },
         minT: {
           max: 6.0,
           steps: [
             { label: 'Gidney 2025 (published)', sub: '1,435 Q · s = 8 · 3.10 d SC', val: 5.884, kind: 'base' },
-            { label: 'Our Nov 2026 paper', sub: '2,998 Q · s = 3, k = 37 · 4 nominal runs', val: 0.8277, kind: 'paper', delta: '−85.9%' },
-            { label: 'Dec 23 + Shor Cuts / Dec 25 FS', sub: '3,017 Q: 0.5747B · 3,948 Q (s = 2): 0.4596B', val: 0.4596, kind: 'sc-mid', delta: '−92.2%' },
-            { label: 'Dec 26 bit-linear + native adders', sub: '5,081 Q (w₁ = 10, k = 76) · 0.3773B constr. · 6.0 h SC', val: 0.3754, kind: 'sc', delta: '−93.6%' },
+            { label: 'Primary paper (arXiv:2611.08907)', sub: '2,998 Q · s = 3, k = 37 · 4 nominal runs', val: 0.8277, kind: 'paper', delta: '−85.9%' },
+            { label: 'Stage I & II · Re-optimized shots', sub: '3,017 Q: 0.5747B · 3,948 Q (s = 2): 0.4596B', val: 0.4596, kind: 'sc-mid', delta: '−92.2%' },
+            { label: 'Bit-linear + native adders', sub: '5,081 Q (w₁ = 10, k = 76) · 0.3773B constr. · 6.0 h SC', val: 0.3754, kind: 'sc', delta: '−93.6%' },
           ],
         },
       };
@@ -520,8 +520,8 @@
         fips: [
           {
             label: 'Sub-1M phys Q & best LP24',
-            sub: 's = 10 / 9 · sbl_fast Mode B',
-            prev: 'Dec 23: 1.44 d @ 999.6k Q · 13.67 yr LP24',
+            sub: 's = 10 / 9 · native adders (Mode B)',
+            prev: 'Stage I: 1.44 d @ 999.6k Q · 13.67 yr LP24',
             circuit: '1,449 Q (s = 10, k = 4)',
             tfact: '2.228B',
             note: '969.4k SC Q · 1,444 Q (s = 9, k = 3) hits 12.86 yr LP24',
@@ -530,8 +530,8 @@
           },
           {
             label: 'First < 1B crossing',
-            sub: '539 fewer Q than Nov paper',
-            prev: 'Nov: 2,358 Q · Dec 23: 1,892 Q',
+            sub: '539 fewer Q than primary paper',
+            prev: 'Paper: 2,358 Q · Stage I: 1,892 Q',
             circuit: '1,819 Q (s = 5, w₁ = 7, k = 8)',
             tfact: '0.9850B',
             note: '0.9907B constr. · Mode B cuts SC to 16.0 h & Cain Bal to 6.42 yr',
@@ -540,8 +540,8 @@
           },
           {
             label: 'Best < 3,000 Q',
-            sub: '−12.4% vs. Dec 23 · 8.5 h SC',
-            prev: 'Dec 23: 0.5794B @ 2,965 Q',
+            sub: '−12.4% vs. Stage I · 8.5 h SC',
+            prev: 'Stage I: 0.5794B @ 2,965 Q',
             circuit: '2,996 Q (s = 3, w₁ = 8, k = 38)',
             tfact: '0.5074B',
             note: '0.5103B constr. · Mode B: 0.5096B, 8.5 h SC, 3.43 yr Cain Bal',
@@ -551,7 +551,7 @@
           {
             label: 'Fastest Cain Balanced & cut = 24',
             sub: 's = 2, w₁ = 9, k = 72',
-            prev: 'Dec 25: 0.4596B @ 3,948 Q',
+            prev: 'Stage II: 0.4596B @ 3,948 Q',
             circuit: '4,471 Q (cut = 0) · 4,447 Q (cut = 24)',
             tfact: '0.3886B',
             note: 'cut = 24 fixed w = 1 reaches 0.3835B (0.26 d SC, 2.87 yr Cain Bal)',
@@ -561,10 +561,10 @@
           {
             label: 'Overall min Toffolis & fastest SC/Cat',
             sub: 'First sub-0.4B RSA-2048',
-            prev: 'Dec 23: 0.5747B (11.1 h SC) · Dec 25: 0.4596B',
-            circuit: '5,081 Q (sbl) · 5,086 Q (Mode A)',
+            prev: 'Stage I: 0.5747B (11.1 h SC) · Stage II: 0.4596B',
+            circuit: '5,081 Q (bit-linear) · 5,086 Q (Mode A)',
             tfact: '0.3754B',
-            note: '0.3773B constructive · −34.7% vs. Dec 23 · −18.3% vs. Dec 25',
+            note: '0.3773B constructive · −34.7% vs. Stage I · −18.3% vs. Stage II',
             scMain: '6.0 h', scSub: '6.24M phys Q (Mode A)',
             otherMain: '6.1 h Cat', otherSub: '89.5k Q · 0.74 d Pin',
           },
@@ -573,7 +573,7 @@
           {
             label: 'LP24 cap (≤ 1,480 Q)',
             sub: 'Zero FIPS key assumption',
-            prev: 'Nov paper: 2.990B @ 1,450 Q',
+            prev: 'Primary paper: 2.990B @ 1,450 Q',
             circuit: '1,480 Q (s = 9, w₁ = 6, k = 4)',
             tfact: '2.1105B',
             note: '2.1276B constructive · lowest Q: 1,322 Q (6.639B*)',
@@ -582,18 +582,18 @@
           },
           {
             label: 'First < 1B crossing',
-            sub: '529 fewer Q than Nov paper',
-            prev: 'Nov: 2,358 Q · Dec 23: 1,933 Q',
+            sub: '529 fewer Q than primary paper',
+            prev: 'Paper: 2,358 Q · Stage I: 1,933 Q',
             circuit: '1,829 Q (s = 5, w₁ = 7, k = 8)',
             tfact: '0.9950B',
-            note: '1.0007B constructive · −8.8% vs. Dec 23',
+            note: '1.0007B constructive · −8.8% vs. Stage I',
             scMain: '1.09 d', scSub: '1.58M phys Q',
             otherMain: '15.6 h Cat', otherSub: '33.8k Q · 1.97 d Pin',
           },
           {
             label: 'Mid-Q frontier (~3,000 Q)',
-            sub: '−12.3% vs. Dec 23',
-            prev: 'Dec 23: 0.5887B @ 2,979 Q',
+            sub: '−12.3% vs. Stage I',
+            prev: 'Stage I: 0.5887B @ 2,979 Q',
             circuit: '3,010 Q (s = 3, w₁ = 8, k = 38)',
             tfact: '0.5164B',
             note: '0.5193B constructive · cut = 16 @ 3,024 Q hits 0.5075B',
@@ -602,8 +602,8 @@
           },
           {
             label: 'Sub-0.4B with w₁ = 9 & cut = 24',
-            sub: 'Exact 20k-trial FLINT shots',
-            prev: 'Dec 25: 0.4670B @ 3,964 Q',
+            sub: 'Exact 20k-trial lattice shots',
+            prev: 'Stage II: 0.4670B @ 3,964 Q',
             circuit: '4,482 Q (cut = 0) · 4,458 Q (cut = 24)',
             tfact: '0.3939B',
             note: 'cut = 24 reaches 0.3855B (0.3875B constr., −24 Q)',
@@ -613,7 +613,7 @@
           {
             label: 'Overall min Toffolis (General)',
             sub: 'Zero FIPS assumption · −35.1%',
-            prev: 'Dec 23: 0.5842B · Dec 25: 0.4670B',
+            prev: 'Stage I: 0.5842B · Stage II: 0.4670B',
             circuit: '5,097 Q (s = 2, w₁ = 10, k = 76)',
             tfact: '0.3793B',
             note: '0.3812B constructive · within 1.04% of FIPS 186-5',

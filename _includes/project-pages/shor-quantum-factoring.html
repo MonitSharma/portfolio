@@ -12,12 +12,12 @@
     <div class="shor-cover-copy">
       <h1>Fewer gates for <span>Shor’s algorithm.</span></h1>
       <p class="shor-intro">Most of Shor’s algorithm is arithmetic. We make that arithmetic cheaper by sharing table lookups and keeping useful intermediate results.</p>
-      <p class="shor-cover-finding" data-cover-finding="shor-cuts">Combining our shared-lookup circuits with <em>Shor Cuts</em>, a new <strong>signed bit-linear phase oracle</strong>, and native ripple adders (Dec 2026) pushes RSA-2048 below <strong>0.4B Toffolis</strong> (<code>0.375B</code> FIPS, <code>0.379B</code> general), cuts fastest Surface Code runtime to <strong>6.0 hours</strong> (<strong>1.42 days</strong> under 1M qubits), and shifts the first sub-billion circuit down to <strong>1,819 qubits</strong>.</p>
+      <p class="shor-cover-finding" data-cover-finding="shor-cuts">Combining our shared-lookup circuits with <em>Shor Cuts</em>, a new <strong>signed bit-linear phase oracle</strong>, and native ripple adders pushes RSA-2048 below <strong>0.4B Toffolis</strong> (<code>0.375B</code> FIPS, <code>0.379B</code> general), cuts fastest Surface Code runtime to <strong>6.0 hours</strong> (<strong>1.42 days</strong> under 1M qubits), and shifts the first sub-billion circuit down to <strong>1,819 qubits</strong>.</p>
       <p class="shor-cover-finding" data-cover-finding="paper" hidden>Our RSA-2048 circuits use fewer Toffoli gates per factoring than a serial reference retuned at each logical-qubit budget.</p>
       <div class="shor-cover-toggle-row">
         <div class="shor-segmented" role="group" aria-label="Headline results view" data-cover-mode>
-          <button type="button" data-mode="shor-cuts" aria-pressed="true">Next Frontier (Dec 2026)</button>
-          <button type="button" data-mode="paper" aria-pressed="false">Paper only (Nov 2026)</button>
+          <button type="button" data-mode="shor-cuts" aria-pressed="true">Extended Frontier</button>
+          <button type="button" data-mode="paper" aria-pressed="false">Paper only</button>
         </div>
       </div>
       <dl class="shor-cover-stats is-sc" data-cover-stats="shor-cuts">
@@ -57,14 +57,14 @@
     </figure>
   </div>
   <div class="shor-paper-record">
-    <p><cite>{{ shor_paper.title | escape }}</cite> · Paper revised 27 November 2026 · <a class="shor-link" href="#shor-cuts">Next Frontier follow-up (26 December 2026, 145 verified circuits)</a></p>
+    <p><cite>{{ shor_paper.title | escape }}</cite> · <a class="shor-link" href="#shor-cuts">Extended Frontier &amp; Technical Supplement (145 verified circuits)</a></p>
     <div class="shor-paper-links">
       <a class="shor-link" href="{{ shor_pdf.url | escape }}" target="_blank" rel="noopener">Read the arXiv preprint (PDF) ↗</a>
       <a class="shor-link" href="{{ '/assets/data/shor/supplement_next_frontier.pdf' | relative_url }}" target="_blank" rel="noopener">Technical Supplement (PDF) ↗</a>
       <a class="shor-link" href="{{ shor_blog.url | escape }}" target="_blank" rel="noopener">Read the blog ↗</a>
     </div>
   </div>
-  <nav class="shor-contents" aria-label="On this page"><a href="#arithmetic">The circuit</a><a href="#equal-budget">Same budget</a><a href="#construction-path">Step by step</a><a href="#landscape">The landscape</a><a href="#hardware-estimates">Hardware</a><a href="#shor-cuts">Dec 2026 Frontier</a></nav>
+  <nav class="shor-contents" aria-label="On this page"><a href="#arithmetic">The circuit</a><a href="#equal-budget">Same budget</a><a href="#construction-path">Step by step</a><a href="#landscape">The landscape</a><a href="#hardware-estimates">Hardware</a><a href="#shor-cuts">Extended Frontier</a></nav>
 </header>
 
 <section class="shor-section" id="arithmetic" aria-labelledby="shor-arithmetic-title">
@@ -114,7 +114,7 @@
       <div class="shor-segmented" role="group" aria-label="Compare against" data-comparator></div>
       <div class="shor-viz-checks">
         <label class="shor-viz-check"><input type="checkbox" data-show-path> Show every scored circuit</label>
-        <label class="shor-viz-check is-sc-check"><input type="checkbox" data-show-shor-cuts checked> Overlay + Shor Cuts (Dec 2026)</label>
+        <label class="shor-viz-check is-sc-check"><input type="checkbox" data-show-shor-cuts checked> Overlay Extended Frontier (+ Shor Cuts)</label>
         <div class="shor-segmented shor-sc-mini" role="group" aria-label="Shor Cuts key regime" data-sc-regime>
           <button type="button" data-regime="fips" aria-pressed="true">FIPS m = 1016</button>
           <button type="button" data-regime="general" aria-pressed="false">General m = 1024</button>
@@ -125,11 +125,11 @@
       <div class="shor-viz-stage">
         <svg role="img" aria-label="Projected Toffoli gates per RSA-2048 factoring at each logical-qubit budget, with a logarithmic gate-count axis."></svg>
         <div class="shor-viz-legend" aria-hidden="true">
-          <span><i class="lg-ours"></i>This work (Nov 2026)</span>
+          <span><i class="lg-ours"></i>Primary paper</span>
           <span><i class="lg-ablation"></i>Single-prime circuit</span>
           <span><i class="lg-ref"></i>Selected comparator</span>
           <span><i class="lg-published"></i>Published configuration</span>
-          <span class="lg-sc-item" data-sc-legend><i class="lg-sc"></i>+ Shor Cuts combined (Dec 2026)</span>
+          <span class="lg-sc-item" data-sc-legend><i class="lg-sc"></i>Extended Frontier (bit-linear + Shor Cuts)</span>
           <span class="lg-sc-item" data-sc-legend><i class="lg-sc-standalone"></i>Shor Cuts standalone</span>
         </div>
       </div>
@@ -219,7 +219,7 @@
       <div class="ls-toggles">
         <label class="shor-viz-check"><input type="checkbox" data-landscape-variants> Alternative operating points</label>
         <label class="shor-viz-check"><input type="checkbox" data-landscape-all-ours> All eight of our scenarios</label>
-        <label class="shor-viz-check is-sc-check"><input type="checkbox" data-landscape-shor-cuts checked> Dec 2026 + Shor Cuts scenarios</label>
+        <label class="shor-viz-check is-sc-check"><input type="checkbox" data-landscape-shor-cuts checked> Extended Frontier scenarios</label>
       </div>
     </div>
     <div class="shor-viz-body">
@@ -229,8 +229,8 @@
           <span><i class="lg-ls-dot"></i>Published estimate</span>
           <span><i class="lg-ls-line"></i>One paper’s trade-off</span>
           <span><i class="lg-ls-bound"></i>Runtime budget (“at most”)</span>
-          <span><i class="lg-ls-star">★</i>This work (Nov 2026)</span>
-          <span data-landscape-sc-legend><i class="lg-ls-star-sc">★</i>+ Shor Cuts (Dec 2026)</span>
+          <span><i class="lg-ls-star">★</i>Primary paper</span>
+          <span data-landscape-sc-legend><i class="lg-ls-star-sc">★</i>Extended Frontier</span>
           <span><i class="lg-ls-ref"></i>→ from its reference</span>
           <span data-landscape-count></span>
         </div>
@@ -299,8 +299,8 @@
       <div class="shor-segmented" role="group" aria-label="Architecture" data-arch-choice></div>
       <div class="shor-viz-checks">
         <div class="shor-segmented shor-sc-mini" role="group" aria-label="Circuit set" data-arch-era>
-          <button type="button" data-era="shor-cuts" aria-pressed="true">+ Shor Cuts (Dec 2026)</button>
-          <button type="button" data-era="paper" aria-pressed="false">Paper only (Nov 2026)</button>
+          <button type="button" data-era="shor-cuts" aria-pressed="true">Extended Frontier</button>
+          <button type="button" data-era="paper" aria-pressed="false">Paper only</button>
         </div>
         <label class="shor-viz-check"><input type="checkbox" data-arch-sort> Fastest first</label>
       </div>
@@ -317,7 +317,7 @@
   </figure>
 
   <div class="shor-runtime-summary">
-    <div><h3>Surface code · 6.0 hours (1.42 days under 1M Q)</h3><p>With our signed bit-linear phase oracle and native ripple adders (<code>sbl_fast</code>), the 1,449-logical-qubit circuit takes <strong>1.42 days (34.2 h)</strong> on <strong>969,440 physical qubits</strong> (beating Dec 23’s 1.44 d @ 999.6k Q and our Nov paper’s 2.66 d). At 2,996 Q runtime drops to <strong>8.5 hours</strong> (3.27M Q), and at 5,086 Q to <strong>6.0 hours</strong> (6.24M Q).</p></div>
+    <div><h3>Surface code · 6.0 hours (1.42 days under 1M Q)</h3><p>With our signed bit-linear phase oracle and native ripple adders (<code>sbl_fast</code>), the 1,449-logical-qubit circuit takes <strong>1.42 days (34.2 h)</strong> on <strong>969,440 physical qubits</strong> (beating the direct combination’s 1.44 d @ 999.6k Q and our primary paper’s 2.66 d). At 2,996 Q runtime drops to <strong>8.5 hours</strong> (3.27M Q), and at 5,086 Q to <strong>6.0 hours</strong> (6.24M Q).</p></div>
     <div><h3>Neutral atoms · 12.86 years within LP24 (2.90 yr balanced)</h3><p>Switching narrow ripple adders from temporary AND allocations to native <code>__iadd__</code> removes a 3.08× per-Toffoli penalty on Cain Balanced, pushing LP24 runtime down to <strong>12.86 years</strong> at 1,444 Q (−49.4% vs. reference) and <strong>2.90 years</strong> overall at 4,471 Q (note: Cain Space-Efficient prices lookups faster than adders, so <code>sbl_phase</code> stays fastest there at <strong>19.72 yr</strong> @ 3,646 Q).</p></div>
   </div>
 
@@ -335,8 +335,8 @@
 </section>
 
 <section class="shor-section shor-sc-section" id="shor-cuts" aria-labelledby="shor-cuts-title">
-  <div class="shor-section-heading"><span class="shor-section-index">06</span><h2 id="shor-cuts-title">Combining with <em>Shor Cuts</em> &amp; Signed Bit-Linear Phase <span class="shor-sc-tag">26 December 2026 · 145 verified circuits</span></h2></div>
-  <p class="shor-section-lede">Our paper lowers the cost of <strong>each quantum run</strong>. In December 2026, Alice &amp; Bob’s <a class="shor-link" href="https://arxiv.org/abs/2612.28634" target="_blank" rel="noopener"><em>Shor Cuts</em> (Chailloux et al.) ↗</a> cut expected runs from roughly <em>s + 1</em> to nearly <em>s</em> via multilog lattice post-processing. Building on our December 23 combination (84 runs) and December 25 parameter re-optimization (61 runs), we introduce a <strong>signed bit-linear phase oracle</strong> (<code>sbl_phase</code>), <strong>native ripple-adder compilation</strong> (<code>sbl_fast</code>), exact per-prime mean centering, and 820,000 exact FLINT lattice trials—yielding <strong>145/145 verified RSA-2048 circuits</strong> and a full <a class="shor-link" href="{{ '/assets/data/shor/supplement_next_frontier.pdf' | relative_url }}" target="_blank" rel="noopener">Technical Supplement (PDF) ↗</a>.</p>
+  <div class="shor-section-heading"><span class="shor-section-index">06</span><h2 id="shor-cuts-title">Combining with <em>Shor Cuts</em> &amp; Signed Bit-Linear Phase <span class="shor-sc-tag">145 verified circuits</span></h2></div>
+  <p class="shor-section-lede">Our primary paper lowers the cost of <strong>each quantum run</strong>. Alice &amp; Bob’s <a class="shor-link" href="https://arxiv.org/abs/2612.28634" target="_blank" rel="noopener"><em>Shor Cuts</em> (Chailloux et al.) ↗</a> cuts expected runs from roughly <em>s + 1</em> to nearly <em>s</em> via multilog lattice post-processing. Building on our direct combination (Stage I, 84 runs) and shot/sharing re-optimization (Stage II, 61 runs), we introduce a <strong>signed bit-linear phase oracle</strong>, <strong>native ripple-adder compilation</strong>, exact per-prime mean centering, and 820,000 exact integer lattice trials—yielding <strong>145/145 verified RSA-2048 circuits</strong> and a full <a class="shor-link" href="{{ '/assets/data/shor/supplement_next_frontier.pdf' | relative_url }}" target="_blank" rel="noopener">Technical Supplement (PDF) ↗</a>.</p>
 
   <div class="shor-sc-pillars">
     <div>
@@ -360,7 +360,7 @@
     <div class="shor-sc-table-head">
       <div class="shor-figure-heading">
         <h3>How the gate count drops, step by step</h3>
-        <p>From Gidney 2025 to our November paper to the December 23 and December 26 frontiers.</p>
+        <p>From Gidney 2025 to our primary paper through the direct combination and signed bit-linear frontier.</p>
       </div>
       <div class="shor-segmented" role="group" aria-label="Waterfall operating point" data-wf-choice>
         <button type="button" data-wf="sub1m" aria-pressed="true">&lt;1M phys Q (~1,450 Q)</button>
@@ -398,7 +398,7 @@
         <tr>
           <th scope="col">Milestone</th>
           <th scope="col">Previous benchmark</th>
-          <th scope="col">Dec 26 circuit</th>
+          <th scope="col">Extended circuit</th>
           <th scope="col">Toffolis / factoring</th>
           <th scope="col">Surface Code</th>
           <th scope="col">LDPC-Cat / Cain / Pinnacle</th>
@@ -411,11 +411,11 @@
   <div class="shor-runtime-summary">
     <div>
       <h3>Under 1 million physical qubits · 1.42 days (969k Q)</h3>
-      <p>Signed bit-linear phase with native ripple adders (<code>1,449 Q</code>, <strong>969,440 physical qubits</strong>) reaches <strong>1.42 days (34.2 h)</strong> on Surface Code (1.38 megaqubit-days), beating Dec 23’s 1.44 d @ 999.6k Q on both qubits and time. On Cain Balanced (LP24 memory), <code>1,444 Q</code> reaches <strong>12.86 years</strong> (−49.4% vs. reference).</p>
+      <p>Signed bit-linear phase with native ripple adders (<code>1,449 Q</code>, <strong>969,440 physical qubits</strong>) reaches <strong>1.42 days (34.2 h)</strong> on Surface Code (1.38 megaqubit-days), beating Stage I’s 1.44 d @ 999.6k Q on both qubits and time. On Cain Balanced (LP24 memory), <code>1,444 Q</code> reaches <strong>12.86 years</strong> (−49.4% vs. reference).</p>
     </div>
     <div>
       <h3>First sub-0.4B circuits &amp; 1,819 Q sub-1B crossing</h3>
-      <p>The sub-billion threshold shifts 539 qubits below our Nov paper to <strong>1,819 Q</strong> (<code>0.9850B</code> FIPS, <code>0.9907B</code> constructive; <strong>16.0 h</strong> SC with Mode B). Below 3,000 Q we reach <strong>0.5074B @ 2,996 Q</strong> (<strong>8.5 h</strong> SC), and at 5,081 Q we cross below 0.4B to <strong>0.3754B</strong> (<code>0.3793B</code> general RSA-2048; <strong>6.0 h</strong> SC, <strong>6.1 h</strong> LDPC-Cat, <strong>0.74 d</strong> Pinnacle).</p>
+      <p>The sub-billion threshold shifts 539 qubits below our primary paper to <strong>1,819 Q</strong> (<code>0.9850B</code> FIPS, <code>0.9907B</code> constructive; <strong>16.0 h</strong> SC with Mode B). Below 3,000 Q we reach <strong>0.5074B @ 2,996 Q</strong> (<strong>8.5 h</strong> SC), and at 5,081 Q we cross below 0.4B to <strong>0.3754B</strong> (<code>0.3793B</code> general RSA-2048; <strong>6.0 h</strong> SC, <strong>6.1 h</strong> LDPC-Cat, <strong>0.74 d</strong> Pinnacle).</p>
     </div>
   </div>
 
@@ -432,8 +432,8 @@
           <figcaption><p><strong>Fig. 2.</strong> Controlled single-factor ablation of the signed bit-linear phase oracle: mid-stage modular trees (907 T/p) and erasure (171 T/p) drop to zero (−42.1% non-Loop-1; −12.1% end-to-end).</p></figcaption>
         </figure>
         <figure class="project-media shor-paper-figure">
-          <a class="media-link" href="{{ shor_assets | append: 'shor-cuts-fig3.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ shor_assets | append: 'shor-cuts-fig3.png' | relative_url }}" loading="lazy" decoding="async" alt="Five-architecture fault-tolerant hardware projections comparing December 23 against December 26 signed bit-linear and native-adder circuits."></a>
-          <figcaption><p><strong>Fig. 3.</strong> Five-architecture hardware projections (Gidney 2025 Surface Code, LDPC-Cat H1, Pinnacle 1.0, and Cain 2026 Neutral Atoms Balanced) comparing Dec 23 (dashed bronze) vs. Dec 26 (solid navy).</p></figcaption>
+          <a class="media-link" href="{{ shor_assets | append: 'shor-cuts-fig3.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ shor_assets | append: 'shor-cuts-fig3.png' | relative_url }}" loading="lazy" decoding="async" alt="Five-architecture fault-tolerant hardware projections comparing the direct combination against signed bit-linear and native-adder circuits."></a>
+          <figcaption><p><strong>Fig. 3.</strong> Five-architecture hardware projections (Gidney 2025 Surface Code, LDPC-Cat H1, Pinnacle 1.0, and Cain 2026 Neutral Atoms Balanced) comparing the Stage I direct combination (dashed bronze) vs. this work (solid navy).</p></figcaption>
         </figure>
         <figure class="project-media shor-paper-figure">
           <a class="media-link" href="{{ shor_assets | append: 'shor-cuts-fig4.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ shor_assets | append: 'shor-cuts-fig4.png' | relative_url }}" loading="lazy" decoding="async" alt="Classical exponent trimming net gain vs. flat-shot illusion and Loop-1 window width regimes with prime length 20 vs. 21 inset."></a>

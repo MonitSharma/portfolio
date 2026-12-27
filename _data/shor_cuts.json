@@ -1,6 +1,6 @@
 {
   "meta": {
-    "date": "26 December 2026",
+    "version": "v2.8",
     "n_phi": 16,
     "total_runs": 145,
     "fips_runs": 114,

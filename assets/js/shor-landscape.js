@@ -107,7 +107,7 @@
     const ours = item.kind === 'ours' || item.kind === 'sc_ours';
     const isSC = item.kind === 'sc_ours';
     inspector.innerHTML = `
-      <p class="shor-detail-kicker${isSC ? ' is-sc-kicker' : ''}">${isSC ? 'Dec 2026 + Shor Cuts · conditional scenario' : ours ? 'This work · conditional scenario' : `${esc(famName(item.family))} · ${item.year}${item.series ? ` · ${esc(seriesOf(item.series).note)}` : ''}`}</p>
+      <p class="shor-detail-kicker${isSC ? ' is-sc-kicker' : ''}">${isSC ? 'Extended Frontier · conditional scenario' : ours ? 'Primary paper · conditional scenario' : `${esc(famName(item.family))} · ${item.year}${item.series ? ` · ${esc(seriesOf(item.series).note)}` : ''}`}</p>
       <h4>${esc(item.name)}</h4>
       ${ours ? `<p class="ls-circuit">${esc(item.circuit)}</p>` : ''}
       <dl>
